@@ -19,6 +19,7 @@
 #include <KFileUtils>
 #include <QDir>
 #include <QFileInfo>
+#include <QInputDialog>
 #include <QMimeDatabase>
 #include <QPointer>
 #include <QTimer>
@@ -135,12 +136,10 @@ void AddToArchive::slotStartJob()
     }
 
     if (m_filename.isEmpty()) {
-        if (m_autoFilenameSuffix.isEmpty()) {
-            KMessageBox::error(nullptr,
-                               xi18n("You need to either supply a filename for the archive or a suffix (such as rar, tar.gz) with the "
-                                     "<command>--autofilename</command> argument."));
-            emitResult();
-            return;
+        if (!m_autoFilenameSuffix.isEmpty()) {
+            detectFileName();
+        } else {
+            m_filename = QInputDialog::getText(nullptr, i18n("Filename"), i18n("Supply a filename for the new archive:"));
         }
 
         if (m_firstPath.isEmpty()) {
@@ -148,8 +147,12 @@ void AddToArchive::slotStartJob()
             emitResult();
             return;
         }
+    }
 
-        detectFileName();
+    if (m_filename == QString()) {
+        KMessageBox::error(nullptr, i18n("You need to supply a filename!"));
+        emitResult();
+        return;
     }
 
     QFileInfo localFileInfo(m_filename);
