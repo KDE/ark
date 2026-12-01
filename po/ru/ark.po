@@ -18,7 +18,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ark\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-27 01:08+0000\n"
+"POT-Creation-Date: 2026-12-01 01:04+0000\n"
 "PO-Revision-Date: 2026-08-21 16:41+0300\n"
 "Last-Translator: Olesya Gerasimenko <goa@altlinux.org>\n"
 "Language-Team: Basealt Translation Team\n"
@@ -645,18 +645,18 @@ msgstr ""
 "просмотр."
 
 # BUGME: multiple programs; word puzzle --aspotashev
-#: kerfuffle/cliinterface.cpp:236
+#: kerfuffle/cliinterface.cpp:237
 #, kde-kuit-format
 msgctxt "@info"
 msgid "Failed to locate program <filename>%1</filename> on disk."
 msgstr "Не найдена программа <filename>%1</filename> на диске."
 
-#: kerfuffle/cliinterface.cpp:346
+#: kerfuffle/cliinterface.cpp:347
 #, kde-format
 msgid "Extraction failed. Make sure that enough space is available."
 msgstr "Ошибка при извлечении. Убедитесь, что на диске достаточно места."
 
-#: kerfuffle/cliinterface.cpp:349
+#: kerfuffle/cliinterface.cpp:350
 #, kde-format
 msgid ""
 "Extraction failed. Make sure you provided the correct password and that "
@@ -665,7 +665,7 @@ msgstr ""
 "Ошибка при извлечении. Убедитесь, что вы предоставили верный пароль и что на "
 "диске достаточно места."
 
-#: kerfuffle/cliinterface.cpp:360 kerfuffle/cliinterface.cpp:481
+#: kerfuffle/cliinterface.cpp:361 kerfuffle/cliinterface.cpp:482
 #, kde-format
 msgctxt "@info"
 msgid "Could not move the extracted file to the destination directory."
@@ -675,24 +675,24 @@ msgstr[1] "Не удалось переместить извлечённые ф�
 msgstr[2] "Не удалось переместить извлечённые файлы в каталог назначения."
 msgstr[3] "Не удалось переместить извлечённый файл в каталог назначения."
 
-#: kerfuffle/cliinterface.cpp:836
+#: kerfuffle/cliinterface.cpp:837
 #, kde-format
 msgctxt "@info"
 msgid "Extraction failed because the disk is full."
 msgstr "Не удалось распаковать, на диске нет места."
 
-#: kerfuffle/cliinterface.cpp:843 plugins/cliarjplugin/cliplugin.cpp:145
+#: kerfuffle/cliinterface.cpp:844 plugins/cliarjplugin/cliplugin.cpp:146
 #, kde-format
 msgctxt "@info"
 msgid "Extraction failed: Incorrect password"
 msgstr "Не удалось распаковать: неверный пароль."
 
-#: kerfuffle/cliinterface.cpp:877
+#: kerfuffle/cliinterface.cpp:878
 #, kde-format
 msgid "Incorrect password."
 msgstr "Неверный пароль."
 
-#: kerfuffle/cliinterface.cpp:899
+#: kerfuffle/cliinterface.cpp:900
 #, kde-format
 msgid "Ark does not currently support testing this archive."
 msgstr "Ark в настоящее время не поддерживает тестирование этого архива."
@@ -2105,32 +2105,32 @@ msgstr ""
 "Не удалось удалить объект. Попробуйте обновить программу 7z или отключить "
 "модуль поддержки 7z в диалоге настройки Ark."
 
-#: plugins/cliarjplugin/cliplugin.cpp:322
+#: plugins/cliarjplugin/cliplugin.cpp:323
 #, kde-format
 msgid "ARJ old"
 msgstr "ARJ (устаревший)"
 
-#: plugins/cliarjplugin/cliplugin.cpp:323
+#: plugins/cliarjplugin/cliplugin.cpp:324
 #, kde-format
 msgid "ARJ"
 msgstr "ARJ"
 
-#: plugins/cliarjplugin/cliplugin.cpp:324
+#: plugins/cliarjplugin/cliplugin.cpp:325
 #, kde-format
 msgid "GOST256"
 msgstr "ГОСТ 256"
 
-#: plugins/cliarjplugin/cliplugin.cpp:325
+#: plugins/cliarjplugin/cliplugin.cpp:326
 #, kde-format
 msgid "GOST256L"
 msgstr "ГОСТ 256L"
 
-#: plugins/cliarjplugin/cliplugin.cpp:326
+#: plugins/cliarjplugin/cliplugin.cpp:327
 #, kde-format
 msgid "GOST 40-bit"
 msgstr "ГОСТ 40-бит"
 
-#: plugins/cliarjplugin/cliplugin.cpp:328
+#: plugins/cliarjplugin/cliplugin.cpp:329
 #, kde-format
 msgid "unknown"
 msgstr "неизвестный"
@@ -2232,49 +2232,49 @@ msgctxt "@info"
 msgid "Archive corrupted or insufficient permissions."
 msgstr "Либо архив повреждён, либо у вас недостаточно прав доступа к нему."
 
-#: plugins/libarchive/readwritelibarchiveplugin.cpp:217
+#: plugins/libarchive/readwritelibarchiveplugin.cpp:218
 #, kde-format
 msgctxt "@info"
 msgid "Failed to create a temporary file for writing data."
 msgstr "Не удалось создать временный файл для записи данных."
 
-#: plugins/libarchive/readwritelibarchiveplugin.cpp:223
+#: plugins/libarchive/readwritelibarchiveplugin.cpp:224
 #, kde-format
 msgid "The archive writer could not be initialized."
 msgstr "Программа записи архива не может быть инициализирована."
 
-#: plugins/libarchive/readwritelibarchiveplugin.cpp:240
+#: plugins/libarchive/readwritelibarchiveplugin.cpp:241
 #, kde-format
 msgctxt "@info"
 msgid "Could not open the archive for writing entries."
 msgstr "Не удалось открыть архив для записи объектов."
 
-#: plugins/libarchive/readwritelibarchiveplugin.cpp:287
+#: plugins/libarchive/readwritelibarchiveplugin.cpp:288
 #, kde-format
 msgid "The compression type '%1' is not supported by Ark."
 msgstr "Тип сжатия «%1» не поддерживается Ark."
 
-#: plugins/libarchive/readwritelibarchiveplugin.cpp:294
-#: plugins/libarchive/readwritelibarchiveplugin.cpp:364
-#: plugins/libarchive/readwritelibarchiveplugin.cpp:376
+#: plugins/libarchive/readwritelibarchiveplugin.cpp:295
+#: plugins/libarchive/readwritelibarchiveplugin.cpp:365
+#: plugins/libarchive/readwritelibarchiveplugin.cpp:377
 #, kde-format
 msgctxt "@info"
 msgid "Could not set the compression method."
 msgstr "Не удалось задать метод сжатия."
 
-#: plugins/libarchive/readwritelibarchiveplugin.cpp:399
+#: plugins/libarchive/readwritelibarchiveplugin.cpp:400
 #, kde-format
 msgctxt "@info"
 msgid "Could not set the compression level."
 msgstr "Не удалось задать степень сжатия."
 
-#: plugins/libarchive/readwritelibarchiveplugin.cpp:516
+#: plugins/libarchive/readwritelibarchiveplugin.cpp:517
 #, kde-format
 msgctxt "@info"
 msgid "Could not compress entry, operation aborted."
 msgstr "Не удалось сжать объект, операция прервана."
 
-#: plugins/libarchive/readwritelibarchiveplugin.cpp:559
+#: plugins/libarchive/readwritelibarchiveplugin.cpp:560
 #, kde-format
 msgctxt "@info Error in a message box"
 msgid "Could not compress entry."

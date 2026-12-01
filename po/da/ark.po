@@ -13,7 +13,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ark\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-27 01:08+0000\n"
+"POT-Creation-Date: 2026-12-01 01:04+0000\n"
 "PO-Revision-Date: 2026-03-20 21:59+0100\n"
 "Last-Translator: Rasmus Rosendahl-Kaa <rasmus@rosendahl-kaa.name>\n"
 "Language-Team: Danish <kde-i18n-doc@kde.org>\n"
@@ -634,18 +634,18 @@ msgstr "Om forhåndsvisning skal begrænses efter filstørrelsen."
 msgid "Preview file size limit in megabytes."
 msgstr "Filstørrelsesgrænse for forhåndsvisning i megabyte."
 
-#: kerfuffle/cliinterface.cpp:236
+#: kerfuffle/cliinterface.cpp:237
 #, kde-kuit-format
 msgctxt "@info"
 msgid "Failed to locate program <filename>%1</filename> on disk."
 msgstr "Kunne ikke finde programmet <filename>%1</filename> på disken."
 
-#: kerfuffle/cliinterface.cpp:346
+#: kerfuffle/cliinterface.cpp:347
 #, kde-format
 msgid "Extraction failed. Make sure that enough space is available."
 msgstr "Udpakning mislykkedes. Sørg for at der er nok ledig plads."
 
-#: kerfuffle/cliinterface.cpp:349
+#: kerfuffle/cliinterface.cpp:350
 #, kde-format
 msgid ""
 "Extraction failed. Make sure you provided the correct password and that "
@@ -654,7 +654,7 @@ msgstr ""
 "Udpakning mislykkedes. Sørg for at du angav den korrekte adgangskode og at "
 "der er nok ledig plads."
 
-#: kerfuffle/cliinterface.cpp:360 kerfuffle/cliinterface.cpp:481
+#: kerfuffle/cliinterface.cpp:361 kerfuffle/cliinterface.cpp:482
 #, kde-format
 msgctxt "@info"
 msgid "Could not move the extracted file to the destination directory."
@@ -662,24 +662,24 @@ msgid_plural "Could not move the extracted files to the destination directory."
 msgstr[0] "Kunne ikke flytte den udpakkede fil til destinationsmappen."
 msgstr[1] "Kunne ikke flytte de udtrukne filer til destinationsmappen."
 
-#: kerfuffle/cliinterface.cpp:836
+#: kerfuffle/cliinterface.cpp:837
 #, kde-format
 msgctxt "@info"
 msgid "Extraction failed because the disk is full."
 msgstr "Udpakning mislykkedes fordi disken er fuld."
 
-#: kerfuffle/cliinterface.cpp:843 plugins/cliarjplugin/cliplugin.cpp:145
+#: kerfuffle/cliinterface.cpp:844 plugins/cliarjplugin/cliplugin.cpp:146
 #, kde-format
 msgctxt "@info"
 msgid "Extraction failed: Incorrect password"
 msgstr "Udpakning mislykkedes: Forkert adgangskode"
 
-#: kerfuffle/cliinterface.cpp:877
+#: kerfuffle/cliinterface.cpp:878
 #, kde-format
 msgid "Incorrect password."
 msgstr "Forkert adgangskode."
 
-#: kerfuffle/cliinterface.cpp:899
+#: kerfuffle/cliinterface.cpp:900
 #, kde-format
 msgid "Ark does not currently support testing this archive."
 msgstr "Ark understøtter i øjeblikket ikke test af dette arkiv."
@@ -2074,32 +2074,32 @@ msgstr ""
 "Slettehandling mislykkedes. Prøv at opgradere 7z eller deaktivere 7z-"
 "pluginet i konfigurationsdialogen."
 
-#: plugins/cliarjplugin/cliplugin.cpp:322
+#: plugins/cliarjplugin/cliplugin.cpp:323
 #, kde-format
 msgid "ARJ old"
 msgstr "ARJ-gammel"
 
-#: plugins/cliarjplugin/cliplugin.cpp:323
+#: plugins/cliarjplugin/cliplugin.cpp:324
 #, kde-format
 msgid "ARJ"
 msgstr "ARJ"
 
-#: plugins/cliarjplugin/cliplugin.cpp:324
+#: plugins/cliarjplugin/cliplugin.cpp:325
 #, kde-format
 msgid "GOST256"
 msgstr "GOST256"
 
-#: plugins/cliarjplugin/cliplugin.cpp:325
+#: plugins/cliarjplugin/cliplugin.cpp:326
 #, kde-format
 msgid "GOST256L"
 msgstr "GOST256L"
 
-#: plugins/cliarjplugin/cliplugin.cpp:326
+#: plugins/cliarjplugin/cliplugin.cpp:327
 #, kde-format
 msgid "GOST 40-bit"
 msgstr "GOST 40-bit"
 
-#: plugins/cliarjplugin/cliplugin.cpp:328
+#: plugins/cliarjplugin/cliplugin.cpp:329
 #, kde-format
 msgid "unknown"
 msgstr "ukendt"
@@ -2198,49 +2198,49 @@ msgctxt "@info"
 msgid "Archive corrupted or insufficient permissions."
 msgstr "Arkivet er defekt eller utilstrækkelige rettigheder."
 
-#: plugins/libarchive/readwritelibarchiveplugin.cpp:217
+#: plugins/libarchive/readwritelibarchiveplugin.cpp:218
 #, kde-format
 msgctxt "@info"
 msgid "Failed to create a temporary file for writing data."
 msgstr "Kunne ikke oprette en midlertidig fil til skrivning af data."
 
-#: plugins/libarchive/readwritelibarchiveplugin.cpp:223
+#: plugins/libarchive/readwritelibarchiveplugin.cpp:224
 #, kde-format
 msgid "The archive writer could not be initialized."
 msgstr "Arkivskrivning kunne ikke initieres."
 
-#: plugins/libarchive/readwritelibarchiveplugin.cpp:240
+#: plugins/libarchive/readwritelibarchiveplugin.cpp:241
 #, kde-format
 msgctxt "@info"
 msgid "Could not open the archive for writing entries."
 msgstr "Kunne ikke åbne arkivet til skrivning af elementer."
 
-#: plugins/libarchive/readwritelibarchiveplugin.cpp:287
+#: plugins/libarchive/readwritelibarchiveplugin.cpp:288
 #, kde-format
 msgid "The compression type '%1' is not supported by Ark."
 msgstr "Komprimeringstypen \"%1\" understøttes ikke af Ark."
 
-#: plugins/libarchive/readwritelibarchiveplugin.cpp:294
-#: plugins/libarchive/readwritelibarchiveplugin.cpp:364
-#: plugins/libarchive/readwritelibarchiveplugin.cpp:376
+#: plugins/libarchive/readwritelibarchiveplugin.cpp:295
+#: plugins/libarchive/readwritelibarchiveplugin.cpp:365
+#: plugins/libarchive/readwritelibarchiveplugin.cpp:377
 #, kde-format
 msgctxt "@info"
 msgid "Could not set the compression method."
 msgstr "Kunne ikke sætte komprimeringsmetoden."
 
-#: plugins/libarchive/readwritelibarchiveplugin.cpp:399
+#: plugins/libarchive/readwritelibarchiveplugin.cpp:400
 #, kde-format
 msgctxt "@info"
 msgid "Could not set the compression level."
 msgstr "Kunne ikke sætte komprimeringsniveauet."
 
-#: plugins/libarchive/readwritelibarchiveplugin.cpp:516
+#: plugins/libarchive/readwritelibarchiveplugin.cpp:517
 #, kde-format
 msgctxt "@info"
 msgid "Could not compress entry, operation aborted."
 msgstr "Kunne ikke komprimere elementet, handlingen blev afbrudt."
 
-#: plugins/libarchive/readwritelibarchiveplugin.cpp:559
+#: plugins/libarchive/readwritelibarchiveplugin.cpp:560
 #, kde-format
 msgctxt "@info Error in a message box"
 msgid "Could not compress entry."

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeutils\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-27 01:08+0000\n"
+"POT-Creation-Date: 2026-12-01 01:04+0000\n"
 "PO-Revision-Date: 2023-04-09 02:50-0400\n"
 "Last-Translator: Agron Selimaj <as9902613@gmail.com>\n"
 "Language-Team: sq\n"
@@ -622,26 +622,26 @@ msgstr ""
 msgid "Preview file size limit in megabytes."
 msgstr ""
 
-#: kerfuffle/cliinterface.cpp:236
+#: kerfuffle/cliinterface.cpp:237
 #, kde-kuit-format
 msgctxt "@info"
 msgid "Failed to locate program <filename>%1</filename> on disk."
 msgstr ""
 
-#: kerfuffle/cliinterface.cpp:346
+#: kerfuffle/cliinterface.cpp:347
 #, fuzzy, kde-format
 #| msgid "Incorrect password."
 msgid "Extraction failed. Make sure that enough space is available."
 msgstr "Fjalëkalim i gabuar."
 
-#: kerfuffle/cliinterface.cpp:349
+#: kerfuffle/cliinterface.cpp:350
 #, kde-format
 msgid ""
 "Extraction failed. Make sure you provided the correct password and that "
 "enough space is available."
 msgstr ""
 
-#: kerfuffle/cliinterface.cpp:360 kerfuffle/cliinterface.cpp:481
+#: kerfuffle/cliinterface.cpp:361 kerfuffle/cliinterface.cpp:482
 #, fuzzy, kde-format
 #| msgid "Click to preview the selected file"
 msgctxt "@info"
@@ -650,26 +650,26 @@ msgid_plural "Could not move the extracted files to the destination directory."
 msgstr[0] "Kliko për ta parë paraprakisht skedarin e përzgjedhur"
 msgstr[1] "Kliko për ta parë paraprakisht skedarin e përzgjedhur"
 
-#: kerfuffle/cliinterface.cpp:836
+#: kerfuffle/cliinterface.cpp:837
 #, fuzzy, kde-format
 #| msgid "Incorrect password."
 msgctxt "@info"
 msgid "Extraction failed because the disk is full."
 msgstr "Fjalëkalim i gabuar."
 
-#: kerfuffle/cliinterface.cpp:843 plugins/cliarjplugin/cliplugin.cpp:145
+#: kerfuffle/cliinterface.cpp:844 plugins/cliarjplugin/cliplugin.cpp:146
 #, fuzzy, kde-format
 #| msgid "Incorrect password."
 msgctxt "@info"
 msgid "Extraction failed: Incorrect password"
 msgstr "Fjalëkalim i gabuar."
 
-#: kerfuffle/cliinterface.cpp:877
+#: kerfuffle/cliinterface.cpp:878
 #, kde-format
 msgid "Incorrect password."
 msgstr "Fjalëkalim i gabuar."
 
-#: kerfuffle/cliinterface.cpp:899
+#: kerfuffle/cliinterface.cpp:900
 #, kde-format
 msgid "Ark does not currently support testing this archive."
 msgstr ""
@@ -2088,32 +2088,32 @@ msgid ""
 "configuration dialog."
 msgstr ""
 
-#: plugins/cliarjplugin/cliplugin.cpp:322
+#: plugins/cliarjplugin/cliplugin.cpp:323
 #, kde-format
 msgid "ARJ old"
 msgstr ""
 
-#: plugins/cliarjplugin/cliplugin.cpp:323
+#: plugins/cliarjplugin/cliplugin.cpp:324
 #, kde-format
 msgid "ARJ"
 msgstr ""
 
-#: plugins/cliarjplugin/cliplugin.cpp:324
+#: plugins/cliarjplugin/cliplugin.cpp:325
 #, kde-format
 msgid "GOST256"
 msgstr ""
 
-#: plugins/cliarjplugin/cliplugin.cpp:325
+#: plugins/cliarjplugin/cliplugin.cpp:326
 #, kde-format
 msgid "GOST256L"
 msgstr ""
 
-#: plugins/cliarjplugin/cliplugin.cpp:326
+#: plugins/cliarjplugin/cliplugin.cpp:327
 #, kde-format
 msgid "GOST 40-bit"
 msgstr ""
 
-#: plugins/cliarjplugin/cliplugin.cpp:328
+#: plugins/cliarjplugin/cliplugin.cpp:329
 #, kde-format
 msgid "unknown"
 msgstr "e panjohur"
@@ -2207,7 +2207,7 @@ msgctxt "@info"
 msgid "Archive corrupted or insufficient permissions."
 msgstr ""
 
-#: plugins/libarchive/readwritelibarchiveplugin.cpp:217
+#: plugins/libarchive/readwritelibarchiveplugin.cpp:218
 #, fuzzy, kde-format
 #| msgid ""
 #| "Failed to create the new archive. Permissions might not be sufficient."
@@ -2216,46 +2216,46 @@ msgid "Failed to create a temporary file for writing data."
 msgstr ""
 "Dështuam në krijimin e arkivit të ri. Lejet mund të mos jenë të mjaftueshme."
 
-#: plugins/libarchive/readwritelibarchiveplugin.cpp:223
+#: plugins/libarchive/readwritelibarchiveplugin.cpp:224
 #, kde-format
 msgid "The archive writer could not be initialized."
 msgstr ""
 
-#: plugins/libarchive/readwritelibarchiveplugin.cpp:240
+#: plugins/libarchive/readwritelibarchiveplugin.cpp:241
 #, fuzzy, kde-format
 #| msgid "Source archive"
 msgctxt "@info"
 msgid "Could not open the archive for writing entries."
 msgstr "Arkivi burim"
 
-#: plugins/libarchive/readwritelibarchiveplugin.cpp:287
+#: plugins/libarchive/readwritelibarchiveplugin.cpp:288
 #, kde-format
 msgid "The compression type '%1' is not supported by Ark."
 msgstr ""
 
-#: plugins/libarchive/readwritelibarchiveplugin.cpp:294
-#: plugins/libarchive/readwritelibarchiveplugin.cpp:364
-#: plugins/libarchive/readwritelibarchiveplugin.cpp:376
+#: plugins/libarchive/readwritelibarchiveplugin.cpp:295
+#: plugins/libarchive/readwritelibarchiveplugin.cpp:365
+#: plugins/libarchive/readwritelibarchiveplugin.cpp:377
 #, fuzzy, kde-format
 #| msgid "Source archive"
 msgctxt "@info"
 msgid "Could not set the compression method."
 msgstr "Arkivi burim"
 
-#: plugins/libarchive/readwritelibarchiveplugin.cpp:399
+#: plugins/libarchive/readwritelibarchiveplugin.cpp:400
 #, fuzzy, kde-format
 #| msgid "Source archive"
 msgctxt "@info"
 msgid "Could not set the compression level."
 msgstr "Arkivi burim"
 
-#: plugins/libarchive/readwritelibarchiveplugin.cpp:516
+#: plugins/libarchive/readwritelibarchiveplugin.cpp:517
 #, kde-format
 msgctxt "@info"
 msgid "Could not compress entry, operation aborted."
 msgstr ""
 
-#: plugins/libarchive/readwritelibarchiveplugin.cpp:559
+#: plugins/libarchive/readwritelibarchiveplugin.cpp:560
 #, fuzzy, kde-format
 #| msgid "Source archive"
 msgctxt "@info Error in a message box"

@@ -13,7 +13,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ark\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-27 01:08+0000\n"
+"POT-Creation-Date: 2026-12-01 01:04+0000\n"
 "PO-Revision-Date: 2023-12-06 19:15+0100\n"
 "Last-Translator: Roman Paholik <wizzardsk@gmail.com>\n"
 "Language-Team: Slovak <kde-sk@linux.sk>\n"
@@ -633,18 +633,18 @@ msgstr "Či obmedziť náhľad podľa veľkosti súboru."
 msgid "Preview file size limit in megabytes."
 msgstr "Veľkosť obmedzenia náhľadu súboru v megabajtoch."
 
-#: kerfuffle/cliinterface.cpp:236
+#: kerfuffle/cliinterface.cpp:237
 #, kde-kuit-format
 msgctxt "@info"
 msgid "Failed to locate program <filename>%1</filename> on disk."
 msgstr "Nepodarilo sa nájsť program <filename>%1</filename> na disku."
 
-#: kerfuffle/cliinterface.cpp:346
+#: kerfuffle/cliinterface.cpp:347
 #, kde-format
 msgid "Extraction failed. Make sure that enough space is available."
 msgstr "Rozbalenie zlyhalo. Uistite sa, že máte dostatok miesta."
 
-#: kerfuffle/cliinterface.cpp:349
+#: kerfuffle/cliinterface.cpp:350
 #, kde-format
 msgid ""
 "Extraction failed. Make sure you provided the correct password and that "
@@ -653,7 +653,7 @@ msgstr ""
 "Rozbalenie zlyhalo. Uistite sa, že ste zadali správne heslo a je dostatok "
 "voľného miesta."
 
-#: kerfuffle/cliinterface.cpp:360 kerfuffle/cliinterface.cpp:481
+#: kerfuffle/cliinterface.cpp:361 kerfuffle/cliinterface.cpp:482
 #, kde-format
 msgctxt "@info"
 msgid "Could not move the extracted file to the destination directory."
@@ -662,24 +662,24 @@ msgstr[0] "Nemôžem presunúť extrahovaný súbor do cieľového adresára."
 msgstr[1] "Nemôžem presunúť extrahované súbory do cieľového adresára."
 msgstr[2] "Nemôžem presunúť extrahované súbory do cieľového adresára."
 
-#: kerfuffle/cliinterface.cpp:836
+#: kerfuffle/cliinterface.cpp:837
 #, kde-format
 msgctxt "@info"
 msgid "Extraction failed because the disk is full."
 msgstr "Rozbaľovanie zlyhalo, pretože disk je plný."
 
-#: kerfuffle/cliinterface.cpp:843 plugins/cliarjplugin/cliplugin.cpp:145
+#: kerfuffle/cliinterface.cpp:844 plugins/cliarjplugin/cliplugin.cpp:146
 #, kde-format
 msgctxt "@info"
 msgid "Extraction failed: Incorrect password"
 msgstr "Rozbalenie zlyhalo: Nesprávne heslo"
 
-#: kerfuffle/cliinterface.cpp:877
+#: kerfuffle/cliinterface.cpp:878
 #, kde-format
 msgid "Incorrect password."
 msgstr "Nesprávne heslo."
 
-#: kerfuffle/cliinterface.cpp:899
+#: kerfuffle/cliinterface.cpp:900
 #, kde-format
 msgid "Ark does not currently support testing this archive."
 msgstr "Ark aktuálne nepodporuje testovanie tohto archívu."
@@ -2075,32 +2075,32 @@ msgstr ""
 "Operácia vymazania zlyhala. Skúste aktualizovať 7zip alebo zakázať plugin "
 "7zip v konfiguračnom dialógu."
 
-#: plugins/cliarjplugin/cliplugin.cpp:322
+#: plugins/cliarjplugin/cliplugin.cpp:323
 #, kde-format
 msgid "ARJ old"
 msgstr "ARJ starý"
 
-#: plugins/cliarjplugin/cliplugin.cpp:323
+#: plugins/cliarjplugin/cliplugin.cpp:324
 #, kde-format
 msgid "ARJ"
 msgstr "ARJ"
 
-#: plugins/cliarjplugin/cliplugin.cpp:324
+#: plugins/cliarjplugin/cliplugin.cpp:325
 #, kde-format
 msgid "GOST256"
 msgstr "GOST256"
 
-#: plugins/cliarjplugin/cliplugin.cpp:325
+#: plugins/cliarjplugin/cliplugin.cpp:326
 #, kde-format
 msgid "GOST256L"
 msgstr "GOST256L"
 
-#: plugins/cliarjplugin/cliplugin.cpp:326
+#: plugins/cliarjplugin/cliplugin.cpp:327
 #, kde-format
 msgid "GOST 40-bit"
 msgstr "GOST 40-bit"
 
-#: plugins/cliarjplugin/cliplugin.cpp:328
+#: plugins/cliarjplugin/cliplugin.cpp:329
 #, kde-format
 msgid "unknown"
 msgstr "neznáme"
@@ -2199,49 +2199,49 @@ msgctxt "@info"
 msgid "Archive corrupted or insufficient permissions."
 msgstr "Archív poškodený alebo nedostatok oprávnení."
 
-#: plugins/libarchive/readwritelibarchiveplugin.cpp:217
+#: plugins/libarchive/readwritelibarchiveplugin.cpp:218
 #, kde-format
 msgctxt "@info"
 msgid "Failed to create a temporary file for writing data."
 msgstr "Nepodarilo sa vytvoriť dočasný súbor na zápis údajov."
 
-#: plugins/libarchive/readwritelibarchiveplugin.cpp:223
+#: plugins/libarchive/readwritelibarchiveplugin.cpp:224
 #, kde-format
 msgid "The archive writer could not be initialized."
 msgstr "Nepodarilo sa inicializovať zapisovač archívov."
 
-#: plugins/libarchive/readwritelibarchiveplugin.cpp:240
+#: plugins/libarchive/readwritelibarchiveplugin.cpp:241
 #, kde-format
 msgctxt "@info"
 msgid "Could not open the archive for writing entries."
 msgstr "Nemôžem otvoriť archív na zápis položiek."
 
-#: plugins/libarchive/readwritelibarchiveplugin.cpp:287
+#: plugins/libarchive/readwritelibarchiveplugin.cpp:288
 #, kde-format
 msgid "The compression type '%1' is not supported by Ark."
 msgstr "Ark nepodporuje typ kompresie '%1'."
 
-#: plugins/libarchive/readwritelibarchiveplugin.cpp:294
-#: plugins/libarchive/readwritelibarchiveplugin.cpp:364
-#: plugins/libarchive/readwritelibarchiveplugin.cpp:376
+#: plugins/libarchive/readwritelibarchiveplugin.cpp:295
+#: plugins/libarchive/readwritelibarchiveplugin.cpp:365
+#: plugins/libarchive/readwritelibarchiveplugin.cpp:377
 #, kde-format
 msgctxt "@info"
 msgid "Could not set the compression method."
 msgstr "Nemôžem nastaviť kompresnú metódu."
 
-#: plugins/libarchive/readwritelibarchiveplugin.cpp:399
+#: plugins/libarchive/readwritelibarchiveplugin.cpp:400
 #, kde-format
 msgctxt "@info"
 msgid "Could not set the compression level."
 msgstr "Nemôžem nastaviť úroveň kompresie."
 
-#: plugins/libarchive/readwritelibarchiveplugin.cpp:516
+#: plugins/libarchive/readwritelibarchiveplugin.cpp:517
 #, kde-format
 msgctxt "@info"
 msgid "Could not compress entry, operation aborted."
 msgstr "Nemožno komprimovať položku, operácia prerušená."
 
-#: plugins/libarchive/readwritelibarchiveplugin.cpp:559
+#: plugins/libarchive/readwritelibarchiveplugin.cpp:560
 #, kde-format
 msgctxt "@info Error in a message box"
 msgid "Could not compress entry."

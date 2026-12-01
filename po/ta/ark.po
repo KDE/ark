@@ -13,7 +13,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ark\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-27 01:08+0000\n"
+"POT-Creation-Date: 2026-12-01 01:04+0000\n"
 "PO-Revision-Date: 2026-02-01 13:43+0530\n"
 "Last-Translator: Kishore G <kishore96@gmail.com>\n"
 "Language-Team: Tamil <kde-l10n-ta@kde.org>\n"
@@ -631,20 +631,20 @@ msgstr "மிகப்பெரிய கோப்புகளுக்கு �
 msgid "Preview file size limit in megabytes."
 msgstr "முன்தோற்றத்திற்கான கோப்பளவு வரம்பு, மெகாபைட்டுகளில்"
 
-#: kerfuffle/cliinterface.cpp:236
+#: kerfuffle/cliinterface.cpp:237
 #, kde-kuit-format
 msgctxt "@info"
 msgid "Failed to locate program <filename>%1</filename> on disk."
 msgstr "<filename>%1</filename> என்ற நிரலை வட்டில் கண்டுபிடிக்க முடியவில்லை."
 
-#: kerfuffle/cliinterface.cpp:346
+#: kerfuffle/cliinterface.cpp:347
 #, kde-format
 msgid "Extraction failed. Make sure that enough space is available."
 msgstr ""
 "பிரித்தெடுப்பது தோல்வியடைந்த‍து. போதுமான அளவில் காலியிடம் உள்ளதா என்பதை உறுதி "
 "செய்யுங்கள்."
 
-#: kerfuffle/cliinterface.cpp:349
+#: kerfuffle/cliinterface.cpp:350
 #, kde-format
 msgid ""
 "Extraction failed. Make sure you provided the correct password and that "
@@ -653,7 +653,7 @@ msgstr ""
 "பிரித்தெடுப்பது தோல்வியடைந்த‍து. சரியான கடவுச்சொல்லை உள்ளிட்டீர்களா என்பதையும், போதுமான "
 "அளவில் காலியிடம் உள்ளதா என்பதையும் உறுதி செய்யுங்கள்."
 
-#: kerfuffle/cliinterface.cpp:360 kerfuffle/cliinterface.cpp:481
+#: kerfuffle/cliinterface.cpp:361 kerfuffle/cliinterface.cpp:482
 #, kde-format
 msgctxt "@info"
 msgid "Could not move the extracted file to the destination directory."
@@ -661,24 +661,24 @@ msgid_plural "Could not move the extracted files to the destination directory."
 msgstr[0] "பிரித்தெடுத்த கோப்பை சேருமிட அடைவிற்கு நகர்த்த முடியவில்லை."
 msgstr[1] "பிரித்தெடுத்த கோப்புகளை சேருமிட அடைவிற்கு நகர்த்த முடியவில்லை."
 
-#: kerfuffle/cliinterface.cpp:836
+#: kerfuffle/cliinterface.cpp:837
 #, kde-format
 msgctxt "@info"
 msgid "Extraction failed because the disk is full."
 msgstr "வட்டில் இடமில்லாத‍தால் பிரித்தெடுத்தல் தோல்வியடைந்த‍து."
 
-#: kerfuffle/cliinterface.cpp:843 plugins/cliarjplugin/cliplugin.cpp:145
+#: kerfuffle/cliinterface.cpp:844 plugins/cliarjplugin/cliplugin.cpp:146
 #, kde-format
 msgctxt "@info"
 msgid "Extraction failed: Incorrect password"
 msgstr "பிரித்தெடுப்பது தோல்வியடைந்த‍து: தவறான கடவுச்சொல்"
 
-#: kerfuffle/cliinterface.cpp:877
+#: kerfuffle/cliinterface.cpp:878
 #, kde-format
 msgid "Incorrect password."
 msgstr "தவறான கடவுச்சொல்"
 
-#: kerfuffle/cliinterface.cpp:899
+#: kerfuffle/cliinterface.cpp:900
 #, kde-format
 msgid "Ark does not currently support testing this archive."
 msgstr "இப்படிப்பட்ட காப்பகத்தை சோதிப்பதை ஆர்க் ஆதரிக்காது."
@@ -2055,32 +2055,32 @@ msgstr ""
 "நீக்குவது தோல்வியடைந்த‍து. 7z-ஐ புதுப்பியுங்கள், அல்லது அமைப்புகளில் 7z செருகுநிரலை "
 "முடக்குங்கள்."
 
-#: plugins/cliarjplugin/cliplugin.cpp:322
+#: plugins/cliarjplugin/cliplugin.cpp:323
 #, kde-format
 msgid "ARJ old"
 msgstr ""
 
-#: plugins/cliarjplugin/cliplugin.cpp:323
+#: plugins/cliarjplugin/cliplugin.cpp:324
 #, kde-format
 msgid "ARJ"
 msgstr ""
 
-#: plugins/cliarjplugin/cliplugin.cpp:324
+#: plugins/cliarjplugin/cliplugin.cpp:325
 #, kde-format
 msgid "GOST256"
 msgstr ""
 
-#: plugins/cliarjplugin/cliplugin.cpp:325
+#: plugins/cliarjplugin/cliplugin.cpp:326
 #, kde-format
 msgid "GOST256L"
 msgstr ""
 
-#: plugins/cliarjplugin/cliplugin.cpp:326
+#: plugins/cliarjplugin/cliplugin.cpp:327
 #, kde-format
 msgid "GOST 40-bit"
 msgstr ""
 
-#: plugins/cliarjplugin/cliplugin.cpp:328
+#: plugins/cliarjplugin/cliplugin.cpp:329
 #, kde-format
 msgid "unknown"
 msgstr "தெரியாதது"
@@ -2180,49 +2180,49 @@ msgctxt "@info"
 msgid "Archive corrupted or insufficient permissions."
 msgstr "காப்பகம் சேதமடைந்துள்ளது, அல்லது போதிய அனுமதி இல்லை."
 
-#: plugins/libarchive/readwritelibarchiveplugin.cpp:217
+#: plugins/libarchive/readwritelibarchiveplugin.cpp:218
 #, kde-format
 msgctxt "@info"
 msgid "Failed to create a temporary file for writing data."
 msgstr "தரவுகளை எழுத தற்காலிக கோப்பை உருவாக்குவது தோல்வியடைந்த‍து."
 
-#: plugins/libarchive/readwritelibarchiveplugin.cpp:223
+#: plugins/libarchive/readwritelibarchiveplugin.cpp:224
 #, kde-format
 msgid "The archive writer could not be initialized."
 msgstr "காப்பக எழுதியை துவக்க முடியவில்லை."
 
-#: plugins/libarchive/readwritelibarchiveplugin.cpp:240
+#: plugins/libarchive/readwritelibarchiveplugin.cpp:241
 #, kde-format
 msgctxt "@info"
 msgid "Could not open the archive for writing entries."
 msgstr "காப்பகத்தில் எழுதுமாறு அதை திறக்க முடியவில்லை."
 
-#: plugins/libarchive/readwritelibarchiveplugin.cpp:287
+#: plugins/libarchive/readwritelibarchiveplugin.cpp:288
 #, kde-format
 msgid "The compression type '%1' is not supported by Ark."
 msgstr "'%1' என்ற சுருக்க முறை, ஆர்க்கால் ஆதரிக்கப்படாத‍து."
 
-#: plugins/libarchive/readwritelibarchiveplugin.cpp:294
-#: plugins/libarchive/readwritelibarchiveplugin.cpp:364
-#: plugins/libarchive/readwritelibarchiveplugin.cpp:376
+#: plugins/libarchive/readwritelibarchiveplugin.cpp:295
+#: plugins/libarchive/readwritelibarchiveplugin.cpp:365
+#: plugins/libarchive/readwritelibarchiveplugin.cpp:377
 #, kde-format
 msgctxt "@info"
 msgid "Could not set the compression method."
 msgstr "சுருக்க முறையை அமைக்க முடியவில்லை."
 
-#: plugins/libarchive/readwritelibarchiveplugin.cpp:399
+#: plugins/libarchive/readwritelibarchiveplugin.cpp:400
 #, kde-format
 msgctxt "@info"
 msgid "Could not set the compression level."
 msgstr "சுருக்க அளவை அமைக்க முடியவில்லை."
 
-#: plugins/libarchive/readwritelibarchiveplugin.cpp:516
+#: plugins/libarchive/readwritelibarchiveplugin.cpp:517
 #, kde-format
 msgctxt "@info"
 msgid "Could not compress entry, operation aborted."
 msgstr "உருப்படியை சுருக்க முடியவில்லை, பணி கைவிடப்பட்டது."
 
-#: plugins/libarchive/readwritelibarchiveplugin.cpp:559
+#: plugins/libarchive/readwritelibarchiveplugin.cpp:560
 #, kde-format
 msgctxt "@info Error in a message box"
 msgid "Could not compress entry."

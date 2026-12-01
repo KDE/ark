@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ark\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-27 01:08+0000\n"
+"POT-Creation-Date: 2026-12-01 01:04+0000\n"
 "PO-Revision-Date: 2024-12-25 19:45+0530\n"
 "Last-Translator: kali <shreekantkalwar@gmail.com>\n"
 "Language-Team: Sanskrit <kde-i18n-doc@kde.org>\n"
@@ -627,18 +627,18 @@ msgstr "सञ्चिकायाः आकारानुसारं पू�
 msgid "Preview file size limit in megabytes."
 msgstr "मेगाबाइट् मध्ये सञ्चिकायाः आकारस्य सीमां पूर्वावलोकनं कुर्वन्तु ।"
 
-#: kerfuffle/cliinterface.cpp:236
+#: kerfuffle/cliinterface.cpp:237
 #, kde-kuit-format
 msgctxt "@info"
 msgid "Failed to locate program <filename>%1</filename> on disk."
 msgstr "डिस्कमध्ये <filename>%1</filename> इति कार्यक्रमस्य स्थानं ज्ञातुं असफलम् ।"
 
-#: kerfuffle/cliinterface.cpp:346
+#: kerfuffle/cliinterface.cpp:347
 #, kde-format
 msgid "Extraction failed. Make sure that enough space is available."
 msgstr "निष्कर्षणं असफलम् अभवत् । पर्याप्तं स्थानं उपलब्धं भवति इति सुनिश्चितं कुर्वन्तु।"
 
-#: kerfuffle/cliinterface.cpp:349
+#: kerfuffle/cliinterface.cpp:350
 #, kde-format
 msgid ""
 "Extraction failed. Make sure you provided the correct password and that "
@@ -647,7 +647,7 @@ msgstr ""
 "निष्कर्षणं असफलम् अभवत् । भवता सम्यक् गुप्तशब्दः प्रदत्तः इति सुनिश्चितं कुर्वन्तु तथा च पर्याप्तं "
 "स्थानं उपलब्धम् अस्ति इति।"
 
-#: kerfuffle/cliinterface.cpp:360 kerfuffle/cliinterface.cpp:481
+#: kerfuffle/cliinterface.cpp:361 kerfuffle/cliinterface.cpp:482
 #, kde-format
 msgctxt "@info"
 msgid "Could not move the extracted file to the destination directory."
@@ -655,24 +655,24 @@ msgid_plural "Could not move the extracted files to the destination directory."
 msgstr[0] "निष्कासितां सञ्चिकां गन्तव्यनिर्देशिकायां स्थानान्तरयितुं न शक्तवान् ।"
 msgstr[1] "निष्कासितसञ्चिकाः गन्तव्यनिर्देशिकायां स्थानान्तरयितुं न शक्तवान् ।"
 
-#: kerfuffle/cliinterface.cpp:836
+#: kerfuffle/cliinterface.cpp:837
 #, kde-format
 msgctxt "@info"
 msgid "Extraction failed because the disk is full."
 msgstr "डिस्क पूर्णा अस्ति इति कारणेन निष्कर्षणं विफलम् अभवत् ।"
 
-#: kerfuffle/cliinterface.cpp:843 plugins/cliarjplugin/cliplugin.cpp:145
+#: kerfuffle/cliinterface.cpp:844 plugins/cliarjplugin/cliplugin.cpp:146
 #, kde-format
 msgctxt "@info"
 msgid "Extraction failed: Incorrect password"
 msgstr "निष्कर्षणं विफलम्: अशुद्धगुप्तशब्दः"
 
-#: kerfuffle/cliinterface.cpp:877
+#: kerfuffle/cliinterface.cpp:878
 #, kde-format
 msgid "Incorrect password."
 msgstr "अशुद्धगुप्तशब्दः।"
 
-#: kerfuffle/cliinterface.cpp:899
+#: kerfuffle/cliinterface.cpp:900
 #, kde-format
 msgid "Ark does not currently support testing this archive."
 msgstr "Ark सम्प्रति अस्य संग्रहस्य परीक्षणस्य समर्थनं न करोति ।"
@@ -2072,32 +2072,32 @@ msgstr ""
 "विलोपनक्रिया विफलम् अभवत् । 7z उन्नयनं कर्तुं वा विन्याससंवादे 7z प्लगिन् निष्क्रियं कर्तुं वा "
 "प्रयतस्व ।"
 
-#: plugins/cliarjplugin/cliplugin.cpp:322
+#: plugins/cliarjplugin/cliplugin.cpp:323
 #, kde-format
 msgid "ARJ old"
 msgstr "ARJold"
 
-#: plugins/cliarjplugin/cliplugin.cpp:323
+#: plugins/cliarjplugin/cliplugin.cpp:324
 #, kde-format
 msgid "ARJ"
 msgstr "आर्जे"
 
-#: plugins/cliarjplugin/cliplugin.cpp:324
+#: plugins/cliarjplugin/cliplugin.cpp:325
 #, kde-format
 msgid "GOST256"
 msgstr "GOST256"
 
-#: plugins/cliarjplugin/cliplugin.cpp:325
+#: plugins/cliarjplugin/cliplugin.cpp:326
 #, kde-format
 msgid "GOST256L"
 msgstr "GOST256L"
 
-#: plugins/cliarjplugin/cliplugin.cpp:326
+#: plugins/cliarjplugin/cliplugin.cpp:327
 #, kde-format
 msgid "GOST 40-bit"
 msgstr "GOST 40-बिट्"
 
-#: plugins/cliarjplugin/cliplugin.cpp:328
+#: plugins/cliarjplugin/cliplugin.cpp:329
 #, kde-format
 msgid "unknown"
 msgstr "अज्ञात"
@@ -2194,49 +2194,49 @@ msgctxt "@info"
 msgid "Archive corrupted or insufficient permissions."
 msgstr "दूषितं वा अपर्याप्तं वा अनुमतिं संग्रहयन्तु।"
 
-#: plugins/libarchive/readwritelibarchiveplugin.cpp:217
+#: plugins/libarchive/readwritelibarchiveplugin.cpp:218
 #, kde-format
 msgctxt "@info"
 msgid "Failed to create a temporary file for writing data."
 msgstr "दत्तांशलेखनार्थं अस्थायीसञ्चिकां निर्मातुं असफलम् ।"
 
-#: plugins/libarchive/readwritelibarchiveplugin.cpp:223
+#: plugins/libarchive/readwritelibarchiveplugin.cpp:224
 #, kde-format
 msgid "The archive writer could not be initialized."
 msgstr "अभिलेखलेखकः आरम्भं कर्तुं न शक्तवान् ।"
 
-#: plugins/libarchive/readwritelibarchiveplugin.cpp:240
+#: plugins/libarchive/readwritelibarchiveplugin.cpp:241
 #, kde-format
 msgctxt "@info"
 msgid "Could not open the archive for writing entries."
 msgstr "प्रविष्टीनां लेखनार्थं अभिलेखागारं उद्घाटयितुं न शक्तवान्।"
 
-#: plugins/libarchive/readwritelibarchiveplugin.cpp:287
+#: plugins/libarchive/readwritelibarchiveplugin.cpp:288
 #, kde-format
 msgid "The compression type '%1' is not supported by Ark."
 msgstr "'%1' इति संपीडनप्रकारः Ark द्वारा समर्थितः नास्ति ।"
 
-#: plugins/libarchive/readwritelibarchiveplugin.cpp:294
-#: plugins/libarchive/readwritelibarchiveplugin.cpp:364
-#: plugins/libarchive/readwritelibarchiveplugin.cpp:376
+#: plugins/libarchive/readwritelibarchiveplugin.cpp:295
+#: plugins/libarchive/readwritelibarchiveplugin.cpp:365
+#: plugins/libarchive/readwritelibarchiveplugin.cpp:377
 #, kde-format
 msgctxt "@info"
 msgid "Could not set the compression method."
 msgstr "संपीडनविधिं सेट् कर्तुं न शक्तवान् ।"
 
-#: plugins/libarchive/readwritelibarchiveplugin.cpp:399
+#: plugins/libarchive/readwritelibarchiveplugin.cpp:400
 #, kde-format
 msgctxt "@info"
 msgid "Could not set the compression level."
 msgstr "संपीडनस्तरं सेट् कर्तुं न शक्तवान् ।"
 
-#: plugins/libarchive/readwritelibarchiveplugin.cpp:516
+#: plugins/libarchive/readwritelibarchiveplugin.cpp:517
 #, kde-format
 msgctxt "@info"
 msgid "Could not compress entry, operation aborted."
 msgstr "प्रवेशं संपीडयितुं न शक्तवान्, कार्यं निरस्तम्।"
 
-#: plugins/libarchive/readwritelibarchiveplugin.cpp:559
+#: plugins/libarchive/readwritelibarchiveplugin.cpp:560
 #, kde-format
 msgctxt "@info Error in a message box"
 msgid "Could not compress entry."
