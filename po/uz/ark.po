@@ -1562,7 +1562,7 @@ msgstr "Ramziy havola"
 #: part/infopanel.cpp:109
 #, kde-format
 msgid "Unknown size"
-msgstr "Nomalum ölçam"
+msgstr "Nomaʼlum ölçam"
 
 #: part/infopanel.cpp:126
 #, kde-format
