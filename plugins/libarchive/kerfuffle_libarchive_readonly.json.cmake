@@ -128,7 +128,7 @@
         "Name[sr@latin]": "Priključak za libarchive (formati samo‑za‑čitanje)",
         "Name[sr]": "Прикључак за Либархив (формати само‑за‑читање)",
         "Name[sv]": "Libarchive-insticksprogram (endast läsningsformat)",
-        "Name[tr]": "Libarchive eklentisi (saltokunur biçimler)",
+        "Name[tr]": "Libarchive eklentisi (salt okunur biçimler)",
         "Name[uk]": "Додаток libarchive (формати лише для читання)",
         "Name[uz]": "Libarchive plagini (faqat öqiş uçun formatlar)",
         "Name[zh_CN]": "Libarchive 插件 (只读格式)",
