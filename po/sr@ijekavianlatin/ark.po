@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ark\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-01 01:04+0000\n"
+"POT-Creation-Date: 2026-12-09 01:10+0000\n"
 "PO-Revision-Date: 2026-10-09 16:00+0200\n"
 "Last-Translator: Nemanja Hiršl <nemhirsl@gmail.com>\n"
 "Language-Team: Serbian <kde-i18n-sr@kde.org>\n"
@@ -126,7 +126,7 @@ msgctxt ""
 msgid "Compress to \"%1\""
 msgstr "Kompresuj u „%1“"
 
-#: app/compressfileitemaction.cpp:111 kerfuffle/addtoarchive.cpp:269
+#: app/compressfileitemaction.cpp:111 kerfuffle/addtoarchive.cpp:272
 #, kde-format
 msgctxt "Default name of a newly-created multi-file archive"
 msgid "Archive"
@@ -548,27 +548,36 @@ msgid "Files/Folders to Compress"
 msgstr "Fajlovi i fascikle za kompresovanje"
 
 # >> @title:window
-#: kerfuffle/addtoarchive.cpp:78
+#: kerfuffle/addtoarchive.cpp:79
 #, kde-format
 msgid "Compress to Archive"
 msgstr "Kompresovanje u arhivu"
 
-#: kerfuffle/addtoarchive.cpp:132
+#: kerfuffle/addtoarchive.cpp:133
 #, kde-format
 msgid "No input files were given."
 msgstr "Nije dat nijedan ulazni fajl."
 
-# >! <command> is wrong here.
-#: kerfuffle/addtoarchive.cpp:140
-#, kde-kuit-format
-msgid ""
-"You need to either supply a filename for the archive or a suffix (such as "
-"rar, tar.gz) with the <command>--autofilename</command> argument."
-msgstr ""
-"Morate ili zadati ime fajla za arhivu ili sufiks (kao što su rar, tar.gz, "
-"itd.) uz opciju --autofilename."
+#: kerfuffle/addtoarchive.cpp:142
+#, fuzzy, kde-format
+#| msgid "Filename:"
+msgid "Filename"
+msgstr "Ime fajla:"
 
-#: kerfuffle/addtoarchive.cpp:206 part/part.cpp:865
+# rewrite-msgid: /from the archive//
+#: kerfuffle/addtoarchive.cpp:142
+#, fuzzy, kde-format
+#| msgid "Deleting a file from the archive"
+#| msgid_plural "Deleting %1 files"
+msgid "Supply a filename for the new archive:"
+msgstr "Brišem %1 fajl"
+
+#: kerfuffle/addtoarchive.cpp:153
+#, kde-format
+msgid "You need to supply a filename!"
+msgstr ""
+
+#: kerfuffle/addtoarchive.cpp:209 part/part.cpp:865
 #, kde-kuit-format
 msgctxt "@info"
 msgid ""
@@ -577,7 +586,7 @@ msgid ""
 msgstr ""
 "Arhiva <filename>%1</filename> već postoji. Želite li da je prebrišete?"
 
-#: kerfuffle/addtoarchive.cpp:207 part/part.cpp:866
+#: kerfuffle/addtoarchive.cpp:210 part/part.cpp:866
 #, kde-format
 msgctxt "@title:window"
 msgid "File Exists"
@@ -2394,3 +2403,11 @@ msgstr "Ne mogu da kopiram stavku: %1"
 #, kde-kuit-format
 msgid "Failed to set metadata for entry: %1"
 msgstr "Ne mogu da postavim metapodatke za stavku: %1"
+
+# >! <command> is wrong here.
+#~ msgid ""
+#~ "You need to either supply a filename for the archive or a suffix (such as "
+#~ "rar, tar.gz) with the <command>--autofilename</command> argument."
+#~ msgstr ""
+#~ "Morate ili zadati ime fajla za arhivu ili sufiks (kao što su rar, tar.gz, "
+#~ "itd.) uz opciju --autofilename."

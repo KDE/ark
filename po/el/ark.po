@@ -20,7 +20,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ark\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-01 01:04+0000\n"
+"POT-Creation-Date: 2026-12-09 01:10+0000\n"
 "PO-Revision-Date: 2024-08-26 09:39+0300\n"
 "Last-Translator: Αντώνης Γέραλης <capoiosct@gmail.com>\n"
 "Language-Team: Greek <kde-i18n-doc@kde.org>\n"
@@ -135,7 +135,7 @@ msgctxt ""
 msgid "Compress to \"%1\""
 msgstr "Συμπίεση στο «%1»"
 
-#: app/compressfileitemaction.cpp:111 kerfuffle/addtoarchive.cpp:269
+#: app/compressfileitemaction.cpp:111 kerfuffle/addtoarchive.cpp:272
 #, kde-format
 msgctxt "Default name of a newly-created multi-file archive"
 msgid "Archive"
@@ -558,26 +558,34 @@ msgstr "Προσθήκη"
 msgid "Files/Folders to Compress"
 msgstr "Αρχεία/φάκελοι για συμπίεση"
 
-#: kerfuffle/addtoarchive.cpp:78
+#: kerfuffle/addtoarchive.cpp:79
 #, kde-format
 msgid "Compress to Archive"
 msgstr "Συμπίεση σε αρχειοθήκη"
 
-#: kerfuffle/addtoarchive.cpp:132
+#: kerfuffle/addtoarchive.cpp:133
 #, kde-format
 msgid "No input files were given."
 msgstr "Δεν δόθηκαν αρχεία εισόδου."
 
-#: kerfuffle/addtoarchive.cpp:140
-#, kde-kuit-format
-msgid ""
-"You need to either supply a filename for the archive or a suffix (such as "
-"rar, tar.gz) with the <command>--autofilename</command> argument."
-msgstr ""
-"Θα πρέπει να δώσετε ένα όνομα αρχείου για την αρχειοθήκη ή ένα επίθεμα (όπως "
-"rar, tar.tz) με την παράμετρο <command>--autofilename</command>."
+#: kerfuffle/addtoarchive.cpp:142
+#, fuzzy, kde-format
+#| msgid "Filename:"
+msgid "Filename"
+msgstr "Όνομα αρχείου:"
 
-#: kerfuffle/addtoarchive.cpp:206 part/part.cpp:865
+#: kerfuffle/addtoarchive.cpp:142
+#, fuzzy, kde-format
+#| msgid "Please select a filename for the archive."
+msgid "Supply a filename for the new archive:"
+msgstr "Παρακαλώ επιλέξτε ένα όνομα αρχείου για την αρχειοθήκη."
+
+#: kerfuffle/addtoarchive.cpp:153
+#, kde-format
+msgid "You need to supply a filename!"
+msgstr ""
+
+#: kerfuffle/addtoarchive.cpp:209 part/part.cpp:865
 #, kde-kuit-format
 msgctxt "@info"
 msgid ""
@@ -587,7 +595,7 @@ msgstr ""
 "Η αρχειοθήκη <filename>%1</filename> υπάρχει ήδη. Επιθυμείτε την "
 "αντικατάστασή της;"
 
-#: kerfuffle/addtoarchive.cpp:207 part/part.cpp:866
+#: kerfuffle/addtoarchive.cpp:210 part/part.cpp:866
 #, kde-format
 msgctxt "@title:window"
 msgid "File Exists"
@@ -2398,6 +2406,13 @@ msgstr "Αποτυχία αντιγραφής εγγραφής: %1"
 msgid "Failed to set metadata for entry: %1"
 msgstr "Αποτυχία ρύθμισης μεταδεδομένων για εγγραφή: %1"
 
+#~ msgid ""
+#~ "You need to either supply a filename for the archive or a suffix (such as "
+#~ "rar, tar.gz) with the <command>--autofilename</command> argument."
+#~ msgstr ""
+#~ "Θα πρέπει να δώσετε ένα όνομα αρχείου για την αρχειοθήκη ή ένα επίθεμα "
+#~ "(όπως rar, tar.tz) με την παράμετρο <command>--autofilename</command>."
+
 #~ msgid "Open Archive..."
 #~ msgstr "Άνοιγμα αρχειοθήκης..."
 
@@ -2705,9 +2720,6 @@ msgstr "Αποτυχία ρύθμισης μεταδεδομένων για εγ
 #~ msgctxt "@action:inmenu"
 #~ msgid "&Edit Comment"
 #~ msgstr "Σχόλιο"
-
-#~ msgid "Please select a filename for the archive."
-#~ msgstr "Παρακαλώ επιλέξτε ένα όνομα αρχείου για την αρχειοθήκη."
 
 #~ msgid "No file selected"
 #~ msgstr "Δεν επιλέχθηκε αρχείο"

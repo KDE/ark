@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ark\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-01 01:04+0000\n"
+"POT-Creation-Date: 2026-12-09 01:10+0000\n"
 "PO-Revision-Date: 2026-12-05 14:35+0100\n"
 "Last-Translator: Karl Ove Hufthammer <karl@huftis.org>\n"
 "Language-Team: Norwegian Nynorsk <l10n-no@nuug.no>\n"
@@ -124,7 +124,7 @@ msgctxt ""
 msgid "Compress to \"%1\""
 msgstr "Komprimer til «%1»"
 
-#: app/compressfileitemaction.cpp:111 kerfuffle/addtoarchive.cpp:269
+#: app/compressfileitemaction.cpp:111 kerfuffle/addtoarchive.cpp:272
 #, kde-format
 msgctxt "Default name of a newly-created multi-file archive"
 msgid "Archive"
@@ -536,26 +536,35 @@ msgstr "Legg til"
 msgid "Files/Folders to Compress"
 msgstr "Filer og mapper som skal komprimerast"
 
-#: kerfuffle/addtoarchive.cpp:78
+#: kerfuffle/addtoarchive.cpp:79
 #, kde-format
 msgid "Compress to Archive"
 msgstr "Komprimer til arkiv"
 
-#: kerfuffle/addtoarchive.cpp:132
+#: kerfuffle/addtoarchive.cpp:133
 #, kde-format
 msgid "No input files were given."
 msgstr "Ingen innfiler vart oppgjevne."
 
-#: kerfuffle/addtoarchive.cpp:140
-#, kde-kuit-format
-msgid ""
-"You need to either supply a filename for the archive or a suffix (such as "
-"rar, tar.gz) with the <command>--autofilename</command> argument."
-msgstr ""
-"Du må anten oppgje eit filnamn til arkivet eller eit etternamn (for eksempel "
-"«rar» eller «tar.gz») med <command>--autofilename</command>-argumentet."
+#: kerfuffle/addtoarchive.cpp:142
+#, fuzzy, kde-format
+#| msgid "Filename:"
+msgid "Filename"
+msgstr "Filnamn:"
 
-#: kerfuffle/addtoarchive.cpp:206 part/part.cpp:865
+#: kerfuffle/addtoarchive.cpp:142
+#, fuzzy, kde-format
+#| msgid "Deleting a file from the archive"
+#| msgid_plural "Deleting %1 files"
+msgid "Supply a filename for the new archive:"
+msgstr "Slettar éi fil frå arkivet"
+
+#: kerfuffle/addtoarchive.cpp:153
+#, kde-format
+msgid "You need to supply a filename!"
+msgstr ""
+
+#: kerfuffle/addtoarchive.cpp:209 part/part.cpp:865
 #, kde-kuit-format
 msgctxt "@info"
 msgid ""
@@ -564,7 +573,7 @@ msgid ""
 msgstr ""
 "Arkivfila <filename>%1</filename> finst frå før. Vil du skriva over ho?"
 
-#: kerfuffle/addtoarchive.cpp:207 part/part.cpp:866
+#: kerfuffle/addtoarchive.cpp:210 part/part.cpp:866
 #, kde-format
 msgctxt "@title:window"
 msgid "File Exists"
@@ -2328,3 +2337,11 @@ msgstr "Klarte ikkje kopiera oppføring: %1"
 #, kde-kuit-format
 msgid "Failed to set metadata for entry: %1"
 msgstr "Klarte ikkje definera metadata for oppføring: %1"
+
+#~ msgid ""
+#~ "You need to either supply a filename for the archive or a suffix (such as "
+#~ "rar, tar.gz) with the <command>--autofilename</command> argument."
+#~ msgstr ""
+#~ "Du må anten oppgje eit filnamn til arkivet eller eit etternamn (for "
+#~ "eksempel «rar» eller «tar.gz») med <command>--autofilename</command>-"
+#~ "argumentet."

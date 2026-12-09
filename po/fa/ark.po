@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ark\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-01 01:04+0000\n"
+"POT-Creation-Date: 2026-12-09 01:10+0000\n"
 "PO-Revision-Date: 2026-06-29 12:20+0330\n"
 "Last-Translator: Sohrab Behdani <behdanisohrab@proton.me>\n"
 "Language-Team: fa\n"
@@ -125,7 +125,7 @@ msgctxt ""
 msgid "Compress to \"%1\""
 msgstr "باز کردن بایگانی"
 
-#: app/compressfileitemaction.cpp:111 kerfuffle/addtoarchive.cpp:269
+#: app/compressfileitemaction.cpp:111 kerfuffle/addtoarchive.cpp:272
 #, fuzzy, kde-format
 #| msgid "Open an archive"
 msgctxt "Default name of a newly-created multi-file archive"
@@ -551,27 +551,36 @@ msgstr "افزودن"
 msgid "Files/Folders to Compress"
 msgstr "پرونده‌ها/پوشه‌ها برای فشرده‌سازی"
 
-#: kerfuffle/addtoarchive.cpp:78
+#: kerfuffle/addtoarchive.cpp:79
 #, fuzzy, kde-format
 #| msgid "Open an archive"
 msgid "Compress to Archive"
 msgstr "باز کردن بایگانی"
 
-#: kerfuffle/addtoarchive.cpp:132
+#: kerfuffle/addtoarchive.cpp:133
 #, kde-format
 msgid "No input files were given."
 msgstr "هیچ پرونده‌ای به عنوان ورودی داده نشد."
 
-#: kerfuffle/addtoarchive.cpp:140
-#, kde-kuit-format
-msgid ""
-"You need to either supply a filename for the archive or a suffix (such as "
-"rar, tar.gz) with the <command>--autofilename</command> argument."
-msgstr ""
-"باید یا نامی برای بایگانی ارائه کنید، یا یک پسوند (مانند rar یا tar.gz) را "
-"همراه با آرگومان <command>--autofilename</command> مشخص کنید."
+#: kerfuffle/addtoarchive.cpp:142
+#, fuzzy, kde-format
+#| msgid "Open an archive"
+msgid "Filename"
+msgstr "باز کردن بایگانی"
 
-#: kerfuffle/addtoarchive.cpp:206 part/part.cpp:865
+#: kerfuffle/addtoarchive.cpp:142
+#, fuzzy, kde-format
+#| msgid "Deleting a file from the archive"
+#| msgid_plural "Deleting %1 files"
+msgid "Supply a filename for the new archive:"
+msgstr "حذف %1 پرونده"
+
+#: kerfuffle/addtoarchive.cpp:153
+#, kde-format
+msgid "You need to supply a filename!"
+msgstr ""
+
+#: kerfuffle/addtoarchive.cpp:209 part/part.cpp:865
 #, fuzzy, kde-kuit-format
 msgctxt "@info"
 msgid ""
@@ -579,7 +588,7 @@ msgid ""
 "it?"
 msgstr "فشار برای افزودن پرونده‌ها به بایگانی"
 
-#: kerfuffle/addtoarchive.cpp:207 part/part.cpp:866
+#: kerfuffle/addtoarchive.cpp:210 part/part.cpp:866
 #, kde-format
 msgctxt "@title:window"
 msgid "File Exists"
@@ -2395,6 +2404,13 @@ msgstr "کپی مدخل ناموفق بود: %1"
 msgid "Failed to set metadata for entry: %1"
 msgstr "فشار برای افزودن پرونده‌ها به بایگانی"
 
+#~ msgid ""
+#~ "You need to either supply a filename for the archive or a suffix (such as "
+#~ "rar, tar.gz) with the <command>--autofilename</command> argument."
+#~ msgstr ""
+#~ "باید یا نامی برای بایگانی ارائه کنید، یا یک پسوند (مانند rar یا tar.gz) "
+#~ "را همراه با آرگومان <command>--autofilename</command> مشخص کنید."
+
 #, fuzzy
 #~| msgid "Open an archive"
 #~ msgid "Open Archive..."
@@ -2581,12 +2597,6 @@ msgstr "فشار برای افزودن پرونده‌ها به بایگانی"
 #~ msgctxt "@title:window"
 #~ msgid "Add Folder"
 #~ msgstr "افزودن پوشه"
-
-#, fuzzy
-#~| msgid "Deleting a file from the archive"
-#~| msgid_plural "Deleting %1 files"
-#~ msgid "Please select a filename for the archive."
-#~ msgstr "حذف %1 پرونده"
 
 #, fuzzy
 #~| msgctxt "action, to open an archive"

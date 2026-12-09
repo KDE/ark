@@ -14,7 +14,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ark\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-01 01:04+0000\n"
+"POT-Creation-Date: 2026-12-09 01:10+0000\n"
 "PO-Revision-Date: 2026-06-14 21:21+0900\n"
 "Last-Translator: Mint <5602mint@gmail.com>\n"
 "Language-Team: Japanese <kde-i18n-doc@kde.org>\n"
@@ -136,7 +136,7 @@ msgid "Compress to \"%1\""
 msgstr "「%1」に圧縮"
 
 # @info:tooltip
-#: app/compressfileitemaction.cpp:111 kerfuffle/addtoarchive.cpp:269
+#: app/compressfileitemaction.cpp:111 kerfuffle/addtoarchive.cpp:272
 #, kde-format
 msgctxt "Default name of a newly-created multi-file archive"
 msgid "Archive"
@@ -554,26 +554,36 @@ msgstr "追加"
 msgid "Files/Folders to Compress"
 msgstr "圧縮するファイル/フォルダ"
 
-#: kerfuffle/addtoarchive.cpp:78
+#: kerfuffle/addtoarchive.cpp:79
 #, kde-format
 msgid "Compress to Archive"
 msgstr "アーカイブに圧縮"
 
-#: kerfuffle/addtoarchive.cpp:132
+#: kerfuffle/addtoarchive.cpp:133
 #, kde-format
 msgid "No input files were given."
 msgstr "入力ファイルが指定されていません。"
 
-#: kerfuffle/addtoarchive.cpp:140
-#, kde-kuit-format
-msgid ""
-"You need to either supply a filename for the archive or a suffix (such as "
-"rar, tar.gz) with the <command>--autofilename</command> argument."
-msgstr ""
-"アーカイブのファイル名を指定するか、<command>--autofilename</command> 引数で"
-"拡張子 (rar、tar.gz など) を指定する必要があります。"
+# @info:tooltip
+#: kerfuffle/addtoarchive.cpp:142
+#, fuzzy, kde-format
+#| msgid "Filename:"
+msgid "Filename"
+msgstr "ファイル名:"
 
-#: kerfuffle/addtoarchive.cpp:206 part/part.cpp:865
+#: kerfuffle/addtoarchive.cpp:142
+#, fuzzy, kde-format
+#| msgid "Deleting a file from the archive"
+#| msgid_plural "Deleting %1 files"
+msgid "Supply a filename for the new archive:"
+msgstr "%1 ファイルをアーカイブから削除中"
+
+#: kerfuffle/addtoarchive.cpp:153
+#, kde-format
+msgid "You need to supply a filename!"
+msgstr ""
+
+#: kerfuffle/addtoarchive.cpp:209 part/part.cpp:865
 #, kde-kuit-format
 msgctxt "@info"
 msgid ""
@@ -581,7 +591,7 @@ msgid ""
 "it?"
 msgstr "アーカイブ <filename>%1</filename> が既に存在します。上書きしますか？"
 
-#: kerfuffle/addtoarchive.cpp:207 part/part.cpp:866
+#: kerfuffle/addtoarchive.cpp:210 part/part.cpp:866
 #, kde-format
 msgctxt "@title:window"
 msgid "File Exists"
@@ -2334,3 +2344,10 @@ msgstr "エントリをコピーできませんでした: %1"
 #, kde-kuit-format
 msgid "Failed to set metadata for entry: %1"
 msgstr "エントリのメタデータを設定できませんでした: %1"
+
+#~ msgid ""
+#~ "You need to either supply a filename for the archive or a suffix (such as "
+#~ "rar, tar.gz) with the <command>--autofilename</command> argument."
+#~ msgstr ""
+#~ "アーカイブのファイル名を指定するか、<command>--autofilename</command> 引数"
+#~ "で拡張子 (rar、tar.gz など) を指定する必要があります。"

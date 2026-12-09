@@ -13,7 +13,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ark\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-01 01:04+0000\n"
+"POT-Creation-Date: 2026-12-09 01:10+0000\n"
 "PO-Revision-Date: 2026-02-01 13:43+0530\n"
 "Last-Translator: Kishore G <kishore96@gmail.com>\n"
 "Language-Team: Tamil <kde-l10n-ta@kde.org>\n"
@@ -127,7 +127,7 @@ msgctxt ""
 msgid "Compress to \"%1\""
 msgstr "\"%1\" என்பதற்கு சுருக்கு"
 
-#: app/compressfileitemaction.cpp:111 kerfuffle/addtoarchive.cpp:269
+#: app/compressfileitemaction.cpp:111 kerfuffle/addtoarchive.cpp:272
 #, kde-format
 msgctxt "Default name of a newly-created multi-file archive"
 msgid "Archive"
@@ -540,26 +540,34 @@ msgstr "சேர்"
 msgid "Files/Folders to Compress"
 msgstr "சுருக்க வேண்டிய கோப்புகள்/அடைவுகள்"
 
-#: kerfuffle/addtoarchive.cpp:78
+#: kerfuffle/addtoarchive.cpp:79
 #, kde-format
 msgid "Compress to Archive"
 msgstr "காப்பகமாக சுருக்கு"
 
-#: kerfuffle/addtoarchive.cpp:132
+#: kerfuffle/addtoarchive.cpp:133
 #, kde-format
 msgid "No input files were given."
 msgstr "உள்ளீட்டாக எந்த கோப்பும் தரப்படவில்லை."
 
-#: kerfuffle/addtoarchive.cpp:140
-#, kde-kuit-format
-msgid ""
-"You need to either supply a filename for the archive or a suffix (such as "
-"rar, tar.gz) with the <command>--autofilename</command> argument."
-msgstr ""
-"உருவாக்க வேண்டிய காப்பகத்திற்கான பெயரையோ, <command>--autofilename</command> "
-"விருப்பத்துடன் பின்னொட்டையோ (rar, tar.gz போல) நீங்கள் குறிப்பிட வேண்டும்."
+#: kerfuffle/addtoarchive.cpp:142
+#, fuzzy, kde-format
+#| msgid "Filename:"
+msgid "Filename"
+msgstr "கோப்புப்பெயர்:"
 
-#: kerfuffle/addtoarchive.cpp:206 part/part.cpp:865
+#: kerfuffle/addtoarchive.cpp:142
+#, fuzzy, kde-format
+#| msgid "An error occurred while adding the files to the archive."
+msgid "Supply a filename for the new archive:"
+msgstr "காப்பகத்தில்  கோப்புகளை சேக்ககும் பொழ்து சிக்கல் "
+
+#: kerfuffle/addtoarchive.cpp:153
+#, kde-format
+msgid "You need to supply a filename!"
+msgstr ""
+
+#: kerfuffle/addtoarchive.cpp:209 part/part.cpp:865
 #, kde-kuit-format
 msgctxt "@info"
 msgid ""
@@ -567,7 +575,7 @@ msgid ""
 "it?"
 msgstr "<filename>%1</filename> என்ற காப்பகம் ஏற்கனவேயுள்ளது. அதனை மேலெழுத வேண்டுமா?"
 
-#: kerfuffle/addtoarchive.cpp:207 part/part.cpp:866
+#: kerfuffle/addtoarchive.cpp:210 part/part.cpp:866
 #, kde-format
 msgctxt "@title:window"
 msgid "File Exists"
@@ -2317,6 +2325,13 @@ msgstr "பதிவை நகலெடுக்க முடியவில்�
 msgid "Failed to set metadata for entry: %1"
 msgstr "பதிவின் மேனிலைத் தரவை (metadata-வை) அமைக்க முடியவில்லை: %1"
 
+#~ msgid ""
+#~ "You need to either supply a filename for the archive or a suffix (such as "
+#~ "rar, tar.gz) with the <command>--autofilename</command> argument."
+#~ msgstr ""
+#~ "உருவாக்க வேண்டிய காப்பகத்திற்கான பெயரையோ, <command>--autofilename</command> "
+#~ "விருப்பத்துடன் பின்னொட்டையோ (rar, tar.gz போல) நீங்கள் குறிப்பிட வேண்டும்."
+
 #~ msgid "Open Archive..."
 #~ msgstr "காப்பகத்தை திற..."
 
@@ -2556,11 +2571,6 @@ msgstr "பதிவின் மேனிலைத் தரவை (metadata-�
 #~| msgid "&Action"
 #~ msgid "ActionsLabel"
 #~ msgstr "&செயல்"
-
-#, fuzzy
-#~| msgid "An error occurred while adding the files to the archive."
-#~ msgid "Please select a filename for the archive."
-#~ msgstr "காப்பகத்தில்  கோப்புகளை சேக்ககும் பொழ்து சிக்கல் "
 
 #, fuzzy
 #~| msgid "0 files selected"

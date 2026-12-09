@@ -13,7 +13,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ark\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-01 01:04+0000\n"
+"POT-Creation-Date: 2026-12-09 01:10+0000\n"
 "PO-Revision-Date: 2023-12-06 19:15+0100\n"
 "Last-Translator: Roman Paholik <wizzardsk@gmail.com>\n"
 "Language-Team: Slovak <kde-sk@linux.sk>\n"
@@ -130,7 +130,7 @@ msgctxt ""
 msgid "Compress to \"%1\""
 msgstr "Komprimovať do „%1\""
 
-#: app/compressfileitemaction.cpp:111 kerfuffle/addtoarchive.cpp:269
+#: app/compressfileitemaction.cpp:111 kerfuffle/addtoarchive.cpp:272
 #, kde-format
 msgctxt "Default name of a newly-created multi-file archive"
 msgid "Archive"
@@ -543,26 +543,34 @@ msgstr "Pridať"
 msgid "Files/Folders to Compress"
 msgstr "Súbory/priečinky na komprimáciu"
 
-#: kerfuffle/addtoarchive.cpp:78
+#: kerfuffle/addtoarchive.cpp:79
 #, kde-format
 msgid "Compress to Archive"
 msgstr "Komprimovať do archívu"
 
-#: kerfuffle/addtoarchive.cpp:132
+#: kerfuffle/addtoarchive.cpp:133
 #, kde-format
 msgid "No input files were given."
 msgstr "Neboli zadané žiadne vstupné súbory."
 
-#: kerfuffle/addtoarchive.cpp:140
-#, kde-kuit-format
-msgid ""
-"You need to either supply a filename for the archive or a suffix (such as "
-"rar, tar.gz) with the <command>--autofilename</command> argument."
-msgstr ""
-"S argumentom <command>--autofilename</command> musíte zadať buď názov "
-"archívu alebo príponu (ako napr. rar, tar.gz)."
+#: kerfuffle/addtoarchive.cpp:142
+#, fuzzy, kde-format
+#| msgid "Filename:"
+msgid "Filename"
+msgstr "Názov súboru:"
 
-#: kerfuffle/addtoarchive.cpp:206 part/part.cpp:865
+#: kerfuffle/addtoarchive.cpp:142
+#, fuzzy, kde-format
+#| msgid "Please select a filename for the archive."
+msgid "Supply a filename for the new archive:"
+msgstr "Prosím, vyberte názov súboru pre archív."
+
+#: kerfuffle/addtoarchive.cpp:153
+#, kde-format
+msgid "You need to supply a filename!"
+msgstr ""
+
+#: kerfuffle/addtoarchive.cpp:209 part/part.cpp:865
 #, kde-kuit-format
 msgctxt "@info"
 msgid ""
@@ -570,7 +578,7 @@ msgid ""
 "it?"
 msgstr "Archív <filename>%1</filename> už existuje. Chcete ho prepísať?"
 
-#: kerfuffle/addtoarchive.cpp:207 part/part.cpp:866
+#: kerfuffle/addtoarchive.cpp:210 part/part.cpp:866
 #, kde-format
 msgctxt "@title:window"
 msgid "File Exists"
@@ -2336,6 +2344,13 @@ msgstr "Zlyhalo kopírovanie položky: %1"
 msgid "Failed to set metadata for entry: %1"
 msgstr "Zlyhalo nastavenie meta údajov pre položku: %1"
 
+#~ msgid ""
+#~ "You need to either supply a filename for the archive or a suffix (such as "
+#~ "rar, tar.gz) with the <command>--autofilename</command> argument."
+#~ msgstr ""
+#~ "S argumentom <command>--autofilename</command> musíte zadať buď názov "
+#~ "archívu alebo príponu (ako napr. rar, tar.gz)."
+
 #~ msgid "Open Archive..."
 #~ msgstr "Otvoriť archív..."
 
@@ -2636,9 +2651,6 @@ msgstr "Zlyhalo nastavenie meta údajov pre položku: %1"
 
 #~ msgid "The password cannot be empty."
 #~ msgstr "Heslo nesmie byť prázdne."
-
-#~ msgid "Please select a filename for the archive."
-#~ msgstr "Prosím, vyberte názov súboru pre archív."
 
 #~ msgid "No file selected"
 #~ msgstr "Nebol označený žiaden súbor"

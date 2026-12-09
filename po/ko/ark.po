@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ark\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-01 01:04+0000\n"
+"POT-Creation-Date: 2026-12-09 01:10+0000\n"
 "PO-Revision-Date: 2026-02-04 00:38+0100\n"
 "Last-Translator: Shinjo Park <kde@peremen.name>\n"
 "Language-Team: Korean <kde-kr@kde.org>\n"
@@ -122,7 +122,7 @@ msgctxt ""
 msgid "Compress to \"%1\""
 msgstr "\"%1\"(으)로 압축하기"
 
-#: app/compressfileitemaction.cpp:111 kerfuffle/addtoarchive.cpp:269
+#: app/compressfileitemaction.cpp:111 kerfuffle/addtoarchive.cpp:272
 #, kde-format
 msgctxt "Default name of a newly-created multi-file archive"
 msgid "Archive"
@@ -528,26 +528,34 @@ msgstr "추가"
 msgid "Files/Folders to Compress"
 msgstr "압축할 파일 및 폴더"
 
-#: kerfuffle/addtoarchive.cpp:78
+#: kerfuffle/addtoarchive.cpp:79
 #, kde-format
 msgid "Compress to Archive"
 msgstr "다음 파일로 압축하기"
 
-#: kerfuffle/addtoarchive.cpp:132
+#: kerfuffle/addtoarchive.cpp:133
 #, kde-format
 msgid "No input files were given."
 msgstr "입력 파일이 없습니다."
 
-#: kerfuffle/addtoarchive.cpp:140
-#, kde-kuit-format
-msgid ""
-"You need to either supply a filename for the archive or a suffix (such as "
-"rar, tar.gz) with the <command>--autofilename</command> argument."
-msgstr ""
-"압축 파일의 파일 이름을 입력하거나 <command>--autofilename</command> 인자와 "
-"같이 접미사(rar, tar.gz)를 입력해야 합니다."
+#: kerfuffle/addtoarchive.cpp:142
+#, fuzzy, kde-format
+#| msgid "Filename:"
+msgid "Filename"
+msgstr "파일 이름:"
 
-#: kerfuffle/addtoarchive.cpp:206 part/part.cpp:865
+#: kerfuffle/addtoarchive.cpp:142
+#, fuzzy, kde-format
+#| msgid "Please select a filename for the archive."
+msgid "Supply a filename for the new archive:"
+msgstr "압축 파일 이름을 입력하십시오."
+
+#: kerfuffle/addtoarchive.cpp:153
+#, kde-format
+msgid "You need to supply a filename!"
+msgstr ""
+
+#: kerfuffle/addtoarchive.cpp:209 part/part.cpp:865
 #, kde-kuit-format
 msgctxt "@info"
 msgid ""
@@ -556,7 +564,7 @@ msgid ""
 msgstr ""
 "압축 파일 <filename>%1</filename>이(가) 이미 존재합니다. 덮어쓰시겠습니까?"
 
-#: kerfuffle/addtoarchive.cpp:207 part/part.cpp:866
+#: kerfuffle/addtoarchive.cpp:210 part/part.cpp:866
 #, kde-format
 msgctxt "@title:window"
 msgid "File Exists"
@@ -2295,6 +2303,13 @@ msgstr "항목을 복사할 수 없음: %1"
 msgid "Failed to set metadata for entry: %1"
 msgstr "항목의 메타데이터를 설정할 수 없음: %1"
 
+#~ msgid ""
+#~ "You need to either supply a filename for the archive or a suffix (such as "
+#~ "rar, tar.gz) with the <command>--autofilename</command> argument."
+#~ msgstr ""
+#~ "압축 파일의 파일 이름을 입력하거나 <command>--autofilename</command> 인자"
+#~ "와 같이 접미사(rar, tar.gz)를 입력해야 합니다."
+
 #~ msgid "Open Archive..."
 #~ msgstr "압축 파일 열기..."
 
@@ -2610,9 +2625,6 @@ msgstr "항목의 메타데이터를 설정할 수 없음: %1"
 
 #~ msgid "The password cannot be empty."
 #~ msgstr "암호를 비워둘 수 없습니다."
-
-#~ msgid "Please select a filename for the archive."
-#~ msgstr "압축 파일 이름을 입력하십시오."
 
 #~ msgid "No file selected"
 #~ msgstr "파일이 선택되지 않음"

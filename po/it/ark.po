@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ark\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-01 01:04+0000\n"
+"POT-Creation-Date: 2026-12-09 01:10+0000\n"
 "PO-Revision-Date: 2026-01-18 08:57+0100\n"
 "Last-Translator: Vincenzo Reale <smart2128vr@gmail.com>\n"
 "Language-Team: Italian <kde-i18n-it@kde.org>\n"
@@ -124,7 +124,7 @@ msgctxt ""
 msgid "Compress to \"%1\""
 msgstr "Comprimi in «%1»"
 
-#: app/compressfileitemaction.cpp:111 kerfuffle/addtoarchive.cpp:269
+#: app/compressfileitemaction.cpp:111 kerfuffle/addtoarchive.cpp:272
 #, kde-format
 msgctxt "Default name of a newly-created multi-file archive"
 msgid "Archive"
@@ -543,26 +543,34 @@ msgstr "Aggiungi"
 msgid "Files/Folders to Compress"
 msgstr "File/cartelle da comprimere"
 
-#: kerfuffle/addtoarchive.cpp:78
+#: kerfuffle/addtoarchive.cpp:79
 #, kde-format
 msgid "Compress to Archive"
 msgstr "Comprimi in un archivio"
 
-#: kerfuffle/addtoarchive.cpp:132
+#: kerfuffle/addtoarchive.cpp:133
 #, kde-format
 msgid "No input files were given."
 msgstr "Nessun file è stato specificato."
 
-#: kerfuffle/addtoarchive.cpp:140
-#, kde-kuit-format
-msgid ""
-"You need to either supply a filename for the archive or a suffix (such as "
-"rar, tar.gz) with the <command>--autofilename</command> argument."
-msgstr ""
-"Devi specificare un nome per il file archivio oppure un suffisso (come rar, "
-"tar.gz) con l'argomento <command>--autofilename</command>."
+#: kerfuffle/addtoarchive.cpp:142
+#, fuzzy, kde-format
+#| msgid "Filename:"
+msgid "Filename"
+msgstr "Nome file:"
 
-#: kerfuffle/addtoarchive.cpp:206 part/part.cpp:865
+#: kerfuffle/addtoarchive.cpp:142
+#, fuzzy, kde-format
+#| msgid "Please select a filename for the archive."
+msgid "Supply a filename for the new archive:"
+msgstr "Seleziona il nome del file per l'archivio."
+
+#: kerfuffle/addtoarchive.cpp:153
+#, kde-format
+msgid "You need to supply a filename!"
+msgstr ""
+
+#: kerfuffle/addtoarchive.cpp:209 part/part.cpp:865
 #, kde-kuit-format
 msgctxt "@info"
 msgid ""
@@ -571,7 +579,7 @@ msgid ""
 msgstr ""
 "L'archivio <filename>%1</filename> esiste già. Desideri sovrascriverlo?"
 
-#: kerfuffle/addtoarchive.cpp:207 part/part.cpp:866
+#: kerfuffle/addtoarchive.cpp:210 part/part.cpp:866
 #, kde-format
 msgctxt "@title:window"
 msgid "File Exists"
@@ -2353,6 +2361,13 @@ msgstr "Impossibile copiare la voce: %1"
 msgid "Failed to set metadata for entry: %1"
 msgstr "Impossibile impostare i metadati della voce: %1"
 
+#~ msgid ""
+#~ "You need to either supply a filename for the archive or a suffix (such as "
+#~ "rar, tar.gz) with the <command>--autofilename</command> argument."
+#~ msgstr ""
+#~ "Devi specificare un nome per il file archivio oppure un suffisso (come "
+#~ "rar, tar.gz) con l'argomento <command>--autofilename</command>."
+
 #~ msgid "Open Archive..."
 #~ msgstr "Apri archivio..."
 
@@ -2677,9 +2692,6 @@ msgstr "Impossibile impostare i metadati della voce: %1"
 
 #~ msgid "The password cannot be empty."
 #~ msgstr "La password non può essere vuota."
-
-#~ msgid "Please select a filename for the archive."
-#~ msgstr "Seleziona il nome del file per l'archivio."
 
 #~ msgid "No file selected"
 #~ msgstr "Nessun file selezionato"

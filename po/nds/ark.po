@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ark\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-01 01:04+0000\n"
+"POT-Creation-Date: 2026-12-09 01:10+0000\n"
 "PO-Revision-Date: 2014-02-20 11:36+0100\n"
 "Last-Translator: Sönke Dibbern <s_dibbern@web.de>\n"
 "Language-Team: Low Saxon <kde-i18n-doc@kde.org>\n"
@@ -146,7 +146,7 @@ msgctxt ""
 msgid "Compress to \"%1\""
 msgstr "Komprimeert"
 
-#: app/compressfileitemaction.cpp:111 kerfuffle/addtoarchive.cpp:269
+#: app/compressfileitemaction.cpp:111 kerfuffle/addtoarchive.cpp:272
 #, fuzzy, kde-format
 #| msgid "Open an archive"
 msgctxt "Default name of a newly-created multi-file archive"
@@ -581,26 +581,35 @@ msgstr ""
 msgid "Files/Folders to Compress"
 msgstr "Dateien/Ornern, de Du komprimeren wullt"
 
-#: kerfuffle/addtoarchive.cpp:78
+#: kerfuffle/addtoarchive.cpp:79
 #, kde-format
 msgid "Compress to Archive"
 msgstr "To Archiev komprimeren"
 
-#: kerfuffle/addtoarchive.cpp:132
+#: kerfuffle/addtoarchive.cpp:133
 #, kde-format
 msgid "No input files were given."
 msgstr "Keen Ingaavdateien angeven"
 
-#: kerfuffle/addtoarchive.cpp:140
-#, kde-kuit-format
-msgid ""
-"You need to either supply a filename for the archive or a suffix (such as "
-"rar, tar.gz) with the <command>--autofilename</command> argument."
-msgstr ""
-"Du muttst för dat Archiev en Dateinaam oder en Suffix (as rar oder tar.gz) "
-"mit dat Argument <command>--autofilename</command> praatstellen."
+#: kerfuffle/addtoarchive.cpp:142
+#, fuzzy, kde-format
+#| msgid "Open an archive"
+msgid "Filename"
+msgstr "En Archiev opmaken"
 
-#: kerfuffle/addtoarchive.cpp:206 part/part.cpp:865
+#: kerfuffle/addtoarchive.cpp:142
+#, fuzzy, kde-format
+#| msgid "Deleting a file from the archive"
+#| msgid_plural "Deleting %1 files"
+msgid "Supply a filename for the new archive:"
+msgstr "En Datei warrt ut dat Archiev wegdaan"
+
+#: kerfuffle/addtoarchive.cpp:153
+#, kde-format
+msgid "You need to supply a filename!"
+msgstr ""
+
+#: kerfuffle/addtoarchive.cpp:209 part/part.cpp:865
 #, fuzzy, kde-kuit-format
 #| msgctxt "@info"
 #| msgid ""
@@ -613,7 +622,7 @@ msgid ""
 msgstr ""
 "Dat gifft dat Archiev <filename>%1</filename> al. Wullt Du dat opmaken?"
 
-#: kerfuffle/addtoarchive.cpp:207 part/part.cpp:866
+#: kerfuffle/addtoarchive.cpp:210 part/part.cpp:866
 #, kde-format
 msgctxt "@title:window"
 msgid "File Exists"
@@ -2520,6 +2529,13 @@ msgstr ""
 msgid "Failed to set metadata for entry: %1"
 msgstr "Programm <filename>%2</filename> lett sik nich op de Fastplaat finnen."
 
+#~ msgid ""
+#~ "You need to either supply a filename for the archive or a suffix (such as "
+#~ "rar, tar.gz) with the <command>--autofilename</command> argument."
+#~ msgstr ""
+#~ "Du muttst för dat Archiev en Dateinaam oder en Suffix (as rar oder tar."
+#~ "gz) mit dat Argument <command>--autofilename</command> praatstellen."
+
 #, fuzzy
 #~| msgid "Open an archive"
 #~ msgid "Open Archive..."
@@ -2859,12 +2875,6 @@ msgstr "Programm <filename>%2</filename> lett sik nich op de Fastplaat finnen."
 #~ msgctxt "@action:inmenu"
 #~ msgid "&Edit Comment"
 #~ msgstr "Kommentar"
-
-#, fuzzy
-#~| msgid "Deleting a file from the archive"
-#~| msgid_plural "Deleting %1 files"
-#~ msgid "Please select a filename for the archive."
-#~ msgstr "En Datei warrt ut dat Archiev wegdaan"
 
 #, fuzzy
 #~| msgid "One file selected"

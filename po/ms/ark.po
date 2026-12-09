@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Mimos\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-01 01:04+0000\n"
+"POT-Creation-Date: 2026-12-09 01:10+0000\n"
 "PO-Revision-Date: 2005-11-17 12:03+0800\n"
 "Last-Translator: MIMOS <opensource@mimos.my>\n"
 "Language-Team: Malay <kedidiemas@yahoogroups.com>\n"
@@ -119,7 +119,7 @@ msgctxt ""
 msgid "Compress to \"%1\""
 msgstr "Fail Termampat"
 
-#: app/compressfileitemaction.cpp:111 kerfuffle/addtoarchive.cpp:269
+#: app/compressfileitemaction.cpp:111 kerfuffle/addtoarchive.cpp:272
 #, fuzzy, kde-format
 #| msgid "Open 'archive'"
 msgctxt "Default name of a newly-created multi-file archive"
@@ -538,25 +538,35 @@ msgstr "&Menambah"
 msgid "Files/Folders to Compress"
 msgstr ""
 
-#: kerfuffle/addtoarchive.cpp:78
+#: kerfuffle/addtoarchive.cpp:79
 #, fuzzy, kde-format
 #| msgid "Simple Compressed Archive"
 msgid "Compress to Archive"
 msgstr "Arkib Termampat Ringkas"
 
-#: kerfuffle/addtoarchive.cpp:132
+#: kerfuffle/addtoarchive.cpp:133
 #, kde-format
 msgid "No input files were given."
 msgstr ""
 
-#: kerfuffle/addtoarchive.cpp:140
-#, kde-kuit-format
-msgid ""
-"You need to either supply a filename for the archive or a suffix (such as "
-"rar, tar.gz) with the <command>--autofilename</command> argument."
+#: kerfuffle/addtoarchive.cpp:142
+#, fuzzy, kde-format
+#| msgid " Filename "
+msgid "Filename"
+msgstr "Nama Fail"
+
+#: kerfuffle/addtoarchive.cpp:142
+#, fuzzy, kde-format
+#| msgid "An error occurred while adding the files to the archive."
+msgid "Supply a filename for the new archive:"
+msgstr "Ralat berlaku semasa menambah fail ke dalam arkib."
+
+#: kerfuffle/addtoarchive.cpp:153
+#, kde-format
+msgid "You need to supply a filename!"
 msgstr ""
 
-#: kerfuffle/addtoarchive.cpp:206 part/part.cpp:865
+#: kerfuffle/addtoarchive.cpp:209 part/part.cpp:865
 #, fuzzy, kde-kuit-format
 #| msgid "Archive already exists. Do you wish to overwrite it?"
 msgctxt "@info"
@@ -565,7 +575,7 @@ msgid ""
 "it?"
 msgstr "Arkib sudah wujud. Anda ingin menulisgantinya?"
 
-#: kerfuffle/addtoarchive.cpp:207 part/part.cpp:866
+#: kerfuffle/addtoarchive.cpp:210 part/part.cpp:866
 #, fuzzy, kde-format
 #| msgid "Archive Already Exists"
 msgctxt "@title:window"
@@ -2605,11 +2615,6 @@ msgstr "Folder hendak diekstrak"
 #~| msgid "&Action"
 #~ msgid "ActionsLabel"
 #~ msgstr "&Tindakan"
-
-#, fuzzy
-#~| msgid "An error occurred while adding the files to the archive."
-#~ msgid "Please select a filename for the archive."
-#~ msgstr "Ralat berlaku semasa menambah fail ke dalam arkib."
 
 #, fuzzy
 #~| msgid "0 files selected"

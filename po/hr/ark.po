@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ark 0\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-01 01:04+0000\n"
+"POT-Creation-Date: 2026-12-09 01:10+0000\n"
 "PO-Revision-Date: 2011-07-22 16:59+0200\n"
 "Last-Translator: Marko Dimjašević <marko@dimjasevic.net>\n"
 "Language-Team: Croatian <kde-croatia-list@lists.sourceforge.net>\n"
@@ -157,7 +157,7 @@ msgctxt ""
 msgid "Compress to \"%1\""
 msgstr "Sabijeno"
 
-#: app/compressfileitemaction.cpp:111 kerfuffle/addtoarchive.cpp:269
+#: app/compressfileitemaction.cpp:111 kerfuffle/addtoarchive.cpp:272
 #, fuzzy, kde-format
 #| msgid "Open an archive"
 msgctxt "Default name of a newly-created multi-file archive"
@@ -589,26 +589,35 @@ msgstr ""
 msgid "Files/Folders to Compress"
 msgstr "Datoteke/mape za sabiti"
 
-#: kerfuffle/addtoarchive.cpp:78
+#: kerfuffle/addtoarchive.cpp:79
 #, kde-format
 msgid "Compress to Archive"
 msgstr "Sabij u arhivu"
 
-#: kerfuffle/addtoarchive.cpp:132
+#: kerfuffle/addtoarchive.cpp:133
 #, kde-format
 msgid "No input files were given."
 msgstr "Nije dana ni jedna ulazna datoteka."
 
-#: kerfuffle/addtoarchive.cpp:140
-#, kde-kuit-format
-msgid ""
-"You need to either supply a filename for the archive or a suffix (such as "
-"rar, tar.gz) with the <command>--autofilename</command> argument."
-msgstr ""
-"Morate navesti ime arhive ili nastavak (kao rar, tar.gz) argumentom "
-"<command>--autofilename</command>."
+#: kerfuffle/addtoarchive.cpp:142
+#, fuzzy, kde-format
+#| msgid "Open an archive"
+msgid "Filename"
+msgstr "Otvori arhivu"
 
-#: kerfuffle/addtoarchive.cpp:206 part/part.cpp:865
+#: kerfuffle/addtoarchive.cpp:142
+#, fuzzy, kde-format
+#| msgid "Deleting a file from the archive"
+#| msgid_plural "Deleting %1 files"
+msgid "Supply a filename for the new archive:"
+msgstr "Brišem %1 datoteku iz arhive"
+
+#: kerfuffle/addtoarchive.cpp:153
+#, kde-format
+msgid "You need to supply a filename!"
+msgstr ""
+
+#: kerfuffle/addtoarchive.cpp:209 part/part.cpp:865
 #, fuzzy, kde-kuit-format
 #| msgctxt "@info"
 #| msgid ""
@@ -622,7 +631,7 @@ msgstr ""
 "Arhiva <filename>%1</filename> već postoji. Želite li ju umjesto toga "
 "otvoriti?"
 
-#: kerfuffle/addtoarchive.cpp:207 part/part.cpp:866
+#: kerfuffle/addtoarchive.cpp:210 part/part.cpp:866
 #, kde-format
 msgctxt "@title:window"
 msgid "File Exists"
@@ -2518,6 +2527,13 @@ msgstr ""
 msgid "Failed to set metadata for entry: %1"
 msgstr "Nije uspjelo lociranje programa <filename>%1</filename> u PATH."
 
+#~ msgid ""
+#~ "You need to either supply a filename for the archive or a suffix (such as "
+#~ "rar, tar.gz) with the <command>--autofilename</command> argument."
+#~ msgstr ""
+#~ "Morate navesti ime arhive ili nastavak (kao rar, tar.gz) argumentom "
+#~ "<command>--autofilename</command>."
+
 #, fuzzy
 #~| msgid "Open an archive"
 #~ msgid "Open Archive..."
@@ -2854,12 +2870,6 @@ msgstr "Nije uspjelo lociranje programa <filename>%1</filename> u PATH."
 #~ msgctxt "@action:inmenu"
 #~ msgid "&Edit Comment"
 #~ msgstr "Komentar"
-
-#, fuzzy
-#~| msgid "Deleting a file from the archive"
-#~| msgid_plural "Deleting %1 files"
-#~ msgid "Please select a filename for the archive."
-#~ msgstr "Brišem %1 datoteku iz arhive"
 
 #, fuzzy
 #~| msgid "One file selected"

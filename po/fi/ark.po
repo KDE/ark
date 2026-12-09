@@ -19,7 +19,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ark\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-01 01:04+0000\n"
+"POT-Creation-Date: 2026-12-09 01:10+0000\n"
 "PO-Revision-Date: 2026-07-04 21:46+0300\n"
 "Last-Translator: Tommi Nieminen <translator@legisign.org>\n"
 "Language-Team: Finnish <kde-i18n-doc@kde.org>\n"
@@ -137,7 +137,7 @@ msgctxt ""
 msgid "Compress to \"%1\""
 msgstr "Pakkaa tiedostoon ”%1”"
 
-#: app/compressfileitemaction.cpp:111 kerfuffle/addtoarchive.cpp:269
+#: app/compressfileitemaction.cpp:111 kerfuffle/addtoarchive.cpp:272
 #, kde-format
 msgctxt "Default name of a newly-created multi-file archive"
 msgid "Archive"
@@ -551,26 +551,34 @@ msgstr "Lisää"
 msgid "Files/Folders to Compress"
 msgstr "Pakattavat tiedostot ja kansiot"
 
-#: kerfuffle/addtoarchive.cpp:78
+#: kerfuffle/addtoarchive.cpp:79
 #, kde-format
 msgid "Compress to Archive"
 msgstr "Pakkaa arkistoon"
 
-#: kerfuffle/addtoarchive.cpp:132
+#: kerfuffle/addtoarchive.cpp:133
 #, kde-format
 msgid "No input files were given."
 msgstr "Lähdetiedostoja ei annettu."
 
-#: kerfuffle/addtoarchive.cpp:140
-#, kde-kuit-format
-msgid ""
-"You need to either supply a filename for the archive or a suffix (such as "
-"rar, tar.gz) with the <command>--autofilename</command> argument."
-msgstr ""
-"Anna joko arkiston tiedostonimi tai pääte (esim. .rar tai .tar.gz) "
-"<command>--autofilename</command>-valitsimen kanssa."
+#: kerfuffle/addtoarchive.cpp:142
+#, fuzzy, kde-format
+#| msgid "Filename:"
+msgid "Filename"
+msgstr "Tiedostonimi:"
 
-#: kerfuffle/addtoarchive.cpp:206 part/part.cpp:865
+#: kerfuffle/addtoarchive.cpp:142
+#, fuzzy, kde-format
+#| msgid "Please select a filename for the archive."
+msgid "Supply a filename for the new archive:"
+msgstr "Valitse arkiston tiedostonimi."
+
+#: kerfuffle/addtoarchive.cpp:153
+#, kde-format
+msgid "You need to supply a filename!"
+msgstr ""
+
+#: kerfuffle/addtoarchive.cpp:209 part/part.cpp:865
 #, kde-kuit-format
 msgctxt "@info"
 msgid ""
@@ -578,7 +586,7 @@ msgid ""
 "it?"
 msgstr "Arkisto <filename>%1</filename> on jo olemassa. Haluatko korvata sen?"
 
-#: kerfuffle/addtoarchive.cpp:207 part/part.cpp:866
+#: kerfuffle/addtoarchive.cpp:210 part/part.cpp:866
 #, kde-format
 msgctxt "@title:window"
 msgid "File Exists"
@@ -2337,6 +2345,13 @@ msgstr "Ei voitu kopioida tietuetta: %1"
 msgid "Failed to set metadata for entry: %1"
 msgstr "Metatietoja ei voitu asettaa tietueelle: %1"
 
+#~ msgid ""
+#~ "You need to either supply a filename for the archive or a suffix (such as "
+#~ "rar, tar.gz) with the <command>--autofilename</command> argument."
+#~ msgstr ""
+#~ "Anna joko arkiston tiedostonimi tai pääte (esim. .rar tai .tar.gz) "
+#~ "<command>--autofilename</command>-valitsimen kanssa."
+
 #~ msgid "Open Archive..."
 #~ msgstr "Avaa arkisto…"
 
@@ -2628,9 +2643,6 @@ msgstr "Metatietoja ei voitu asettaa tietueelle: %1"
 
 #~ msgid "The password cannot be empty."
 #~ msgstr "Salasana ei voi olla tyhjä."
-
-#~ msgid "Please select a filename for the archive."
-#~ msgstr "Valitse arkiston tiedostonimi."
 
 #~ msgid "No file selected"
 #~ msgstr "Tiedostoa ei ole valittu"
