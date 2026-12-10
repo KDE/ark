@@ -4,13 +4,13 @@
 # Zlatko Popov <zlatkopopov@fsa-bg.org>, 2006, 2007, 2008.
 # Yasen Pramatarov <yasen@lindeas.com>, 2011, 2022.
 # Svetoslav Stefanov <svetlisashkov@yahoo.com>, 2014.
-# SPDX-FileCopyrightText: 2022, 2023, 2024, 2025, 2026 Mincho Kondarev <mkondarev@yahoo.de>
+# SPDX-FileCopyrightText: 2022-2026 Mincho Kondarev <mkondarev@yahoo.de>
 msgid ""
 msgstr ""
 "Project-Id-Version: ark\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-09 01:10+0000\n"
-"PO-Revision-Date: 2026-01-19 22:36+0100\n"
+"PO-Revision-Date: 2026-12-09 15:38+0100\n"
 "Last-Translator: Mincho Kondarev <mkondarev@yahoo.de>\n"
 "Language-Team: Bulgarian <kde-i18n-doc@kde.org>\n"
 "Language: bg\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Lokalize 26.03.70\n"
+"X-Generator: Lokalize 26.08.3\n"
 "X-Poedit-SourceCharset: UTF-8\n"
 
 #, kde-format
@@ -550,22 +550,19 @@ msgid "No input files were given."
 msgstr "Не са зададени входни файлове."
 
 #: kerfuffle/addtoarchive.cpp:142
-#, fuzzy, kde-format
-#| msgid "Filename:"
+#, kde-format
 msgid "Filename"
-msgstr "Име на файл:"
+msgstr "Име на файл"
 
 #: kerfuffle/addtoarchive.cpp:142
-#, fuzzy, kde-format
-#| msgid "Deleting a file from the archive"
-#| msgid_plural "Deleting %1 files"
+#, kde-format
 msgid "Supply a filename for the new archive:"
-msgstr "Изтриване на файл от архива"
+msgstr "Задайте име на файла за новия архив:"
 
 #: kerfuffle/addtoarchive.cpp:153
 #, kde-format
 msgid "You need to supply a filename!"
-msgstr ""
+msgstr "Трябва да предоставите име на файл!"
 
 #: kerfuffle/addtoarchive.cpp:209 part/part.cpp:865
 #, kde-kuit-format

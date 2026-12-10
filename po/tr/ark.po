@@ -20,7 +20,7 @@ msgstr ""
 "Project-Id-Version: kdeutils-kde4\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-09 01:10+0000\n"
-"PO-Revision-Date: 2026-12-07 17:33+0300\n"
+"PO-Revision-Date: 2026-12-09 21:18+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
 "Language: tr\n"
@@ -563,22 +563,19 @@ msgid "No input files were given."
 msgstr "Bir girdi dosyası verilmedi."
 
 #: kerfuffle/addtoarchive.cpp:142
-#, fuzzy, kde-format
-#| msgid "Filename:"
+#, kde-format
 msgid "Filename"
-msgstr "Dosya adı:"
+msgstr "Dosya adı"
 
 #: kerfuffle/addtoarchive.cpp:142
-#, fuzzy, kde-format
-#| msgid "Deleting a file from the archive"
-#| msgid_plural "Deleting %1 files"
+#, kde-format
 msgid "Supply a filename for the new archive:"
-msgstr "%1 dosya siliniyor"
+msgstr "Yeni arşiv için bir dosya adı verin:"
 
 #: kerfuffle/addtoarchive.cpp:153
 #, kde-format
 msgid "You need to supply a filename!"
-msgstr ""
+msgstr "Bir dosya adı vermeniz gerekiyor!"
 
 #: kerfuffle/addtoarchive.cpp:209 part/part.cpp:865
 #, kde-kuit-format

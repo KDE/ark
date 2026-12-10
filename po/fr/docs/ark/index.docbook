@@ -1,0 +1,796 @@
+<?xml version="1.0" ?>
+<!DOCTYPE book PUBLIC "-//KDE//DTD DocBook XML V4.5-Based Variant V1.1//EN" "dtd/kdedbx45.dtd" [
+  <!ENTITY % addindex "IGNORE">
+  <!ENTITY % French "INCLUDE"
+> <!-- change language only here -->
+  <!ENTITY Ragnar.Thomsen '<personname
+><firstname
+>Ragnar</firstname
+><surname
+>Thomsen</surname
+></personname
+>'>
+  <!ENTITY Ragnar.Thomsen.mail '<email
+>rthomsen6@gmail.com</email
+>'>
+  <!ENTITY Henrique.Pinto '<personname
+><firstname
+>Henrique</firstname
+><surname
+>Pinto</surname
+></personname
+>'>
+  <!ENTITY Henrique.Pinto.mail '<email
+>henrique.pinto@kdemail.net</email
+>'>
+]>
+
+<book id="ark" lang="&language;">
+
+<bookinfo>
+<title
+>Manuel de &ark;</title>
+
+<authorgroup>
+<author
+>&Matt.Johnston; &Matt.Johnston.mail; </author>
+<author
+>&Henrique.Pinto; &Henrique.Pinto.mail; </author>
+<author
+>&Ragnar.Thomsen; &Ragnar.Thomsen.mail; </author>
+
+&traducteurLudovicGrossard; &traducteurPatrickChavas; &traducteurJeanJacquesFinazzi; &traducteurFrederickAngelique; &traducteurXavierBesnard; 
+</authorgroup>
+
+<copyright>
+<year
+>2000</year>
+<holder
+>&Matt.Johnston;</holder>
+</copyright>
+
+<copyright>
+<year
+>2004</year>
+<holder
+>&Henrique.Pinto;</holder>
+</copyright>
+
+<copyright>
+<year
+>2015, 2016</year>
+<holder
+>&Ragnar.Thomsen;</holder>
+</copyright>
+
+<legalnotice
+>&FDLNotice;</legalnotice>
+
+<date
+>21-09-2016</date>
+<releaseinfo
+>Applications 16.12</releaseinfo>
+
+<abstract>
+<para
+>&ark; est un gestionnaire d'archive pour &kde;.</para>
+</abstract>
+
+<keywordset>
+<keyword
+>KDE</keyword>
+<keyword
+>gzip</keyword>
+<keyword
+>gunzip</keyword>
+<keyword
+>tar</keyword>
+<keyword
+>archive</keyword>
+<keyword
+>zip</keyword>
+<keyword
+>compression</keyword>
+<keyword
+>7z</keyword>
+<keyword
+>kdeutils</keyword>
+<keyword
+>ark</keyword>
+</keywordset>
+</bookinfo>
+
+<chapter id="introduction">
+<title
+>Introduction</title>
+<para
+>&ark; est un programme pour l'affichage, l'extraction, la création et la modification des archives. &ark; peut gérer divers formats d'archive comme <command
+>tar</command
+>, <command
+>gzip</command
+>, <command
+>bzip2</command
+>, <command
+>zip</command
+>, <command
+>rar</command
+>, <command
+>7zip</command
+>, <command
+>xz</command
+>, <command
+>rpm</command
+>, <command
+>cab</command
+>, <command
+>deb</command
+>, <command
+>xar</command
+> et <command
+>AppImage</command
+> (La prise en charge de certains formats d'archive dépend de l'installation de programmes correspondants en ligne de commandes).</para>
+
+<mediaobject>
+<imageobject>
+<imagedata fileref="ark-mainwindow.png" format="PNG"/>
+</imageobject>
+<textobject>
+<phrase
+>Fenêtre principale de &ark;</phrase>
+</textobject>
+</mediaobject>
+
+<para
+>Pour utiliser &ark; de façon correcte, vous avez besoin de l'environnement de développement de KDE en version 5. La version 3.1 ou supérieure de la bibliothèque « libarchive » est nécessaire pour vous voulez permettre de manipuler des archives « tar », « compressed tar », « rpm », « deb » et « cab ». Pour manipuler d'autres formats d'archive, vous avez besoin des programmes appropriés en ligne de commandes, comme par exemple <command
+>zipinfo</command
+>, <command
+>zip</command
+>, <command
+>unzip</command
+>, <command
+>rar</command
+>, <command
+>unrar</command
+>, <command
+>7z</command
+>, <command
+>lsar</command
+>, <command
+>unar</command
+> et <command
+>lrzip</command
+>.</para>
+
+</chapter>
+
+<chapter id="using-ark">
+<title
+>Utilisation de &ark;</title>
+
+<sect1 id="ark-open">
+<title
+>Ouvrir des archives</title>
+
+<para
+>Pour ouvrir une archive dans &ark;, veuillez sélectionner <guimenuitem
+>Ouvrir...</guimenuitem
+> (<keycombo action="simul"
+>&Ctrl;<keycap
+>O</keycap
+></keycombo
+>) dans le menu <guimenu
+>Archive</guimenu
+>. Vous pouvez aussi ouvrir des fichiers d'archive par un glisser-déposer depuis &dolphin;. Les fichiers d'archive devraient être associés à &ark;. Ainsi, vous pourrez cliquer avec le bouton <mousebutton
+>droit</mousebutton
+> de la souris sur un fichier dans &dolphin; et sélectionner <guimenuitem
+>Ouvrir avec &ark;</guimenuitem
+> pour l'ouvrir ou sélectionner une option d'extraction pour ce fichier.</para>
+
+<para
+>Si vous avez activé le panneau d'informations dans le menu <guimenu
+>Configuration</guimenu
+>, des informations supplémentaires à propos des dossiers ou fichiers sélectionnés dans l'archive sont affichées.</para>
+
+<sect2 id="ark-archive-operations">
+<title
+>Opérations sur les archives</title>
+
+<para
+>Diverses opérations peuvent être effectuées pour une archive ouverte en utilisant le menu <guimenu
+>Archive</guimenu
+>. Par exemple, vous pouvez enregistrer une archive avec un nom différent en utilisant <guimenuitem
+>Enregistrer sous...</guimenuitem
+>. Les propriétés d'archives telles que le type de type, la taille et le hachage « MD5 » peuvent être affichées à l'aide de l'élément <guimenuitem
+>Propriétés</guimenuitem
+>.</para>
+
+<para
+>&ark; possède la capacité de tester l'intégrité des archives. Cette fonctionnalité est actuellement disponible pour les archives <command
+>zip</command
+>, <command
+> rar </command
+> et <command
+>7z</command
+>. L'action de test peut être trouvée dans le menu <guimenu
+>Archive</guimenu
+>.</para>
+
+</sect2>
+
+<sect2 id="ark-archive-comments">
+<title
+>Commentaires d'archives</title>
+
+<para
+>&ark; peut gérer les commentaires intégrés dans les archives <literal role="extension"
+>zip</literal
+> et <literal role="extension"
+>rar</literal
+>.</para>
+
+<para
+>Les commentaires intégrés dans les archives <literal role="extension"
+>zip</literal
+> sont automatiquement affichées.</para>
+
+<para
+>En utilisant des archives <literal role="extension"
+>rar</literal
+>, vous pouvez modifier un commentaire grâce à l'action <guimenuitem
+>Ajouter un commentaire</guimenuitem
+> ou <guimenuitem
+>Modifier un commentaire</guimenuitem
+> (<keycombo action="simul"
+>&Alt;<keycap
+>C</keycap
+></keycombo
+>) à partir du menu <guimenu
+>Archive</guimenu
+>. </para>
+
+<mediaobject>
+<imageobject>
+<imagedata fileref="ark-comment.png" format="PNG"/>
+</imageobject>
+<textobject>
+<phrase
+>Modification de commentaire</phrase>
+</textobject>
+</mediaobject>
+
+<note
+><para
+>L'élément de menu de commentaire n'est activé que pour les archives <literal role="extension"
+>rar</literal
+>. </para
+></note>
+
+<para
+>Pour supprimer un commentaire d'une archive <literal role="extension"
+>rar</literal
+>, supprimez le texte dans la fenêtre de commentaire.</para>
+
+</sect2>
+
+</sect1>
+
+<sect1 id="ark-work-files">
+<title
+>Travailler avec les fichiers</title>
+
+<para
+>Une fois l'archive ouverte, vous pouvez effectuer plusieurs types d'opérations sur les fichiers qui y sont contenus. En sélectionnant un fichier et en utilisant le menu <guimenu
+>Fichier</guimenu
+>, vous pouvez sélectionnez vos actions à effectuer : </para>
+
+<itemizedlist>
+<listitem>
+<para
+><guimenuitem
+>Aperçu</guimenuitem
+> (<keycombo action="simul"
+>&Ctrl;<keycap
+>P</keycap
+></keycombo
+>) ouvrira le fichier avec l'afficheur intégré d'&ark;. Celui-ci est un afficheur rapide et en lecture seule mais il ne prend pas en charge tous les types de fichiers.</para>
+</listitem>
+<listitem>
+<para
+><guimenuitem
+>Ouvrir</guimenuitem
+> ouvrira le fichier avec le programme associé à ce type de fichier.</para>
+</listitem>
+<listitem>
+<para
+><guimenuitem
+>Ouvrir avec...</guimenuitem
+> vous permet de sélectionner l'application à utiliser pour l'ouverture du fichier.</para>
+</listitem>
+<listitem>
+<para
+><guimenuitem
+>Renommer</guimenuitem
+> (<keycombo action = "simul"
+> &Alt; <keycap
+>F2</keycap
+> </keycombo
+>). Cette action permet de modifier les noms des fichiers et des dossiers. Comme dans le gestionnaire de fichiers Dolphin, cette action peut être appelée grâce à un raccourci et le renommage est effectué grâce à l'édition en ligne. Il existe également des vérifications de noms de fichiers fournies pour empêcher l'utilisation de caractères non valables tels que <userinput
+>/</userinput
+>, <userinput
+>. </userinput
+> et <userinput
+>..</userinput
+> dans les noms de fichiers.</para>
+</listitem>
+<listitem>
+<para
+><guimenuitem
+>Supprimer</guimenuitem
+> (<keycap
+>Suppr.</keycap
+>) enlèvera le ou les fichiers sélectionnés de l'archive. Veuillez noter que cette action ne peut être annulée.</para>
+</listitem>
+<listitem>
+<para
+><guimenuitem
+>Extraire...</guimenuitem
+> (<keycombo action="simul"
+>&Ctrl;<keycap
+>E</keycap
+></keycombo
+>) ouvre un sous-menu présentant les dossiers récemment accédés. Ainsi, vous pouvez sélectionner une extraction rapide vers n'importe lesquels de ceux-ci ou naviguer vers un dossier non référencé dans le sous-menu. Veuillez consulter la prochaine section pour plus de détails sur l'extraction.</para>
+</listitem>
+<listitem>
+<para
+><guimenuitem
+>Couper</guimenuitem
+> (<keycombo action="simul"
+>&Ctrl;<keycap
+>X</keycap
+></keycombo
+>) / <guimenuitem
+>Copier</guimenuitem
+> (<keycombo action="simul"
+>&Ctrl;<keycap
+>C</keycap
+></keycombo
+>) / <guimenuitem
+>Coller</guimenuitem
+> (<keycombo action="simul"
+>&Ctrl;<keycap
+>V</keycap
+></keycombo
+>) : comme dans les gestionnaires classiques de fichiers, les fonctions de déplacement, de collage et de copie sont fournis. Les personnes utilisatrices peuvent déplacer ou copier des fichiers à partir de différents dossiers (Qui sont extensibles dans l'arborescence) et les coller à la même destination en une fois. Un dossier peut être copié dans lui-même mais son déplacement est impossible. Il y a également des vérifications pour des noms conflictuels de fichiers : il vous sera impossible de copier ou déplacer des fichiers dans un dossier ayant des entrées avec les mêmes noms - ce qui pourraient conduire à une perte de données.</para>
+</listitem>
+<listitem>
+<para
+><guimenuitem
+>Ajouter des fichiers</guimenuitem
+> (<keycombo action="simul"
+>&Alt;<keycap
+>A</keycap
+></keycombo
+>). Cette action peut être utilisée pour ajouter des fichiers à n'importe quel emplacement dans l'archive. Si vous sélectionnez un dossier et utilisez cette action, les fichiers seront ajoutés au dossier sélectionné. Sinon, les nouveaux fichiers seront ajoutés à la racine de l'archive. </para>
+</listitem>
+</itemizedlist>
+
+<sect2 id="ark-editing-files">
+<title
+>Modification de fichiers</title>
+<para
+>Si vous modifiez et enregistrez un fichier que vous avez ouvert à l'aide de <guimenuitem
+>Ouvrir</guimenuitem
+> ou <guimenuitem
+>Ouvrir avec...</guimenuitem
+>, Ark vous demandera si vous souhaitez mettre à jour le fichier dans l'archive. Si vous répondez « Oui », l'archive sera mise à jour avec le fichier enregistré.</para>
+
+</sect2>
+</sect1>
+
+<sect1 id="ark-extract">
+<title
+>Extraction de fichiers</title>
+
+<para
+>Une fois une archive ouverte dans &ark;, vous pouvez l'extraire. Vous pouvez le faire en sélectionnant <guisubmenu
+>Extraire</guisubmenu
+> dans le menu <guimenu
+>Fichier</guimenu
+>. Ceci ouvrira un sous-menu affichant les dossiers récemment accédés. Ainsi, vous pourrez sélectionner de faire une extraction rapide dans n'importe lequel de ceux-ci. De façon alternative, vous pouvez sélectionner l'élément de sous-menu <guisubmenu
+>Extraire vers...</guisubmenu
+>, pour lancer la boite de dialogue <guilabel
+>Extraire</guilabel
+>, dans laquelle vous pouvez définir de nombreuses actions conditionnant l'extraction. Veuillez consulter les éléments ci-dessous pour plus d'informations sur les options disponibles dans cette boite de dialogue « Extraction ».</para>
+
+<para
+>Vous pouvez également utiliser le bouton <guibutton
+>Extraire</guibutton
+> dans la barre d'outils pour accéder aux mêmes options d'extraction.</para>
+
+<para
+>Pour extraire la totalité de l'archive, vous pouvez sélectionner <guisubmenu
+>Tout extraire </guisubmenu
+> dans le menu <guimenu
+>Archive</guimenu
+>. Cette action extrait inconditionnellement la totalité du contenu de l'archive.</para>
+
+<para
+>Il est possible d'extraire des fichiers et des dossiers par un simple glisser de ceux-ci avec la souris vers un dossier dans &dolphin;.</para>
+
+<para
+>Remarque : l'extraction de fichier d'une archive ne modifie aucunement l'archive et son contenu.</para>
+
+<sect2 id="ark-extract-dialog">
+<title
+>La boite de dialogue d'extraction</title>
+
+<para
+>La boite de dialogue <guilabel
+>Extraire</guilabel
+> vous permet de sélectionner où les fichiers seront extraits. L'emplacement par défaut est le dossier dans lequel se trouve l'archive. La boite de dialogue peut également être ouverte par appui sur <keycombo action="simul"
+>&Ctrl;<keycap
+>E</keycap
+></keycombo
+>.</para>
+
+<mediaobject>
+<imageobject>
+<imagedata fileref="extract-dialog.png" format="PNG"/>
+</imageobject>
+<textobject>
+<phrase
+>Boîte de dialogue d'extraction de &ark;</phrase>
+</textobject>
+</mediaobject>
+
+<para
+>Vous pouvez spécifier d'extraire les fichiers dans un sous-dossier. Le nom par défaut de ce sous-dossier est le nom de l'archive sans extension au nom de fichier. Mais, vous pouvez le modifier à votre guise. Si vous souhaitez préserver les emplacements lors de l'extraction, veuillez sélectionner l'option <guilabel
+>Préserver les emplacements lors de l'extraction</guilabel
+>. Vous pouvez également choisir d'ouvrir le dossier de destination de l'extraction dans &dolphin; ou de fermer &ark; une fois celle-ci terminée.</para>
+
+<para
+>Si un ou plusieurs fichiers de l'archive sont mise en surbrillance, vous pouvez aussi sélectionner quels fichiers extraire :</para>
+<itemizedlist>
+<listitem>
+<para
+><guilabel
+>Uniquement les fichiers sélectionnés</guilabel
+>. Cela n'extrait que les fichiers ayant été sélectionné.</para>
+</listitem>
+<listitem>
+<para
+><guilabel
+>Tous les fichiers</guilabel
+>. Cela extrait la totalité du contenu de l'archive.</para>
+</listitem>
+</itemizedlist>
+
+</sect2>
+</sect1>
+
+<sect1 id="ark-create">
+<title
+>Création d'une archive et ajout de fichiers</title>
+
+<para
+>Pour créer une nouvelle archive dans &ark;, veuillez sélectionner <guimenuitem
+>Nouveau</guimenuitem
+> (<keycombo action="simul"
+>&Ctrl;<keycap
+>N</keycap
+></keycombo
+>) dans le menu <guimenu
+>Archive</guimenu
+>. </para>
+
+<mediaobject>
+<imageobject>
+<imagedata fileref="create-archive.png" format="PNG"/>
+</imageobject>
+<textobject>
+<phrase
+>Créer une archive</phrase>
+</textobject>
+</mediaobject>
+
+<para
+>Vous pouvez alors saisir le nom de l'archive, avec l'extension appropriée (<literal role="extension"
+>tar.gz</literal
+>, <literal role="extension"
+>zip</literal
+>, <literal role="extension"
+>7z</literal
+>, &etc;) ou sélectionner un format pris en charge dans la liste déroulante <guilabel
+>Filtre</guilabel
+> et sélectionner l'option <guilabel
+>Ajouter automatiquement<replaceable
+>l'extension au nom de fichier</replaceable
+></guilabel
+>.</para>
+
+<para
+>Pour ajouter des fichiers ou des dossiers à une nouvelle archive, veuillez sélectionner le sous-menu <guimenuitem
+>Ajouter des fichiers...</guimenuitem
+> à partir du menu <guimenu
+>Archive</guimenu
+>.</para>
+
+<para
+>Une autre façon de procéder pour l'ajout de fichiers à l'archive consiste à faire un glisser-déposer de un ou plusieurs fichiers depuis &dolphin; dans la fenêtre principale d'&ark; Ils seront ajoutés à l'archive actuelle. Veuillez noter que les fichiers ajoutés de cette manière seront toujours ajoutés au dossier racine de l'archive.</para>
+
+<para
+>Des options supplémentaires sont présentées dans des groupes dépliables au bas de la boite de dialogue. </para>
+
+<sect2 id="ark-compression">
+<title
+>Compression</title>
+<para
+>Une valeur plus élevée génère des archives plus petites, mais entraîne des temps de compression et de décompression plus longs. Le niveau de compression par défaut proposé par &ark; est généralement un bon compromis entre la taille et la vitesse de compression / décompression. Pour la plupart des formats, le niveau minimum de compression est équivalent au simple enregistrement des fichiers, &pex; sans appliquer aucune compression. </para>
+<para
+>Pour les archives <literal role="extension"
+>rar</literal
+>, <literal role="extension"
+>7z</literal
+> et <literal role="extension"
+>zip</literal
+>, vous pouvez sélectionner une méthode parmi différentes méthodes de compression. </para>
+<para
+>Veuillez noter que l'utilisation de méthodes de compression autres que celles proposées par défaut peuvent limiter la compatibilité avec les outils d'archivage de fichiers. Par exemple, l'ouverture des archives <literal role="extension"
+>zip</literal
+> avec des méthodes de compression autres que <quote
+>Deflate</quote
+> nécessite un logiciel d'archivage plus récent.</para>
+</sect2>
+
+<sect2 id="ark-password-protection">
+<title
+>Protection par mot de passe</title>
+<para
+>Si vous créez une archive <literal role="extension"
+>zip</literal
+>, <literal role="extension"
+>rar</literal
+>, <literal role="extension"
+>7zip</literal
+> et <literal role="extension"
+>jar</literal
+>, vous pouvez la protéger avec un mot de passe. Actuellement, seul le format<literal role="extension"
+>zip</literal
+> prend en charge plusieurs méthodes de chiffrement. Pour d'autres formats ne prenant en charge qu'une seule méthode de chiffrement, la méthode est affichée dans la boite à liste déroulante.</para>
+<para
+>D'autres méthodes de chiffrement que celle par défaut, <guilabel
+>ZipCrypto</guilabel
+>, pourraient ne pas être prises en charge par tous les gestionnaires d'archivage de fichiers.</para>
+
+<mediaobject>
+<imageobject>
+<imagedata fileref="create-protected-archive.png" format="PNG"/>
+</imageobject>
+<textobject>
+<phrase
+>Créer une archive protégé par mot de passe</phrase>
+</textobject>
+</mediaobject>
+
+<para
+>Sélectionnez s'il faut ou non exiger le mot de passe avant l'affichage de la liste de fichiers. Ceci est appelé chiffrement d'en-tête et n'est disponible qu'avec les formats <literal role="extension"
+>rar</literal
+> et <literal role="extension"
+>7zip</literal
+>. Le chiffrement d'en-tête est activé par défaut (Lorsqu'il est disponible), afin d'offrir la protection maximale pour les personnes utilisatrices débutantes.</para>
+</sect2>
+
+<sect2 id="ark-multi-volume">
+<title
+>Archives en multi-volumes</title>
+<para
+>Avec les formats <literal role="extension"
+>zip</literal
+>, <literal role="extension"
+>rar</literal
+> et <literal role="extension"
+>7z</literal
+>, vous pouvez créer des archives multi-volume, également connues sous le nom d'archives multi-parties ou divisées.</para>
+<para
+>Une archive multi-volumes est une archive de grande taille, compressée et divisée en plusieurs fichiers. Cette fonctionnalité est utile si la taille maximale du fichier est limitée, par exemple, par la capacité d'un média d'enregistrement ou la taille maximale d'un courriel contenant des pièces jointes.</para>
+<para
+>Pour créer une archive multi-volumes, veuillez cocher la case <guilabel
+>Créer une archive multi-volumes</guilabel
+> et définir une <guilabel
+>Taille maximale de volume</guilabel
+> dans la boite de dialogue. Veuillez ensuite ajouter tous les fichiers à l'archive et &ark; générera automatiquement le nombre requis de volumes d'archives. Selon le format sélectionné, les fichiers auront une extension avec un schéma de numérotation consécutive, comme &pex; <filename
+>xxx.7z.001</filename
+>, <filename
+>xxx.7z.002</filename
+> ou <filename
+>xxx.zip.001</filename
+>, <filename
+>xxx.zip.002</filename
+> ou <filename
+>xxx.part1.rar</filename
+>, <filename
+>xxx.part2.rar</filename
+> &etc;.</para>
+<para
+>Pour extraire une archive sur plusieurs volumes, veuillez placer la totalité des fichiers d'archives dans le même dossier puis ouvrir le fichier avec le numéro d'extension le plus petit dans &ark;. Toutes les autres parties de l'archive divisée seront alors ouvertes automatiquement.</para>
+</sect2>
+
+</sect1>
+
+</chapter>
+
+<chapter id="ark-in_filemanager">
+<title
+>Utilisation de &ark; dans le gestionnaire de fichiers</title>
+
+<para
+>En cliquant avec le &BDS; sur une archive dans un gestionnaire de fichiers comme &dolphin;, un menu contextuel s'affiche avec un élément <guimenuitem
+>Extraire</guimenuitem
+>. Le menu possède ces éléments supplémentaires l'extraction d'une archive en utilisant &ark; : </para>
+
+<itemizedlist>
+<listitem>
+<para
+><guimenuitem
+>Extraire l'archive ici</guimenuitem
+> crée un sous-dossier dans le dossier où se trouve l'archive et y extrait les dossiers et fichiers contenus qu'il contient. Dans le cas où l'archive ne contient qu'un seul fichier ou dossier, aucun sous-dossier ne sera créé.</para>
+</listitem>
+<listitem>
+<para
+><guimenuitem
+>Extraire l'archive ici et supprimer l'archive</guimenuitem
+> crée un sous-dossier dans le dossier où est l'archive et y extrait les dossiers et les fichiers contenus dans l'archive.</para>
+</listitem>
+<listitem>
+<para
+><guimenuitem
+>Compresser vers...</guimenuitem
+> ouvre une boite de dialogue avec laquelle vous pouvez sélectionner le dossier et diverses options d'extraction.</para>
+</listitem>
+</itemizedlist>
+
+<para
+>Pour une sélection de fichiers et / ou de dossier, le menu contextuel de &dolphin; affiche ces actions dans le sous-menu <guimenu
+>Compresser</guimenu
+> : </para>
+
+<itemizedlist>
+<listitem>
+<para
+><guimenuitem
+>Compresser vers « Archive.tar.gz » </guimenuitem
+> et <guimenuitem
+>Compresser vers « Archive.zip »</guimenuitem
+> permettent la création de ces types d'archive dans le dossier courant.</para>
+</listitem>
+<listitem>
+<para
+><guimenuitem
+>Compresser vers...</guimenuitem
+> ouvre une boite de dialogue avec laquelle vous pouvez sélectionner le dossier, le nom et le type d'archive.</para>
+</listitem>
+</itemizedlist>
+
+</chapter>
+
+<chapter id="batchmode">
+<title
+>Mode avancé de traitement par lot</title>
+<para
+>&ark; intègre un mode avancé de traitement par lot permettant la gestion des archives sans utiliser une interface graphique. Ce mode vous permet d'extraire ou de créer des archives, ainsi que d'y ajouter des fichiers.</para>
+
+<para
+>Le mode avancé de traitement par lot est documenté dans <ulink url="man:/ark"
+>le manuel de &ark;</ulink
+>. </para>
+</chapter>
+
+<chapter id="credits">
+
+<title
+>Remerciements et licence</title>
+
+<para
+>&ark; est disponible sous licence &copy; 1997 - 2016, par l'équipe de développement de &ark;.</para>
+
+<itemizedlist>
+<title
+>Auteurs :</title>
+<listitem
+><para
+>Elvis Angelaccio <email
+>elvis.angelaccio@kde.org</email
+></para
+></listitem>
+<listitem
+><para
+>Ragnar Thomsen <email
+>rthomsen6@gmail.com</email
+></para
+></listitem>
+<listitem
+><para
+>Raphael Kubo da Costa <email
+>rakuco@FreeBSD.org</email
+></para
+></listitem>
+<listitem
+><para
+>Harald Hvaal <email
+>haraldhv@stud.ntnu.no</email
+></para
+></listitem>
+<listitem
+><para
+>Helio Chissini de Castro <email
+>helio@conectiva.com.br</email
+></para
+></listitem>
+<listitem
+><para
+>Georg Robbers <email
+>Georg.Robbers@urz.uni-hd.de</email
+></para
+></listitem>
+<listitem
+><para
+>Henrique Pinto <email
+>henrique.pinto@kdemail.net</email
+></para
+></listitem>
+<listitem
+><para
+>Roberto Selbach Teixeira <email
+>maragato@kde.org</email
+></para
+></listitem>
+<listitem
+><para
+>Robert Palmbos <email
+>palm9744@kettering.edu</email
+></para
+></listitem>
+<listitem
+><para
+>François-Xavier Duranceau <email
+>duranceau@kde.org</email
+></para
+></listitem>
+<listitem
+><para
+>Corel Corporation (Emily Ezust, auteur) <email
+>emilye@corel.com</email
+></para
+></listitem>
+<listitem
+><para
+>Corel Corporation (Michael Jarrett, auteur) <email
+>michaelj@corel.com</email
+></para
+></listitem>
+</itemizedlist>
+
+<para
+>Documentation Copyright &copy; 2000 &Matt.Johnston; &Matt.Johnston.mail;</para>
+
+<para
+>Documentation mis à jour pour &kde; 3.3 par &Henrique.Pinto; &Henrique.Pinto.mail;.</para>
+
+<para
+>Documentation mis à jour pour Applications de KDE en version 16.04 par &Ragnar.Thomsen; &Ragnar.Thomsen.mail;.</para>
+
+<para
+>Traduction française par &LudovicGrossard;, &PatrickChavas;, &JeanJacquesFinazzi; et &FrederickAngelique;.</para
+> &underFDL; &underGPL; </chapter>
+
+&documentation.index;
+</book>
+
+<!--
+Local Variables:
+mode: sgml
+sgml-minimize-attributes: nil
+sgml-general-insert-case: lower
+End:
+-->
+
