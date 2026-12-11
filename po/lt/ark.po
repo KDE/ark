@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: ark\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-09 01:10+0000\n"
-"PO-Revision-Date: 2026-01-19 17:00+0200\n"
+"PO-Revision-Date: 2026-12-11 00:51+0200\n"
 "Last-Translator: Mindaugas Baranauskas <opensuse.lietuviu.kalba@gmail.com>\n"
 "Language-Team: Lithuanian <kde-i18n-lt@kde.org>\n"
 "Language: lt\n"
@@ -19,7 +19,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=4; plural=(n==1 ? 0 : n%10>=2 && (n%100<10 || n"
 "%100>=20) ? 1 : n%10==0 || (n%100>10 && n%100<20) ? 2 : 3);\n"
-"X-Generator: Poedit 3.8\n"
+"X-Generator: Poedit 3.10\n"
 
 #, kde-format
 msgctxt "NAME OF TRANSLATORS"
@@ -551,22 +551,19 @@ msgid "No input files were given."
 msgstr "Nepateikti įvesties failai."
 
 #: kerfuffle/addtoarchive.cpp:142
-#, fuzzy, kde-format
-#| msgid "Filename:"
+#, kde-format
 msgid "Filename"
-msgstr "Failo pavadinimas:"
+msgstr "Failo pavadinimas"
 
 #: kerfuffle/addtoarchive.cpp:142
-#, fuzzy, kde-format
-#| msgid "Deleting a file from the archive"
-#| msgid_plural "Deleting %1 files"
+#, kde-format
 msgid "Supply a filename for the new archive:"
-msgstr "Failas ištrinamas iš archyvo"
+msgstr "Pateikite naujam archyvui suteikiamą failo pavadinimą:"
 
 #: kerfuffle/addtoarchive.cpp:153
 #, kde-format
 msgid "You need to supply a filename!"
-msgstr ""
+msgstr "Turite pateikti failo pavadinimą!"
 
 #: kerfuffle/addtoarchive.cpp:209 part/part.cpp:865
 #, kde-kuit-format
