@@ -547,22 +547,19 @@ msgid "No input files were given."
 msgstr "Kiruvçi fayllar körsatilmadi."
 
 #: kerfuffle/addtoarchive.cpp:142
-#, fuzzy, kde-format
-#| msgid "Filename:"
+#, kde-format
 msgid "Filename"
-msgstr "Fayl nomi:"
+msgstr "Fayl nomi"
 
 #: kerfuffle/addtoarchive.cpp:142
-#, fuzzy, kde-format
-#| msgid "Deleting a file from the archive"
-#| msgid_plural "Deleting %1 files"
+#, kde-format
 msgid "Supply a filename for the new archive:"
-msgstr "Arxivdan fayl öçirilmoqda"
+msgstr "Yangi arxiv uçun fayl nomini kiriting:"
 
 #: kerfuffle/addtoarchive.cpp:153
 #, kde-format
 msgid "You need to supply a filename!"
-msgstr ""
+msgstr "Fayl nomini kiritişingiz kerak!"
 
 #: kerfuffle/addtoarchive.cpp:209 part/part.cpp:865
 #, kde-kuit-format

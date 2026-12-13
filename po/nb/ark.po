@@ -2280,10 +2280,3 @@ msgstr "Klarte ikke kopiere oppføring: %1"
 #, kde-kuit-format
 msgid "Failed to set metadata for entry: %1"
 msgstr ""
-
-#~ msgid ""
-#~ "You need to either supply a filename for the archive or a suffix (such as "
-#~ "rar, tar.gz) with the <command>--autofilename</command> argument."
-#~ msgstr ""
-#~ "Du må enten oppgi et filnavn for arkivet eller et suffiks (slik som rar, "
-#~ "tar.gz) med argumentet <command>--autofilename</command>."

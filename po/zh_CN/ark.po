@@ -534,22 +534,19 @@ msgid "No input files were given."
 msgstr "未指定输入文件。"
 
 #: kerfuffle/addtoarchive.cpp:142
-#, fuzzy, kde-format
-#| msgid "Filename:"
+#, kde-format
 msgid "Filename"
-msgstr "文件名："
+msgstr "文件名"
 
 #: kerfuffle/addtoarchive.cpp:142
-#, fuzzy, kde-format
-#| msgid "Deleting a file from the archive"
-#| msgid_plural "Deleting %1 files"
+#, kde-format
 msgid "Supply a filename for the new archive:"
-msgstr "正在删除 %1 个文件"
+msgstr "请输入新压缩文件的文件名："
 
 #: kerfuffle/addtoarchive.cpp:153
 #, kde-format
 msgid "You need to supply a filename!"
-msgstr ""
+msgstr "必须提供一个文件名。"
 
 #: kerfuffle/addtoarchive.cpp:209 part/part.cpp:865
 #, kde-kuit-format
@@ -2264,10 +2261,3 @@ msgstr "无法复制项目：%1"
 #, kde-kuit-format
 msgid "Failed to set metadata for entry: %1"
 msgstr "无法设置项目的元数据：%1"
-
-#~ msgid ""
-#~ "You need to either supply a filename for the archive or a suffix (such as "
-#~ "rar, tar.gz) with the <command>--autofilename</command> argument."
-#~ msgstr ""
-#~ "您需要为压缩文件指定一个文件名，或者通过 <command>--autofilename</"
-#~ "command> 参数指定一个后缀名(如 rar、tar.gz)。"
