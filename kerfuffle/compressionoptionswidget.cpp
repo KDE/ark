@@ -127,6 +127,7 @@ void CompressionOptionsWidget::updateWidgets()
             encryptHeaderCheckBox->setToolTip(QString());
         } else {
             encryptHeaderCheckBox->setEnabled(false);
+            encryptHeaderCheckBox->setChecked(false);
             // Show the tooltip only if the encryption is still enabled.
             // This is needed because if the new filter is e.g. tar, the whole encryption group gets disabled.
             if (collapsibleEncryption->isEnabled() && collapsibleEncryption->isExpanded()) {
