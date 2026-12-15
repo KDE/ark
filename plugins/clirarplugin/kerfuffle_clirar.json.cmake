@@ -31,7 +31,7 @@
         "Description[ka]": "RAR არქვივების სრული მხარდაჭერა",
         "Description[ko]": "RAR 압축 형식 전체 지원",
         "Description[lt]": "Visiškas RAR archyvų formato palaikymas",
-        "Description[lv]": "Pilns RAR formātu atbalsts",
+        "Description[lv]": "Pilns RAR arhīvu formāta atbalsts",
         "Description[nl]": "Volledige ondersteuning voor het RAR-archiefformaat",
         "Description[nn]": "Full støtte for arkivformatet RAR",
         "Description[pa]": "RAR ਅਕਾਇਵ ਫਾਰਮੈਟ ਲਈ ਪੂਰਾ ਸਹਿਯੋਗ",

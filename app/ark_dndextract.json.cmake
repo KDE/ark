@@ -32,7 +32,7 @@
         "Name[ka]": "Ark აქ გაშლა",
         "Name[ko]": "Ark 여기에 압축 풀기",
         "Name[lt]": "Ark išpakuoti čia",
-        "Name[lv]": "„Ark“ izvilkt te",
+        "Name[lv]": "„Ark“: atspiest šeit",
         "Name[nl]": "Ark: hier uitpakken",
         "Name[nn]": "Pakk ut med Ark her",
         "Name[pa]": "ਆਕ ਇ਼ੱਥੇ ਖਿਲਾਰੋ",

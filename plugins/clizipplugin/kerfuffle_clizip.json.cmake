@@ -31,7 +31,7 @@
         "Description[ka]": "Zip არქივის ფორმატის მოძველებული მხარდაჭერა",
         "Description[ko]": "zip 압축 형식의 레거시 지원",
         "Description[lt]": "Pasenęs zip archyvų formato palaikymas",
-        "Description[lv]": "Vecāku „zip“ formāta arhīvu atbalsts",
+        "Description[lv]": "Novecojis „zip“ arhīvu formāta atbalsts",
         "Description[nl]": "Verouderde ondersteuning voor het zip-archiefformaat",
         "Description[nn]": "Støtte for for det eldre arkivformatet ZIP",
         "Description[pa]": "ਜ਼ਿਪ ਅਕਾਇਵ ਫਾਰਮੈਟ ਲਈ ਪੁਰਾਣਾ ਸਹਿਯੋਗ",
