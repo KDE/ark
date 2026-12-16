@@ -8,13 +8,13 @@
 # pan93412 <pan93412@gmail.com>, 2018, 2019.
 # Frank Weng (a.k.a. Franklin) <franklin at goodhorse dot idv dot tw>, 2006, 2007, 2008, 2009, 2010.
 # Franklin Weng <franklin at goodhorse dot idv dot tw>, 2007, 2008.
-# SPDX-FileCopyrightText: 2022, 2023, 2024, 2025, 2026 Kisaragi Hiu <mail@kisaragi-hiu.com>
+# SPDX-FileCopyrightText: 2022-2026 Kisaragi Hiu <mail@kisaragi-hiu.com>
 msgid ""
 msgstr ""
 "Project-Id-Version: ark\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-09 01:10+0000\n"
-"PO-Revision-Date: 2026-01-19 19:18+0900\n"
+"PO-Revision-Date: 2026-12-15 21:05+0900\n"
 "Last-Translator: Kisaragi Hiu <mail@kisaragi-hiu.com>\n"
 "Language-Team: Traditional Chinese <zh-l10n@lists.slat.org>\n"
 "Language: zh_TW\n"
@@ -22,7 +22,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Lokalize 25.11.70\n"
+"X-Generator: Lokalize 27.03.70\n"
 
 #, kde-format
 msgctxt "NAME OF TRANSLATORS"
@@ -535,22 +535,19 @@ msgid "No input files were given."
 msgstr "未指定輸入檔。"
 
 #: kerfuffle/addtoarchive.cpp:142
-#, fuzzy, kde-format
-#| msgid "Filename:"
+#, kde-format
 msgid "Filename"
-msgstr "檔案名稱："
+msgstr "檔案名稱"
 
 #: kerfuffle/addtoarchive.cpp:142
-#, fuzzy, kde-format
-#| msgid "Deleting a file from the archive"
-#| msgid_plural "Deleting %1 files"
+#, kde-format
 msgid "Supply a filename for the new archive:"
-msgstr "刪除 %1 個檔案。"
+msgstr "請提供新封存檔的檔案名稱："
 
 #: kerfuffle/addtoarchive.cpp:153
 #, kde-format
 msgid "You need to supply a filename!"
-msgstr ""
+msgstr "必須提供檔案名稱！"
 
 #: kerfuffle/addtoarchive.cpp:209 part/part.cpp:865
 #, kde-kuit-format
