@@ -50,6 +50,7 @@
         "Description[sv]": "Fullt stöd för arkivformatet RAR",
         "Description[tr]": "RAR arşiv biçimi için tam destek",
         "Description[uk]": "Повноцінна підтримка архівів у форматі RAR",
+        "Description[uz]": "RAR arxiv formatini töliq qöllab-quvvatlaş",
         "Description[zh_CN]": "完整支持 RAR 压缩文件格式",
         "Description[zh_TW]": "對 RAR 壓縮檔格式的完整支援",
         "MimeTypes": [
@@ -108,6 +109,7 @@
         "Name[tr]": "RAR eklentisi",
         "Name[ug]": "RAR قىستۇرمىسى",
         "Name[uk]": "Додаток RAR",
+        "Name[uz]": "RAR plagini",
         "Name[zh_CN]": "RAR 插件",
         "Name[zh_TW]": "RAR 外掛程式",
         "Version": "@RELEASE_SERVICE_VERSION@"

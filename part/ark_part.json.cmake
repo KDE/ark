@@ -48,6 +48,7 @@
         "Description[sv]": "Arkivhanteringsverktyg",
         "Description[tr]": "Arşiv İşleme Aracı",
         "Description[uk]": "Інструмент для роботи з архівами",
+        "Description[uz]": "Arxivlar bilan işlaş vositasi",
         "Description[zh_CN]": "压缩文件管理工具",
         "Description[zh_TW]": "封存檔處理工具",
         "Icon": "ark",
@@ -105,6 +106,7 @@
         "Name[tr]": "Arşivleyici",
         "Name[ug]": "ئارخىپلاشتۇرغۇچ",
         "Name[uk]": "Архіватор",
+        "Name[uz]": "Arxivlagiç",
         "Name[zh_CN]": "压缩文件管理工具",
         "Name[zh_TW]": "封存工具",
         "ServiceTypes": [

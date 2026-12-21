@@ -48,6 +48,7 @@
         "Description[sv]": "Fullt stöd för ARJ arkivformat",
         "Description[tr]": "ARJ arşiv biçimi için tam destek",
         "Description[uk]": "Повноцінна підтримка архівів у форматі ARJ",
+        "Description[uz]": "ARJ arxiv formatlarini töliq qöllab-quvvatlaş",
         "Description[zh_CN]": "完整支持 ARJ 压缩文件格式",
         "Description[zh_TW]": "對 ARJ 壓縮檔格式的完整支援",
         "MimeTypes": [
@@ -105,6 +106,7 @@
         "Name[tr]": "ARJ eklentisi",
         "Name[ug]": "ARJ قىستۇرمىسى",
         "Name[uk]": "Додаток ARJ",
+        "Name[uz]": "ARJ plagini",
         "Name[zh_CN]": "ARJ 插件",
         "Name[zh_TW]": "ARJ 外掛程式",
         "Version": "@RELEASE_SERVICE_VERSION@"

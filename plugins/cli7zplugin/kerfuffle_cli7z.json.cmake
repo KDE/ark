@@ -50,6 +50,7 @@
         "Description[sv]": "Fullt stöd för zip- och 7z-arkivformaten",
         "Description[tr]": "Zip ve 7z arşiv biçimleri için tam destek",
         "Description[uk]": "Повноцінна підтримка архівів у форматах zip і 7z",
+        "Description[uz]": "Zip va 7z arxiv formatlarini töliq qöllab-quvvatlaş",
         "Description[zh_CN]": "完整支持 ZIP 和 7z 压缩文件格式",
         "Description[zh_TW]": "對 zip 與 7z 壓縮檔格式的完整支援",
         "MimeTypes": [
@@ -108,6 +109,7 @@
         "Name[tr]": "7z eklentisi",
         "Name[ug]": "7z قىستۇرمىسى",
         "Name[uk]": "Додаток 7z",
+        "Name[uz]": "7z plagini",
         "Name[zh_CN]": "7z 插件",
         "Name[zh_TW]": "7z 外掛程式",
         "Version": "@RELEASE_SERVICE_VERSION@"

@@ -47,6 +47,7 @@
         "Description[sv]": "Öppna och packa upp DEB-, RPM-, ISO-, AppImage-, XAR-, CAB- och EXE-filer",
         "Description[tr]": "DEB, RPM, ISO, AppImage, XAR ve CAB ve EXE dosyalarını açıp çıkarın",
         "Description[uk]": "Здатен відкривати і видобувати дані з архівів DEB, RPM, ISO, AppImage, XAR, CAB та EXE",
+        "Description[uz]": "DEB, RPM, ISO, AppImage, XAR, CAB va EXE fayllarini oçiş hamda ajratiş",
         "Description[zh_CN]": "打开和解压 DEB、RPM、ISO、AppImage、XAR、CAB 和 EXE 等文件类型",
         "Description[zh_TW]": "開啟並解壓縮 DEB、RPM、ISO、AppImage、XAR、CAB 或 EXE 檔案",
         "MimeTypes": [
@@ -129,6 +130,7 @@
         "Name[sv]": "Libarchive-insticksprogram (endast läsningsformat)",
         "Name[tr]": "Libarchive eklentisi (saltokunur biçimler)",
         "Name[uk]": "Додаток libarchive (формати лише для читання)",
+        "Name[uz]": "Libarchive plagini (faqat öqiş uçun formatlar)",
         "Name[zh_CN]": "Libarchive 插件 (只读格式)",
         "Name[zh_TW]": "Libarchive 外掛程式（唯讀格式）",
         "Version": "@RELEASE_SERVICE_VERSION@"
