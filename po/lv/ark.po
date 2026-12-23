@@ -1,7 +1,7 @@
 # translation of ark.po to Latvian
 # Copyright (C) 2007, 2008, 2009 Free Software Foundation, Inc.
 #
-# Rihards Prieditis <RPrieditis@inbox.lv>, 2007.
+# SPDX-FileCopyrightText: 2007, 2026 Rihards Priedītis <rprieditis@gmail.com>
 # Maris Nartiss <maris.kde@gmail.com>, 2007, 2008, 2009.
 # Viesturs Zarins <viesturs.zarins@mii.lu.lv>, 2008, 2010.
 # Viesturs Zariņš <viesturs.zarins@algorego.com>, 2008.
@@ -13,8 +13,8 @@ msgstr ""
 "Project-Id-Version: ark\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-09 01:10+0000\n"
-"PO-Revision-Date: 2025-09-24 12:03+0300\n"
-"Last-Translator: Toms Trasuns <toms.trasuns@posteo.net>\n"
+"PO-Revision-Date: 2026-12-20 12:40+0200\n"
+"Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
 "MIME-Version: 1.0\n"
@@ -54,7 +54,7 @@ msgstr "Avota arhīvs"
 #: app/batchextract.cpp:105 app/batchextract.cpp:176
 #, kde-format
 msgid "Destination"
-msgstr "Mērķis"
+msgstr "Galamērķis"
 
 #: app/batchextract.cpp:117
 #, kde-format
@@ -68,8 +68,8 @@ msgid ""
 "There was an error while extracting <filename>%1</filename>. Any further "
 "archive will not be extracted."
 msgstr ""
-"<filename>%1</filename> atspiešanas laikā gadījās kļūda. Arhīva atspiešana "
-"vairs neturpināsies."
+"Atspiežot <filename>%1</filename>, gadījās kļūda. Turpmākie arhīvi netiks "
+"atspiesti."
 
 #: app/batchextract.cpp:139
 #, kde-kuit-format
@@ -78,8 +78,8 @@ msgid ""
 "There was an error while extracting <filename>%1</filename>:<nl/><message>"
 "%2</message><nl/>Any further archive will not be extracted."
 msgstr ""
-"<filename>%1</filename> atspiešanas laikā gadījās kļūda:<nl/><message>%2</"
-"message><nl/>Arhīva atspiešana vairs neturpināsies."
+"Atspiežot <filename>%1</filename>, gadījās kļūda:<nl/><message>%2</"
+"message><nl/>Turpmākie arhīvi netiks atspiesti."
 
 #: app/batchextract.cpp:146
 #, kde-kuit-format
@@ -104,8 +104,8 @@ msgid ""
 "The archive could not be extracted to <filename>%1</filename> because Ark "
 "can only extract to local destinations."
 msgstr ""
-"Arhīvu neizdevās atspiest uz <filename>%1</filename>. „Ark“ spēj atspiest "
-"tikai lokālos galamērķos."
+"Arhīvu neizdevās atspiest uz <filename>%1</filename>, jo „Ark“ var atspiest "
+"tikai uz lokāliem galamērķiem."
 
 #: app/compressfileitemaction.cpp:74
 #, kde-format
@@ -124,7 +124,7 @@ msgstr "Saspiest uz…"
 msgctxt ""
 "@action:inmenu Part of Compress submenu in Dolphin context menu, %1 filename"
 msgid "Compress to \"%1\""
-msgstr "Saspiest uz „%1“..."
+msgstr "Saspiest uz „%1“"
 
 #: app/compressfileitemaction.cpp:111 kerfuffle/addtoarchive.cpp:272
 #, kde-format
@@ -136,7 +136,7 @@ msgstr "Arhīvs"
 #, kde-format
 msgctxt "@action:inmenu Part of Extract submenu in Dolphin context menu"
 msgid "Extract to…"
-msgstr "Atspiest uz..."
+msgstr "Atspiest uz…"
 
 #: app/extractfileitemaction.cpp:87
 #, kde-format
@@ -145,12 +145,10 @@ msgid "Extract here"
 msgstr "Atspiest šeit"
 
 #: app/extractfileitemaction.cpp:93
-#, fuzzy, kde-format
-#| msgctxt "@action:inmenu Part of Extract submenu in Dolphin context menu"
-#| msgid "Extract here and delete archive"
+#, kde-format
 msgctxt "@action:inmenu Part of Extract submenu in Dolphin context menu"
 msgid "Extract and trash archive"
-msgstr "Atspiest šeit un dzēst arhīvu"
+msgstr "Atspiest un pārvietot arhīvu uz atkritni"
 
 #: app/extractfileitemaction.cpp:100
 #, kde-format
@@ -303,25 +301,27 @@ msgstr "„bkisofs“ kods"
 #: app/main.cpp:114
 #, kde-format
 msgid "URLs to open."
-msgstr "Atveramās URL."
+msgstr "Atveramie URL."
 
 #: app/main.cpp:117
 #, kde-format
 msgid ""
 "Show a dialog for specifying the options for the operation (extract/add)"
-msgstr "Rādīt lodziņu darbības parametru iestatīšanai (atspiest/pievienot)"
+msgstr "Rādīt dialoglodziņu darbības (atspiest/pievienot) opciju norādīšanai"
 
 #: app/main.cpp:120
 #, kde-format
 msgid ""
 "Destination folder to extract to. Defaults to current path if not specified."
-msgstr "Atspiešanas mērķa mape. Noklusētā ir pašreizējais ceļš."
+msgstr ""
+"Galamērķa mape, kurā atspiest. Ja nav norādīta, tiek izmantots pašreizējais "
+"ceļš."
 
 #. i18n: ectx: label, entry (openDestinationFolderAfterExtraction), group (Extraction)
 #: app/main.cpp:124 kerfuffle/ark.kcfg:23
 #, kde-format
 msgid "Open destination folder after extraction."
-msgstr "Pēc atspiešanas atvērt mērķa mapi."
+msgstr "Pēc atspiešanas atvērt galamērķa mapi."
 
 #: app/main.cpp:127
 #, kde-format
@@ -338,7 +338,7 @@ msgid ""
 "Add the specified files to 'filename'. Create archive if it does not exist. "
 "Quit when finished."
 msgstr ""
-"Pievienot norādītās datnes pie „datnes nosaukuma“. Izveidot arhīvu, ja tas "
+"Pievienot norādītās datnes datnei „filename“. Izveidot arhīvu, ja tas "
 "nepastāv. Pēc pabeigšanas iziet."
 
 #: app/main.cpp:134
@@ -347,8 +347,8 @@ msgid ""
 "Change the current dir to the first entry and add all other entries relative "
 "to this one."
 msgstr ""
-"Nomainīt pašreizējo direktoriju uz pirmo ierakstu un pievienot visus "
-"ierakstus relatīvi pret to."
+"Nomainīt pašreizējo mapi uz pirmo ierakstu un pievienot visus ierakstus "
+"relatīvi pret to."
 
 #: app/main.cpp:138
 #, kde-format
@@ -365,14 +365,14 @@ msgid ""
 "Use the batch interface instead of the usual dialog. This option is implied "
 "if more than one url is specified."
 msgstr ""
-"Lietot masveida operāciju saskarni, nevis parasto logu. Šī iespēja ir "
-"paredzēta, norādot vairāk par vienu URL."
+"Lietot pakešapstrādes saskarni parastā dialoglodziņa vietā. Šī opcija ir "
+"netieši ieslēgta, ja norādīts vairāk nekā viens URL."
 
 #: app/main.cpp:146
 #, kde-format
 msgid ""
 "The destination argument will be set to the path of the first file supplied."
-msgstr "Mērķa arguments tiks iestatīts uz pirmās norādītās datnes ceļu."
+msgstr "Galamērķa arguments tiks iestatīts uz pirmās norādītās datnes ceļu."
 
 #: app/main.cpp:149
 #, kde-format
@@ -381,8 +381,8 @@ msgid ""
 "a single file archive, a subfolder with the name of the archive will be "
 "created."
 msgstr ""
-"Tiks nolasīts arhīva saturs un, ja tas nav vienas mapes arhīvs, tiks "
-"izveidota apakšmape arhīva vārdā."
+"Tiks nolasīts arhīva saturs, un, ja tiks konstatēts, ka tas nav vienas mapes "
+"vai vienas datnes arhīvs, tiks izveidota apakšmape ar arhīva nosaukumu."
 
 #: app/main.cpp:152
 #, kde-format
@@ -392,7 +392,7 @@ msgstr "Uzskaitīt atbalstītos MIME tipus."
 #: app/mainwindow.cpp:167
 #, kde-format
 msgid "Unable to find Ark's KPart component, please check your installation."
-msgstr "Neizdevās atrast „Ark“ „KPart“ komponenti, pārbaudiet instalāciju."
+msgstr "Neizdevās atrast „Ark“ KPart komponenti. Pārbaudiet instalāciju."
 
 #: app/mainwindow.cpp:182
 #, kde-format
@@ -417,14 +417,14 @@ msgid ""
 "<interface>Hamburger Menu</interface> button. Both contain mostly the same "
 "commands and configuration options."
 msgstr ""
-"Šī iespēja ļauj izvēlēties starp <emphasis>izvēļņu joslu</emphasis> un "
-"<interface>hamburgera izvēlni</interface>. Abi satur gandrīz tās pašas "
-"komandas un konfigurācijas iespējas."
+"Šis slēdzis ļauj izvēlēties starp <emphasis>izvēļņu joslu</emphasis> un pogu "
+"<interface>Hamburgera izvēlne</interface>. Abas satur gandrīz tās pašas "
+"komandas un konfigurācijas opcijas."
 
 #: app/mainwindow.cpp:316
 #, kde-format
 msgid "Lock Sidebar"
-msgstr "Bloķēt sānu joslu"
+msgstr "Fiksēt sānu joslu"
 
 #: app/mainwindow.cpp:372
 #, kde-format
@@ -450,7 +450,7 @@ msgstr "Nav neseno datņu"
 #: app/welcomeview/welcomeview.cpp:143
 #, kde-format
 msgid "Copy &Location"
-msgstr "Kopēt &Vietu"
+msgstr "Kopēt &atrašanās vietu"
 
 #: app/welcomeview/welcomeview.cpp:149
 #, kde-format
@@ -514,7 +514,7 @@ msgstr "Lasīt rokasgrāmatu"
 #: app/welcomeview/welcomeview.ui:345
 #, kde-format
 msgid "Show on startup"
-msgstr "Parādīt ieslēdzot"
+msgstr "Rādīt palaižot"
 
 #. i18n: ectx: property (toolTip), widget (QPushButton, buttonClose)
 #: app/welcomeview/welcomeview.ui:400
@@ -547,25 +547,22 @@ msgstr "Saspiest arhīvā"
 #: kerfuffle/addtoarchive.cpp:133
 #, kde-format
 msgid "No input files were given."
-msgstr "Netika norādītās ievades datnes."
+msgstr "Netika norādītas ievades datnes."
 
 #: kerfuffle/addtoarchive.cpp:142
-#, fuzzy, kde-format
-#| msgid "Filename:"
+#, kde-format
 msgid "Filename"
-msgstr "Datnes nosaukums:"
+msgstr "Datnes nosaukums"
 
 #: kerfuffle/addtoarchive.cpp:142
-#, fuzzy, kde-format
-#| msgid "Deleting a file from the archive"
-#| msgid_plural "Deleting %1 files"
+#, kde-format
 msgid "Supply a filename for the new archive:"
-msgstr "Dzēš no arhīva %1 failu"
+msgstr "Norādiet jaunā arhīva datnes nosaukumu:"
 
 #: kerfuffle/addtoarchive.cpp:153
 #, kde-format
 msgid "You need to supply a filename!"
-msgstr ""
+msgstr "Jums jānorāda datnes nosaukums!"
 
 #: kerfuffle/addtoarchive.cpp:209 part/part.cpp:865
 #, kde-kuit-format
@@ -625,7 +622,7 @@ msgstr "Kā ir sadalīts galvenais logs."
 #: kerfuffle/ark.kcfg:45
 #, kde-format
 msgid "Whether to show the information panel."
-msgstr "Vai parādīt informatīvu paneli."
+msgstr "Vai rādīt informācijas paneli."
 
 #. i18n: ectx: label, entry (limitPreviewFileSize), group (Preview)
 #: kerfuffle/ark.kcfg:55
@@ -648,7 +645,9 @@ msgstr "Diskā neizdevās atrast programmu <filename>%1</filename>."
 #: kerfuffle/cliinterface.cpp:347
 #, kde-format
 msgid "Extraction failed. Make sure that enough space is available."
-msgstr "Atspiešana neizdevās. Pārliecinieties, ka ierīcē pietiek vietas."
+msgstr ""
+"Atspiešana neizdevās. Pārliecinieties, ka ir pieejams pietiekami daudz "
+"vietas."
 
 #: kerfuffle/cliinterface.cpp:350
 #, kde-format
@@ -656,17 +655,17 @@ msgid ""
 "Extraction failed. Make sure you provided the correct password and that "
 "enough space is available."
 msgstr ""
-"Atspiešanas neizdevās. Pārliecinieties, ka norādījāt pareizu paroli un ka "
-"ierīcē pietiek vietas."
+"Atspiešana neizdevās. Pārliecinieties, ka norādījāt pareizu paroli un ka ir "
+"pieejams pietiekami daudz vietas."
 
 #: kerfuffle/cliinterface.cpp:361 kerfuffle/cliinterface.cpp:482
 #, kde-format
 msgctxt "@info"
 msgid "Could not move the extracted file to the destination directory."
 msgid_plural "Could not move the extracted files to the destination directory."
-msgstr[0] "Neizdevās atspiesto datni pārvietot uz mērķa mapi."
-msgstr[1] "Neizdevās atspiestās datnes pārvietot uz mērķa mapi."
-msgstr[2] "Neizdevās atspiestās datnes pārvietot uz mērķa mapi."
+msgstr[0] "Neizdevās pārvietot atspiesto datni uz galamērķa mapi."
+msgstr[1] "Neizdevās pārvietot atspiestās datnes uz galamērķa mapi."
+msgstr[2] "Neizdevās pārvietot atspiestās datnes uz galamērķa mapi."
 
 #: kerfuffle/cliinterface.cpp:837
 #, kde-format
@@ -750,7 +749,7 @@ msgstr "Maks."
 #: kerfuffle/compressionoptionswidget.ui:118
 #, kde-format
 msgid "Password Protection"
-msgstr "Aizsargāts ar paroli"
+msgstr "Aizsardzība ar paroli"
 
 #. i18n: ectx: property (text), widget (QLabel, lblEncMethod)
 #: kerfuffle/compressionoptionswidget.ui:130
@@ -795,7 +794,7 @@ msgstr "Sējuma izmērs:"
 #: kerfuffle/previewsettingspage.ui:32
 #, kde-format
 msgid " megabytes"
-msgstr " megabaiti"
+msgstr " megabaitu"
 
 #: kerfuffle/createdialog.cpp:117
 #, kde-format
@@ -889,7 +888,7 @@ msgstr "Neizdevās izveidot mapi <filename>%1</filename>."
 #, kde-kuit-format
 msgctxt "@info"
 msgid "<filename>%1</filename> already exists, but is not a folder."
-msgstr "<filename>%1</filename> jau eksistē, bet tā nav mape."
+msgstr "<filename>%1</filename> jau pastāv, bet tā nav mape."
 
 #: kerfuffle/extractiondialog.cpp:131
 #, kde-format
@@ -905,7 +904,7 @@ msgstr "Atspiest vairākus arhīvus"
 #: kerfuffle/extractiondialog.ui:21
 #, kde-format
 msgid "Extraction Dialog"
-msgstr "Atspiešanas logs"
+msgstr "Atspiešanas dialoglodziņš"
 
 #. i18n: ectx: property (text), widget (QLabel, extractAllLabel)
 #: kerfuffle/extractiondialog.ui:70
@@ -917,19 +916,19 @@ msgstr "Atspiest visas datnes"
 #: kerfuffle/extractiondialog.ui:79
 #, kde-format
 msgid "E&xtraction into subfolder:"
-msgstr "&Atspiešana apakšmapē:"
+msgstr "&Atspiest apakšmapē:"
 
 #. i18n: ectx: property (title), widget (QGroupBox, groupBox)
 #: kerfuffle/extractiondialog.ui:116
 #, kde-format
 msgid "Options"
-msgstr "Iespējas"
+msgstr "Opcijas"
 
 #. i18n: ectx: property (text), widget (QCheckBox, openFolderCheckBox)
 #: kerfuffle/extractiondialog.ui:125
 #, kde-format
 msgid "Open &destination folder after extraction"
-msgstr "Pēc atspiešanas atvērt &mērķa mapi"
+msgstr "Pēc atspiešanas atvērt &galamērķa mapi"
 
 #. i18n: ectx: property (text), widget (QCheckBox, closeAfterExtraction)
 #: kerfuffle/extractiondialog.ui:132
@@ -960,7 +959,7 @@ msgstr "Atspiest"
 #: kerfuffle/extractiondialog.ui:193
 #, kde-format
 msgid "Sele&cted files only"
-msgstr "&Tikai izvēlētās datnes"
+msgstr "Tikai &atlasītās datnes"
 
 #. i18n: ectx: property (text), widget (QRadioButton, allFilesButton)
 #: kerfuffle/extractiondialog.ui:209
@@ -972,7 +971,7 @@ msgstr "Visas &datnes"
 #: kerfuffle/extractionsettingspage.ui:17
 #, kde-format
 msgid "Open destination folder after extraction"
-msgstr "Pēc atspiešanas atvērt mērķa mapi"
+msgstr "Pēc atspiešanas atvērt galamērķa mapi"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_closeAfterExtraction)
 #: kerfuffle/extractionsettingspage.ui:24
@@ -993,8 +992,8 @@ msgid ""
 "Whether to check by default the extraction into subfolder checkbox in the "
 "Extraction Dialog, when the archive has more than one top-level entry."
 msgstr ""
-"Vai pēc noklusējuma Atspiešanas lodziņā pārbaudīt izvēles rūtiņu par "
-"atspiešanu apakšmapē, kad arhīvs satur vairāk nekā vienu augstākā līmeņa "
+"Vai pēc noklusējuma atzīmēt atspiešanas dialoglodziņa izvēles rūtiņu "
+"„Atspiest apakšmapē“, ja arhīvs satur vairāk nekā vienu augšējā līmeņa "
 "ierakstu."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_extractToSubfolder)
@@ -1008,7 +1007,7 @@ msgstr ""
 #: kerfuffle/generalsettingspage.ui:17
 #, kde-format
 msgid "When clicking a file in an archive or pressing the Return key:"
-msgstr "Spiežot uz datnes arhīvā vai spiežot „Enter“ taustiņu:"
+msgstr "Noklikšķinot uz datnes arhīvā vai nospiežot taustiņu „Enter“:"
 
 #. i18n: ectx: property (text), widget (QRadioButton, radioButton)
 #: kerfuffle/generalsettingspage.ui:33
@@ -1032,7 +1031,7 @@ msgstr "Parādīt brīdinājumu, veidojot zip arhīvu ar AES šifrēšanu"
 #, kde-format
 msgid "No suitable plugin found. Ark does not seem to support this file type."
 msgstr ""
-"Nav atrasts piemērots spraudnis. „Ark“ trūkst šīs datnes tipa atbalsts."
+"Nav atrasts piemērots spraudnis. Šķiet, ka „Ark“ neatbalsta šo datnes tipu."
 
 #: kerfuffle/jobs.cpp:104
 #, kde-format
@@ -1040,8 +1039,8 @@ msgid ""
 "Failed to load a suitable plugin. Make sure any executables needed to handle "
 "the archive type are installed."
 msgstr ""
-"Neizdevās ielādēt atbilstošu spraudni. Pārliecinieties, ka ir instalētas "
-"programmas šī arhīva tipa apstrādei."
+"Neizdevās ielādēt piemērotu spraudni. Pārliecinieties, ka ir instalētas "
+"visas šī arhīva tipa apstrādei vajadzīgās izpildāmās datnes."
 
 #: kerfuffle/jobs.cpp:169
 #, kde-format
@@ -1049,8 +1048,8 @@ msgid ""
 "Could not load the archive because it contains ill-formed entries and might "
 "be a malicious archive."
 msgstr ""
-"Neielādēja arhīvu, jo tas satur nepareizi formatētus ierakstus un varētu būt "
-"ļaunprātīgi izveidots arhīvs."
+"Neizdevās ielādēt arhīvu, jo tas satur nepareizi veidotus ierakstus un var "
+"būt ļaunprātīgs."
 
 #: kerfuffle/jobs.cpp:257
 #, kde-format
@@ -1067,7 +1066,7 @@ msgstr "Arhīvs"
 #: kerfuffle/jobs.cpp:409 kerfuffle/jobs.cpp:596
 #, kde-kuit-format
 msgid "No space available on device <filename>%1</filename>"
-msgstr "Ierīcē nepietiek vietas: <filename>%1</filename>"
+msgstr "Ierīcē <filename>%1</filename> nav vietas"
 
 #: kerfuffle/jobs.cpp:554
 #, kde-format
@@ -1087,7 +1086,7 @@ msgstr[2] "Atspiež %1 datņu"
 #, kde-format
 msgctxt "extraction folder"
 msgid "Destination"
-msgstr "Mērķa vieta"
+msgstr "Galamērķis"
 
 #: kerfuffle/jobs.cpp:565
 #, kde-kuit-format
@@ -1095,8 +1094,8 @@ msgid ""
 "Could not write to destination <filename>%1</filename>.<nl/>Check whether "
 "you have sufficient permissions."
 msgstr ""
-"Neizdevās rakstīt mērķa vietā: <filename>%1</filename>.<nl/>Pārbaudiet, vai "
-"jums ir nepieciešamās atļaujas."
+"Nevar rakstīt galamērķī <filename>%1</filename>.<nl/>Pārbaudiet, vai jums ir "
+"pietiekamas atļaujas."
 
 #: kerfuffle/jobs.cpp:756
 #, kde-format
@@ -1126,14 +1125,14 @@ msgstr[2] "Kopē %1 datņu"
 #, kde-format
 msgid "Deleting a file from the archive"
 msgid_plural "Deleting %1 files"
-msgstr[0] "Dzēš %1 arhīva datni"
-msgstr[1] "Dzēš %1 arhīva datnes"
-msgstr[2] "Dzēš %1 arhīva datņu"
+msgstr[0] "Dzēš %1 datni no arhīva"
+msgstr[1] "Dzēš %1 datnes"
+msgstr[2] "Dzēš %1 datņu"
 
 #: kerfuffle/jobs.cpp:899
 #, kde-format
 msgid "Adding comment"
-msgstr "Pievienot komentāru"
+msgstr "Pievieno komentāru"
 
 #: kerfuffle/jobs.cpp:923
 #, kde-format
@@ -1146,8 +1145,8 @@ msgid ""
 "The plugin cannot be used because one or more required executables are "
 "missing. Check your installation."
 msgstr ""
-"Šo papildinājumu nevar izmantot, jo tam trūkst viena vai vairākas izpildes "
-"datnes. Pārbaudiet instalāciju."
+"Spraudni nevar izmantot, jo trūkst vienas vai vairāku nepieciešamo izpildāmo "
+"datņu. Pārbaudiet instalāciju."
 
 #. i18n: @title:column
 #. i18n: ectx: property (text), widget (QTreeWidget, kcfg_disabledPlugins)
@@ -1212,7 +1211,7 @@ msgstr[2] ", %1 mapju"
 #: kerfuffle/propertiesdialog.cpp:66
 #, kde-format
 msgid "only file contents (%1)"
-msgstr "tikai datņu saturu (%1)"
+msgstr "tikai datņu saturs (%1)"
 
 #: kerfuffle/propertiesdialog.cpp:69
 #, kde-format
@@ -1247,7 +1246,7 @@ msgstr "MIME tips:"
 #: kerfuffle/propertiesdialog.ui:88
 #, kde-format
 msgid "Opened read-only:"
-msgstr "Atvērt kā tikai lasāmu:"
+msgstr "Atvērts tikai lasīšanai:"
 
 #. i18n: ectx: property (text), widget (QLabel, label_2)
 #. i18n: ectx: property (text), widget (QLabel, m_passwordLabel)
@@ -1296,19 +1295,19 @@ msgstr "Pēdējo reizi mainīts:"
 #: kerfuffle/propertiesdialog.ui:224
 #, kde-format
 msgid "MD5 hash:"
-msgstr "MD5 jaucējkods:"
+msgstr "MD5 jaucējvērtība:"
 
 #. i18n: ectx: property (text), widget (QLabel, label_13)
 #: kerfuffle/propertiesdialog.ui:244
 #, kde-format
 msgid "SHA-1 hash:"
-msgstr "SHA-1 jaucējkods:"
+msgstr "SHA-1 jaucējvērtība:"
 
 #. i18n: ectx: property (text), widget (QLabel, label_14)
 #: kerfuffle/propertiesdialog.ui:261
 #, kde-format
 msgid "SHA-256 hash:"
-msgstr "SHA-256 jaucējkods:"
+msgstr "SHA-256 jaucējvērtība:"
 
 #. i18n: ectx: property (text), widget (QLabel, label_15)
 #: kerfuffle/propertiesdialog.ui:278
@@ -1320,7 +1319,7 @@ msgstr "Vairāku sējumu:"
 #: kerfuffle/propertiesdialog.ui:295
 #, kde-format
 msgid "Compression method(s):"
-msgstr "Saspiešanas metode(es):"
+msgstr "Saspiešanas metode(-es):"
 
 #: kerfuffle/queries.cpp:88
 #, kde-format
@@ -1349,8 +1348,8 @@ msgid ""
 "The archive you're trying to open is corrupt.<nl/>Some files may be missing "
 "or damaged."
 msgstr ""
-"Jūs mēģināt atvērt bojātu arhīvu.<nl/>Atsevišķas datnes var būt zudušas vai "
-"bojātas."
+"Arhīvs, ko mēģināt atvērt, ir bojāts.<nl/>Dažu datņu var trūkt vai tās var "
+"būt bojātas."
 
 #: kerfuffle/queries.cpp:241
 #, kde-format
@@ -1515,7 +1514,7 @@ msgstr "Aizver priekšskatījumu"
 #: part/arkviewer.cpp:53
 #, kde-format
 msgid "Please wait while the preview is being closed…"
-msgstr "Uzgaidiet līdz aizvērsies priekšskatījums…"
+msgstr "Uzgaidiet, kamēr tiek aizvērts priekšskatījums…"
 
 #: part/arkviewer.cpp:99
 #, kde-format
@@ -1541,7 +1540,7 @@ msgstr "Nevar priekšskatīt datni"
 #, kde-format
 msgctxt "@action:button"
 msgid "Preview as Text"
-msgstr "&Priekšskatīt kā tekstu"
+msgstr "Priekšskatīt kā tekstu"
 
 #: part/arkviewer.cpp:128
 #, kde-kuit-format
@@ -1549,7 +1548,7 @@ msgid ""
 "The internal viewer cannot preview this unknown type of file.<nl/><nl/>Do "
 "you want to try to view it as plain text?"
 msgstr ""
-"Iekšējais skatītājs nevar priekšskatīt šo nezināma tipa datni. <nl/><nl/>Vai "
+"Iekšējais skatītājs nevar priekšskatīt šo nezināma tipa datni.<nl/><nl/>Vai "
 "vēlaties mēģināt to apskatīt kā vienkāršu tekstu?"
 
 #: part/arkviewer.cpp:201
@@ -1561,7 +1560,7 @@ msgstr "Par skatītāja komponenti"
 #: part/infopanel.cpp:53
 #, kde-format
 msgid "No archive loaded"
-msgstr "Nav ielādēta arhīva"
+msgstr "Nav ielādēts neviens arhīvs"
 
 #: part/infopanel.cpp:104
 #, kde-format
@@ -1577,9 +1576,9 @@ msgstr "Nezināms izmērs"
 #, kde-format
 msgid "One file selected"
 msgid_plural "%1 files selected"
-msgstr[0] "Izvēlēta %1 datne"
-msgstr[1] "Izvēlētas %1 datnes"
-msgstr[2] "Izvēlēts %1 datņu"
+msgstr[0] "Atlasīta %1 datne"
+msgstr[1] "Atlasītas %1 datnes"
+msgstr[2] "Atlasīts %1 datņu"
 
 #. i18n: ectx: property (windowTitle), widget (QWidget, InformationPanel)
 #: part/infopanel.ui:20
@@ -1615,7 +1614,7 @@ msgstr "Mērķis:"
 #: part/jobtracker.ui:14
 #, kde-format
 msgid "Job Tracker"
-msgstr "Darbu uzraugs"
+msgstr "Darbu izsekotājs"
 
 #. i18n: ectx: property (text), widget (QLabel, descriptionLabel)
 #: part/jobtracker.ui:44
@@ -1641,7 +1640,8 @@ msgid ""
 "Files with the following paths already exist. Remove them if you really want "
 "to overwrite."
 msgstr ""
-"Datnes ar šiem ceļiem jau eksistē. Izņemot tos, ja vēlaties pārrakstīt."
+"Datnes ar šiem ceļiem jau pastāv. Ja tiešām vēlaties tās pārrakstīt, "
+"noņemiet tās."
 
 #: part/overwritedialog.cpp:28
 #, kde-format
@@ -1649,7 +1649,7 @@ msgid ""
 "Files with the following paths already exist. Do you want to continue "
 "overwriting them?"
 msgstr ""
-"Datnes ar šiem ceļiem jau eksistē. Vai vēlaties turpināt tos pārrakstīt?"
+"Datnes ar šiem ceļiem jau pastāv. Vai vēlaties turpināt un tās pārrakstīt?"
 
 #: part/part.cpp:127
 #, kde-format
@@ -1659,7 +1659,7 @@ msgstr "Komentārs"
 #: part/part.cpp:140
 #, kde-format
 msgid "Comment has been modified."
-msgstr "Komentārs ir izmainīts."
+msgstr "Komentārs ir mainīts."
 
 #: part/part.cpp:145
 #, kde-format
@@ -1675,7 +1675,7 @@ msgstr "Rakstiet, lai meklētu…"
 #, kde-kuit-format
 msgctxt "@info"
 msgid "Ark can extract archives to local destinations only."
-msgstr "„Ark“ var atspiest arhīvus tikai lokālās mērķa vietās."
+msgstr "„Ark“ var atspiest arhīvus tikai uz lokāliem galamērķiem."
 
 #: part/part.cpp:390
 #, kde-format
@@ -1705,7 +1705,7 @@ msgstr "At&vērt ar…"
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Click to open the selected file with an external program"
-msgstr "Nospiediet, lai izvēlēto datni atvērtu ārējā programmā"
+msgstr "Noklikšķiniet, lai atlasīto datni atvērtu ārējā programmā"
 
 #: part/part.cpp:415
 #, kde-format
@@ -1717,7 +1717,7 @@ msgstr "&Priekšskatīt"
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Click to preview the selected file"
-msgstr "Nospiediet, lai priekšskatītu izvēlēto datni"
+msgstr "Noklikšķiniet, lai priekšskatītu atlasīto datni"
 
 #: part/part.cpp:424
 #, kde-format
@@ -1731,8 +1731,8 @@ msgid ""
 "Click to open an extraction dialog, where you can choose how to extract all "
 "the files in the archive"
 msgstr ""
-"Nospiediet, lai atvērtu atspiešanas logu ar izvēlēm, kā atspiest visas "
-"arhīva datnes"
+"Noklikšķiniet, lai atvērtu atspiešanas dialoglodziņu, kurā varat izvēlēties, "
+"kā atspiest visas arhīva datnes"
 
 #: part/part.cpp:431
 #, kde-format
@@ -1746,8 +1746,8 @@ msgid ""
 "Click to open an extraction dialog, where you can choose to extract either "
 "all files or just the selected ones"
 msgstr ""
-"Nospiediet, lai atvērtu atspiešanas logu ar izvēlēm, kā atspiest visas vai "
-"atlasītās datnes"
+"Noklikšķiniet, lai atvērtu atspiešanas dialoglodziņu, kurā varat izvēlēties "
+"atspiest visas vai tikai atlasītās datnes"
 
 #: part/part.cpp:439
 #, kde-format
@@ -1758,13 +1758,13 @@ msgstr "Pievienot &datnes…"
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Click to add files to the archive"
-msgstr "Klikšķiniet, lai arhīvam pievienotu datnes"
+msgstr "Noklikšķiniet, lai arhīvam pievienotu datnes"
 
 #: part/part.cpp:447
 #, kde-format
 msgctxt "@action"
 msgid "Remove from Archive"
-msgstr "Dzēst no arhīva"
+msgstr "Noņemt no arhīva"
 
 #: part/part.cpp:457
 #, kde-format
@@ -1776,13 +1776,13 @@ msgstr "Ī&pašības"
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Click to see properties for archive"
-msgstr "Nospiediet, lai redzētu arhīva īpašības"
+msgstr "Noklikšķiniet, lai redzētu arhīva īpašības"
 
 #: part/part.cpp:465
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Click to add or edit comment"
-msgstr "Nospiediet, lai pievienotu vai rediģētu komentāru"
+msgstr "Noklikšķiniet, lai pievienotu vai rediģētu komentāru"
 
 #: part/part.cpp:470
 #, kde-format
@@ -1794,7 +1794,7 @@ msgstr "&Pārbaudīt integritāti"
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Click to test the archive for integrity"
-msgstr "Nospiediet, lai pārbaudīt arhīva integritāti"
+msgstr "Noklikšķiniet, lai pārbaudītu arhīva integritāti"
 
 #: part/part.cpp:497
 #, kde-kuit-format
@@ -1815,8 +1815,8 @@ msgid ""
 "Testing password-protected archives with no header-encryption is currently "
 "not supported."
 msgstr ""
-"Šobrīd nav atbalstīta ar paroli aizsargātu arhīvu testēšana bez galvenes "
-"šifrēšanas."
+"Šobrīd nav atbalstīta ar paroli aizsargātu arhīvu bez galvenes šifrēšanas "
+"pārbaude."
 
 #: part/part.cpp:540
 #, kde-format
@@ -1828,7 +1828,7 @@ msgstr "&Rediģēt komentāru"
 #, kde-format
 msgctxt "@action:inmenu mutually exclusive with Edit &Comment"
 msgid "Add &Comment"
-msgstr "&Pievienot Komentāru"
+msgstr "&Pievienot komentāru"
 
 #: part/part.cpp:647
 #, kde-format
@@ -1871,7 +1871,7 @@ msgstr "Atspiešana"
 #, kde-format
 msgctxt "@title:tab"
 msgid "Plugins"
-msgstr "Papildinājumi"
+msgstr "Spraudņi"
 
 #: part/part.cpp:813
 #, kde-format
@@ -1902,7 +1902,7 @@ msgid ""
 "The archive <filename>%1</filename> will be created as soon as you add a "
 "file."
 msgstr ""
-"Arhīvs <filename>%1</filename> tiks izveidots tiklīdz pievienosiet datni."
+"Arhīvs <filename>%1</filename> tiks izveidots, tiklīdz pievienosiet datni."
 
 #: part/part.cpp:846
 #, kde-kuit-format
@@ -1937,7 +1937,8 @@ msgid ""
 "Loading the archive <filename>%1</filename> failed with the following error:"
 "<nl/><message>%2</message>"
 msgstr ""
-"Arhīva <filename>%1</filename> ielādē radās kļūda:<nl/> <message>%2</message>"
+"Arhīva <filename>%1</filename> ielādē radās šāda kļūda:<nl/><message>%2</"
+"message>"
 
 #: part/part.cpp:1002
 #, kde-format
@@ -1980,14 +1981,13 @@ msgstr "Pievienot datnes"
 #, kde-format
 msgctxt "@title:window"
 msgid "Add Files to %1"
-msgstr "Pievienot datnes pie %1"
+msgstr "Pievienot datnes arhīvam %1"
 
 #: part/part.cpp:1507
 #, kde-format
 msgid "Filename can't contain slashes and can't be equal to \".\" or \"..\""
 msgstr ""
-"Datnes nosaukums nedrīkst saturēt slīpsvītras un nevar būt vienāds ar „.“ "
-"vai „..“."
+"Datnes nosaukums nedrīkst saturēt slīpsvītras un nedrīkst būt „.“ vai „..“"
 
 #: part/part.cpp:1551
 #, kde-format
@@ -2048,8 +2048,8 @@ msgid ""
 "The archive <filename>%1</filename> does not exist anymore, therefore it "
 "cannot be copied to the specified location."
 msgstr ""
-"Arhīvs <filename>%1</filename> vai nepastāv, tāpēc to nav iespējams kopēt "
-"norādītajā vietā."
+"Arhīvs <filename>%1</filename> vairs nepastāv, tāpēc to nevar kopēt uz "
+"norādīto vietu."
 
 #: plugins/cli7zplugin/cliplugin.cpp:133
 #: plugins/cliunarchiverplugin/cliplugin.cpp:92
@@ -2068,8 +2068,8 @@ msgid ""
 "Extraction failed due to one or more corrupt files. Any extracted files may "
 "be damaged."
 msgstr ""
-"Atspiešana neizdevās viena vai vairāku sabojātu datņu dēļ. Var tikt bojātas "
-"jebkādas atspiestās datnes."
+"Atspiešana neizdevās vienas vai vairāku bojātu datņu dēļ. Jebkura atspiestā "
+"datne var būt bojāta."
 
 #: plugins/cli7zplugin/cliplugin.cpp:320
 #, kde-format
@@ -2077,13 +2077,13 @@ msgid ""
 "Delete operation failed. Try upgrading 7z or disabling the 7z plugin in the "
 "configuration dialog."
 msgstr ""
-"Dzēšanas operācija neizdevās. Mēģiniet atjaunināt 7z vai konfigurācijas "
-"lodziņā izslēgt 7z papildinājumu."
+"Dzēšana neizdevās. Mēģiniet atjaunināt 7z vai konfigurācijas dialoglodziņā "
+"izslēgt 7z spraudni."
 
 #: plugins/cliarjplugin/cliplugin.cpp:323
 #, kde-format
 msgid "ARJ old"
-msgstr "ARJ vecā"
+msgstr "ARJ vecais"
 
 #: plugins/cliarjplugin/cliplugin.cpp:324
 #, kde-format
@@ -2108,7 +2108,7 @@ msgstr "GOST 40 bitu"
 #: plugins/cliarjplugin/cliplugin.cpp:329
 #, kde-format
 msgid "unknown"
-msgstr "nezināma"
+msgstr "nezināms"
 
 #: plugins/clirarplugin/cliplugin.cpp:154
 #: plugins/clirarplugin/cliplugin.cpp:294
@@ -2132,13 +2132,13 @@ msgid ""
 "Unrar reported a non-RAR archive. The installed unrar version (%1) is old. "
 "Try updating your unrar."
 msgstr ""
-"„Unrar“ ziņo, ka šis nav RAR arhīvs. Instalētā unrar versija (%1) ir pārāk "
-"veca. Mēģiniet atjaunināt „unrar“."
+"„unrar“ ziņo, ka šis nav RAR arhīvs. Instalētā unrar versija (%1) ir veca. "
+"Mēģiniet atjaunināt „unrar“."
 
 #: plugins/clirarplugin/cliplugin.cpp:536
 #, kde-format
 msgid "One or more wrong checksums"
-msgstr "Vaina vai vairākas nepareizas kontrolsummas"
+msgstr "Viena vai vairākas nepareizas kontrolsummas"
 
 #: plugins/cliunarchiverplugin/cliplugin.cpp:104
 #, kde-format
@@ -2191,12 +2191,12 @@ msgstr "Fatāla kļūda, atspiešana ir atcelta."
 #, kde-format
 msgctxt "@info"
 msgid "Extraction of encrypted 7-zip entries is currently not supported."
-msgstr "Šobrīd programma neatbalsta šifrētus „7-zip“ ierakstus."
+msgstr "Šifrētu „7-zip“ ierakstu atspiešana šobrīd nav atbalstīta."
 
 #: plugins/libarchive/libarchiveplugin.cpp:606
 #, kde-format
 msgid "The archive reader could not be initialized."
-msgstr "Neizdevās palaist arhīva lasītāju."
+msgstr "Arhīva lasītāju neizdevās inicializēt."
 
 #: plugins/libarchive/libarchiveplugin.cpp:628
 #, kde-format
@@ -2213,7 +2213,7 @@ msgstr "Neizdevās izveidot pagaidu datni datu rakstīšanai."
 #: plugins/libarchive/readwritelibarchiveplugin.cpp:224
 #, kde-format
 msgid "The archive writer could not be initialized."
-msgstr "Neizdevās palaist arhīvu rakstītāju."
+msgstr "Arhīva rakstītāju neizdevās inicializēt."
 
 #: plugins/libarchive/readwritelibarchiveplugin.cpp:241
 #, kde-format
@@ -2232,7 +2232,7 @@ msgstr "„Ark“ neatbalsta saspiešanas veidu „%1“."
 #, kde-format
 msgctxt "@info"
 msgid "Could not set the compression method."
-msgstr "Neizdodas iestatīt saspiešanas metodi"
+msgstr "Neizdodas iestatīt saspiešanas metodi."
 
 #: plugins/libarchive/readwritelibarchiveplugin.cpp:400
 #, kde-format
@@ -2280,7 +2280,7 @@ msgstr "Neizdodas pievienot ierakstu: %1"
 #: plugins/libzipplugin/libzipplugin.cpp:586
 #, kde-kuit-format
 msgid "Failed to set compression options for entry: %1"
-msgstr "Neizdevās iestatīt saspiešanas iespējas ierakstam: %1"
+msgstr "Neizdevās iestatīt ieraksta saspiešanas opcijas: %1"
 
 #: plugins/libzipplugin/libzipplugin.cpp:691
 #: plugins/libzipplugin/libzipplugin.cpp:1083
