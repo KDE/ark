@@ -13,16 +13,16 @@ msgstr ""
 "Project-Id-Version: ark\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-09 01:10+0000\n"
-"PO-Revision-Date: 2026-12-20 12:40+0200\n"
+"PO-Revision-Date: 2026-12-23 10:47+0200\n"
 "Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Lokalize 25.08.0\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n != 0 ? 1 : "
 "2);\n"
+"X-Generator: Poedit 3.10\n"
 
 #, kde-format
 msgctxt "NAME OF TRANSLATORS"
@@ -440,7 +440,7 @@ msgstr "Izveidot jaunu arhīvu"
 #: app/welcomeview/welcomeview.cpp:50
 #, kde-format
 msgid "Welcome to %1"
-msgstr "Laipni lūgti programmā „%1“"
+msgstr "Laipni lūdzam lietotnē „%1“"
 
 #: app/welcomeview/welcomeview.cpp:55
 #, kde-format
@@ -466,7 +466,7 @@ msgstr "&Noņemt"
 #: app/welcomeview/welcomeview.ui:17
 #, kde-format
 msgid "Welcome"
-msgstr "Laipni lūgti"
+msgstr "Laipni lūdzam"
 
 #. i18n: ectx: property (text), widget (QPushButton, buttonOpenArchive)
 #: app/welcomeview/welcomeview.ui:179
@@ -1019,7 +1019,7 @@ msgstr "&Priekšskatīt datni iekšējā rīkā"
 #: kerfuffle/generalsettingspage.ui:43
 #, kde-format
 msgid "Open the fi&le with associated application"
-msgstr "&Atvērt datni saistītajā programmā"
+msgstr "&Atvērt datni saistītajā lietotnē"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_showEncryptionWarning)
 #: kerfuffle/generalsettingspage.ui:60
@@ -1693,7 +1693,7 @@ msgstr "Saglabāt kopiju kā…"
 #, kde-format
 msgctxt "open a file with external program"
 msgid "&Open in External Application"
-msgstr "&Atvērt ārējā programmā"
+msgstr "&Atvērt ārējā lietotnē"
 
 #: part/part.cpp:407
 #, kde-format
@@ -2368,25 +2368,21 @@ msgstr "Neizdevās iestatīt ieraksta metadatus: %1"
 #~ msgstr "Šeit kā „%1“"
 
 #, fuzzy
-#~| msgid "Extract To..."
 #~ msgctxt "@action:inmenu Part of Extract submenu in Dolphin context menu"
 #~ msgid "Extract archive to..."
 #~ msgstr "Atspiest uz..."
 
 #, fuzzy
-#~| msgid "Extract here"
 #~ msgctxt "@action:inmenu Part of Extract submenu in Dolphin context menu"
 #~ msgid "Extract archive here"
 #~ msgstr "Atspiest šeit"
 
 #, fuzzy
-#~| msgid "&Extraction into subfolder:"
 #~ msgctxt "@action:inmenu Part of Extract submenu in Dolphin context menu"
 #~ msgid "Extract archive here, autodetect subfolder"
 #~ msgstr "&Atspiešana apakšmapē:"
 
 #, fuzzy
-#~| msgid "Open an archive"
 #~ msgid "Create New Archive..."
 #~ msgstr "Atvērt arhīvu"
 
@@ -2405,14 +2401,11 @@ msgstr "Neizdevās iestatīt ieraksta metadatus: %1"
 #~ msgstr "Gadījās lasīšanas kļūda <filename>%1</filename> atspiešanas laikā."
 
 #, fuzzy
-#~| msgctxt "action, to open an archive"
-#~| msgid "Open"
 #~ msgctxt "open a file with external program"
 #~ msgid "&Open"
 #~ msgstr "Atvērt"
 
 #, fuzzy
-#~| msgid "Click to preview the selected file"
 #~ msgctxt "@info:tooltip"
 #~ msgid "Click to open the selected file with the associated application"
 #~ msgstr "Nospiediet, lai priekšskatītu izvēlēto failu"
@@ -2422,9 +2415,6 @@ msgstr "Neizdevās iestatīt ieraksta metadatus: %1"
 #~ msgstr "Izmērs"
 
 #, fuzzy
-#~| msgid ""
-#~| "This archive contains archive entries with absolute paths, which are not "
-#~| "yet supported by ark."
 #~ msgid ""
 #~ "This archive contains archive entries with absolute paths, which are not "
 #~ "supported by Ark."
@@ -2442,7 +2432,6 @@ msgstr "Neizdevās iestatīt ieraksta metadatus: %1"
 #~ msgstr "ArkPart"
 
 #, fuzzy
-#~| msgid "Source archive"
 #~ msgctxt "@title:window"
 #~ msgid "Save Archive As"
 #~ msgstr "Avota arhīvs"
@@ -2456,14 +2445,11 @@ msgstr "Neizdevās iestatīt ieraksta metadatus: %1"
 #~ "to?"
 
 #, fuzzy
-#~| msgid "Extraction Dialog"
 #~ msgctxt "@title:tab"
 #~ msgid "Extraction Settings"
 #~ msgstr "Atspiešanas logs"
 
 #, fuzzy
-#~| msgctxt "to preview a file inside an archive"
-#~| msgid "Pre&view"
 #~ msgctxt "@title:tab"
 #~ msgid "Preview Settings"
 #~ msgstr "Prie&kšskatīt"
@@ -2476,12 +2462,10 @@ msgstr "Neizdevās iestatīt ieraksta metadatus: %1"
 #~ msgstr "Gadījās kļūda atspiešanā."
 
 #, fuzzy
-#~| msgid "Open an archive"
 #~ msgid "&Rename"
 #~ msgstr "Atvērt arhīvu"
 
 #, fuzzy
-#~| msgid "Click to preview the selected file"
 #~ msgctxt "@info:tooltip"
 #~ msgid "Click to rename the selected file"
 #~ msgstr "Nospiediet, lai priekšskatītu izvēlēto failu"
@@ -2490,38 +2474,31 @@ msgstr "Neizdevās iestatīt ieraksta metadatus: %1"
 #~ msgstr "&Dzēst"
 
 #, fuzzy
-#~| msgid "Click to delete the selected files"
 #~ msgctxt "@info:tooltip"
 #~ msgid "Click to delete the selected files"
 #~ msgstr "Nospiediet, lai dzēstu izvēlētos failus"
 
 #, fuzzy
-#~| msgid "Click to delete the selected files"
 #~ msgctxt "@info:tooltip"
 #~ msgid "Click to cut the selected files"
 #~ msgstr "Nospiediet, lai dzēstu izvēlētos failus"
 
 #, fuzzy
-#~| msgid "Click to delete the selected files"
 #~ msgctxt "@info:tooltip"
 #~ msgid "Click to copy the selected files"
 #~ msgstr "Nospiediet, lai dzēstu izvēlētos failus"
 
 #, fuzzy
-#~| msgid "Click to add files to the archive"
 #~ msgctxt "@info:tooltip"
 #~ msgid "Click to paste the files here"
 #~ msgstr "Nospiediet, lai arhīvam pievienotu failus"
 
 #, fuzzy
-#~| msgctxt "@title:window"
-#~| msgid "Add Files"
 #~ msgctxt "@action:inmenu"
 #~ msgid "&Find Files"
 #~ msgstr "Pievienot failus"
 
 #, fuzzy
-#~| msgid "Click to add files to the archive"
 #~ msgctxt "@info:tooltip"
 #~ msgid "Click to search in archive"
 #~ msgstr "Nospiediet, lai arhīvam pievienotu failus"
@@ -2533,27 +2510,22 @@ msgstr "Neizdevās iestatīt ieraksta metadatus: %1"
 #~ msgstr[2] "Pievieno %1 failu"
 
 #, fuzzy
-#~| msgid "<b>Type:</b> %1<br/>"
 #~ msgid "<b>Type:</b> %1"
 #~ msgstr "<b>Tips:</b> %1<br/>"
 
 #, fuzzy
-#~| msgid "<b>Owner:</b> %1<br/>"
 #~ msgid "<b>Owner:</b> %1"
 #~ msgstr "<b>Īpašnieks:</b> %1<br/>"
 
 #, fuzzy
-#~| msgid "<b>Group:</b> %1<br/>"
 #~ msgid "<b>Group:</b> %1"
 #~ msgstr "<b>Grupa:</b> %1<br/>"
 
 #, fuzzy
-#~| msgid "<b>Target:</b> %1<br/>"
 #~ msgid "<b>Target:</b> %1"
 #~ msgstr "<b>Mērķis:</b> %1<br/>"
 
 #, fuzzy
-#~| msgid "<b>Password protected:</b> Yes<br/>"
 #~ msgid "<b>Password protected:</b> Yes"
 #~ msgstr "<b>Aizsargāts ar paroli:</b> Jā<br/>"
 
@@ -2561,21 +2533,16 @@ msgstr "Neizdevās iestatīt ieraksta metadatus: %1"
 #~ msgstr "Atcelt"
 
 #, fuzzy
-#~| msgid "Overwrite"
 #~ msgctxt "@action:button"
 #~ msgid "Overwrite"
 #~ msgstr "Pārrakstīt"
 
 #, fuzzy
-#~| msgctxt "@info"
-#~| msgid "Ark could not extract <filename>%1</filename>."
 #~ msgctxt "@info"
 #~ msgid "Extraction failed at:<nl/><filename>%1</filename>"
 #~ msgstr "Ark neizdevās atspiest <filename>%1</filename>."
 
 #, fuzzy
-#~| msgctxt "@info"
-#~| msgid "Could not open the archive <filename>%1</filename> for reading"
 #~ msgctxt "@info"
 #~ msgid ""
 #~ "Could not open the archive <filename>%1</filename>.<nl/>Check whether you "
@@ -2583,18 +2550,12 @@ msgstr "Neizdevās iestatīt ieraksta metadatus: %1"
 #~ msgstr "Neizdevās atvērt lasīšanai arhīvu <filename>%1</filename>."
 
 #, fuzzy
-#~| msgctxt "@info"
-#~| msgid "Failed to locate program <filename>%1</filename> in PATH."
 #~ msgctxt "@info"
 #~ msgid ""
 #~ "Failed to create a temporary file to compress <filename>%1</filename>."
 #~ msgstr "Neizdevās atrast izpildfailu <filename>%1</filename> iekš PATH."
 
 #, fuzzy
-#~| msgctxt "@info"
-#~| msgid ""
-#~| "Opening the archive for writing failed with the following error: "
-#~| "<message>%1</message>"
 #~ msgctxt "@info"
 #~ msgid ""
 #~ "Opening the archive for writing failed with the following error:<nl/"
@@ -2602,10 +2563,6 @@ msgstr "Neizdevās iestatīt ieraksta metadatus: %1"
 #~ msgstr "Neizdevās atvērt arhīvu rakstīšanai, kļūda: <message>%1</message>"
 
 #, fuzzy
-#~| msgctxt "@info"
-#~| msgid ""
-#~| "Setting the compression method failed with the following error: <message>"
-#~| "%1</message>"
 #~ msgctxt "@info"
 #~ msgid ""
 #~ "Setting the compression method failed with the following error:<nl/"
@@ -2613,10 +2570,6 @@ msgstr "Neizdevās iestatīt ieraksta metadatus: %1"
 #~ msgstr "Neizdevās iestatīt saspiešanas metodi, kļūda: <message>%1</message>"
 
 #, fuzzy
-#~| msgctxt "@info"
-#~| msgid ""
-#~| "Setting the compression method failed with the following error: <message>"
-#~| "%1</message>"
 #~ msgctxt "@info"
 #~ msgid ""
 #~ "Setting the compression level failed with the following error:<nl/"
@@ -2628,14 +2581,10 @@ msgstr "Neizdevās iestatīt ieraksta metadatus: %1"
 #~ msgstr "Ark neizdevās saspiest <filename>%1</filename>:<nl/>%2"
 
 #, fuzzy
-#~| msgid ""
-#~| "Failed to create the new archive. Permissions might not be sufficient."
 #~ msgid "Failed to create the new archive. No suitable plugin found."
 #~ msgstr "Neizdevās izveidot jauno arhīvu. Iespējams, nepietiekamas atļaujas."
 
 #, fuzzy
-#~| msgid ""
-#~| "Failed to create the new archive. Permissions might not be sufficient."
 #~ msgid "Failed to create the new archive. Could not load a suitable plugin."
 #~ msgstr "Neizdevās izveidot jauno arhīvu. Iespējams, nepietiekamas atļaujas."
 
@@ -2647,7 +2596,6 @@ msgstr "Neizdevās iestatīt ieraksta metadatus: %1"
 #~ msgstr "Komentārs"
 
 #, fuzzy
-#~| msgid "Click to add files to the archive"
 #~ msgctxt "@info"
 #~ msgid "Could not read until the end of the archive"
 #~ msgstr "Nospiediet, lai arhīvam pievienotu failus"
@@ -2659,7 +2607,6 @@ msgstr "Neizdevās iestatīt ieraksta metadatus: %1"
 #~ msgstr "Pie&vienot mapi..."
 
 #, fuzzy
-#~| msgid "Click to add a folder to the archive"
 #~ msgctxt "@info:tooltip"
 #~ msgid "Click to add a folder to the archive"
 #~ msgstr "Nospiediet, lai pievienotu arhīvam mapi"
@@ -2675,15 +2622,11 @@ msgstr "Neizdevās iestatīt ieraksta metadatus: %1"
 #~ msgstr "ActionsLabel"
 
 #, fuzzy
-#~| msgctxt "File comment"
-#~| msgid "Comment"
 #~ msgctxt "@action:inmenu"
 #~ msgid "&Edit Comment"
 #~ msgstr "Komentārs"
 
 #, fuzzy
-#~| msgid "One file selected"
-#~| msgid_plural "%1 files selected"
 #~ msgid "No file selected"
 #~ msgstr "Izvēlēts %1 fails"
 
@@ -2691,9 +2634,6 @@ msgstr "Neizdevās iestatīt ieraksta metadatus: %1"
 #~ msgstr "Atvērt failu"
 
 #, fuzzy
-#~| msgid ""
-#~| "Click to open an extraction dialog, where you can choose to extract "
-#~| "either all files or just the selected ones"
 #~ msgid ""
 #~ "Click to open an extraction dialog, where you can choose how to extract "
 #~ "the selected files"
@@ -2702,7 +2642,6 @@ msgstr "Neizdevās iestatīt ieraksta metadatus: %1"
 #~ "visus failus vai tikai izvēlētos."
 
 #, fuzzy
-#~| msgid "E&xtract"
 #~ msgctxt "@action:intoolbar"
 #~ msgid "E&xtract"
 #~ msgstr "&Atspiest"
@@ -2712,24 +2651,18 @@ msgstr "Neizdevās iestatīt ieraksta metadatus: %1"
 #~ msgstr "Kļūda atverot arhīvu"
 
 #, fuzzy
-#~| msgid "Open an archive"
 #~ msgid "lblArchiveNamed"
 #~ msgstr "Atvērt arhīvu"
 
 #, fuzzy
-#~| msgctxt "@title:window"
-#~| msgid "Invalid Archive Type"
 #~ msgid "lblArchiveType"
 #~ msgstr "Nederīgs arhīva tips"
 
 #, fuzzy
-#~| msgctxt "File comment"
-#~| msgid "Comment"
 #~ msgid "lblHasComment"
 #~ msgstr "Komentārs"
 
 #, fuzzy
-#~| msgid "Icons"
 #~ msgid "lblIcon"
 #~ msgstr "Ikonas"
 
@@ -2750,8 +2683,6 @@ msgstr "Neizdevās iestatīt ieraksta metadatus: %1"
 #~ msgstr "Neizdevās arhīvam pievienot mapi <filename>%1</filename>."
 
 #, fuzzy
-#~| msgctxt "@info"
-#~| msgid "Could not open the archive <filename>%1</filename> for reading"
 #~ msgctxt "@info"
 #~ msgid ""
 #~ "Could not open the archive <filename>%1</filename> after adding file."
@@ -2768,7 +2699,6 @@ msgstr "Neizdevās iestatīt ieraksta metadatus: %1"
 #~ "atvērtu arhīvu"
 
 #, fuzzy
-#~| msgid "Incorrect password."
 #~ msgid "Confirm password:"
 #~ msgstr "Nepareiza parole."
 
@@ -2776,7 +2706,6 @@ msgstr "Neizdevās iestatīt ieraksta metadatus: %1"
 #~ msgstr "D&arbība"
 
 #, fuzzy
-#~| msgid "Open File"
 #~ msgctxt "open a file with external program"
 #~ msgid "&Open File"
 #~ msgstr "Atvērt failu"
@@ -2795,10 +2724,6 @@ msgstr "Neizdevās iestatīt ieraksta metadatus: %1"
 #~ msgstr "Lasot arhīvu, radās kļūda: <message>%1</message>"
 
 #, fuzzy
-#~| msgctxt "@info"
-#~| msgid ""
-#~| "Ark cannot create archives of the type you have chosen.<nl/><nl/>Please "
-#~| "choose another archive type below."
 #~ msgctxt "@info"
 #~ msgid ""
 #~ "Ark cannot create archives of the type you have chosen.<br />Please "
@@ -2812,10 +2737,6 @@ msgstr "Neizdevās iestatīt ieraksta metadatus: %1"
 #~ msgstr "Neizdevās noteikt arhīva tipu"
 
 #, fuzzy
-#~| msgctxt "@info"
-#~| msgid ""
-#~| "Ark was unable to determine the archive type of the filename.<nl/><nl/"
-#~| ">Please choose the correct archive type below."
 #~ msgctxt "@info"
 #~ msgid ""
 #~ "Ark was unable to determine the archive type of the filename.<br />Please "
@@ -2842,7 +2763,6 @@ msgstr "Neizdevās iestatīt ieraksta metadatus: %1"
 #~ msgid "Options for batch extraction:"
 #~ msgstr "Masveida atspiešanas opcijas:"
 
-#~| msgid "Found program '%1', but failed to initialize the process."
 #~ msgctxt "@info"
 #~ msgid ""
 #~ "Found program <filename>%1</filename>, but failed to initialize the "
