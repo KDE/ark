@@ -73,8 +73,8 @@ archives.
 <command>tar</command>, <command>gzip</command>,
 <command>bzip2</command>, <command>zip</command>, <command>rar</command>, 
 <command>7zip</command>, <command>xz</command>, <command>rpm</command>, 
-<command>cab</command>, <command>deb</command>, <command>xar</command>
-and <command>AppImage</command> (support for certain archive formats depends on
+<command>cab</command>, <command>deb</command>, <command>xar</command>,
+<command>SquashFS</command> and <command>AppImage</command> (support for certain archive formats depends on
 the appropriate command-line programs being installed).</para>
 
 <mediaobject>

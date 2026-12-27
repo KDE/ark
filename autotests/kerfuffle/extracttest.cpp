@@ -355,6 +355,37 @@ void ExtractTest::testExtraction_data()
              optionsPreservePaths,
              3);
 
+    archivePath = QFINDTESTDATA("data/hello-squashfs-1.0-x86_64.AppImage");
+    setupRow("extract all entries from an AppImage with SquashFS payload and path", archivePath, QList<Archive::Entry *>(), optionsPreservePaths, 7);
+
+    archivePath = QFINDTESTDATA("data/hello-squashfs-1.0-x86_64.AppImage");
+    setupRow("extract selected entries from an AppImage with SquashFS payload and path",
+             archivePath,
+             QList<Archive::Entry *>{new Archive::Entry(this, QStringLiteral("usr/bin/hello"), QString())},
+             optionsPreservePaths,
+             3);
+
+    archivePath = QFINDTESTDATA("data/hello-squashfs-1.0-x86_64.AppImage");
+    setupRow("extract selected entries from an AppImage with SquashFS payload without path",
+             archivePath,
+             QList<Archive::Entry *>{new Archive::Entry(this, QStringLiteral("usr/bin/hello"), QString())},
+             optionsNoPaths,
+             1);
+
+    archivePath = QFINDTESTDATA("data/hello-squashfs-1.0-x86_64.AppImage");
+    setupRow("extract selected directory from an AppImage with SquashFS payload with path",
+             archivePath,
+             QList<Archive::Entry *>{new Archive::Entry(this, QStringLiteral("usr"), QString())},
+             optionsPreservePaths,
+             3);
+
+    archivePath = QFINDTESTDATA("data/hello-squashfs-1.0-x86_64.AppImage");
+    setupRow("extract selected entries from an AppImage with SquashFS payload, drag-and-drop",
+             archivePath,
+             QList<Archive::Entry *>{new Archive::Entry(this, QStringLiteral("usr/bin/hello"), QStringLiteral("usr/bin/"))},
+             dragAndDropOptions,
+             1);
+
     // libarchive doesn't support multi-volume 7z files.
     if (sevenZipFormat.supportsMultiVolume()) {
         archivePath = QFINDTESTDATA("data/archive-multivolume.7z.001");

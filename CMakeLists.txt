@@ -92,6 +92,13 @@ set_package_properties(LibZip PROPERTIES
                        URL "https://nih.at/libzip/"
                        DESCRIPTION "A library for handling zip archives"
                        PURPOSE "Optional for zip archives.")
+
+find_package(LibSquashFS)
+set_package_properties(LibSquashFS PROPERTIES
+                       URL "https://github.com/AgentD/squashfs-tools-ng"
+                       DESCRIPTION "A library for reading SquashFS images"
+                       PURPOSE "Optional for SquashFS and AppImage type 2 support.")
+
 # To remove once we can depend on LibZip 1.6+
 if("${LibZip_VERSION}" VERSION_GREATER_EQUAL 1.6)
     set(LIBZIP_CANCELATION 1)

@@ -142,6 +142,12 @@ void LoadTest::testProperties_data()
         // NOTE: there are 7 files in this AppImage, but libarchive reports "." as separate entry which is then skipped by the ArchiveModel.
         << true << false << false << false << false << 0 << Archive::Unencrypted << 7 + 1 << QStringLiteral("hello-1.0-x86_64") << QString();
 
+    if (PluginManager().supportedMimeTypes().contains(QLatin1String("application/vnd.appimage"))) {
+        QTest::newRow("AppImage with SquashFS payload")
+            << QFINDTESTDATA("data/hello-squashfs-1.0-x86_64.AppImage") << QStringLiteral("hello-squashfs-1.0-x86_64") << true << false << false << false
+            << false << 0 << Archive::Unencrypted << 7 << QStringLiteral("hello-squashfs-1.0-x86_64") << QString();
+    }
+
     QTest::newRow("zip with only an empty folder") << QFINDTESTDATA("data/single-empty-folder.zip") << QStringLiteral("single-empty-folder") << false << true
                                                    << false << true << false << 0 << Archive::Unencrypted << 1 << QStringLiteral("empty") << QString();
 

@@ -38,7 +38,8 @@ Ark can be used to browse, extract, create, and modify archives.
 | RAR                       | `application/vnd.rar`                                                                                                          |
 | XAR                       | `application/x-xar`                                                                                                            |
 | LHA                       | `application/x-lha`                                                                                                            |
-| AppImage                  | `application/x-iso9660-appimage`                                                                                               |
+| AppImage                  | `application/x-iso9660-appimage`, `application/vnd.appimage`                                                                   |
+| SquashFS                  | `application/vnd.squashfs`                                                                                                     |
 | DEB package               | `application/vnd.debian.binary-package`, `application/x-deb`                                                                   |
 | Raw CD image              | `application/vnd.efi.img`, `application/x-cd-image`                                                                            |
 | CPIO variants             | `application/x-cpio`, `application/x-bcpio`, `application/x-cpio-compressed`, `application/x-sv4cpio`, `application/x-sv4crc`  |
@@ -77,6 +78,7 @@ The plugins currently available in ark are the following:
 * ARJ plugin: supports the ARJ format by using the `arj` binary.
 * Libarchive plugin: supports everything else by using the libarchive library and optionally the `lrzip`, `lzop` and `zstd` binaries.
     * Supports also the 7-Zip format, but only without encryption.
+* SquashFS plugin: supports SquashFS images and AppImage type 2 files in read-only mode by using the libsquashfs library from squashfs-tools-ng.
 
 
 ## Contributing to ARK
