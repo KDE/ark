@@ -19,6 +19,7 @@
 #include <QTest>
 
 #include <algorithm>
+#include <memory>
 
 QTEST_GUILESS_MAIN(LibzipTest)
 
@@ -110,20 +111,22 @@ void LibzipTest::testExtractionProgress()
     }
 
     // The first file accounts for over 99% of the uncompressed size.
-    auto loadJob = Archive::load(QFINDTESTDATA("../../kerfuffle/data/addonsu-remove-14.1-x86-signed.zip"), m_plugin, this);
+    std::unique_ptr<LoadJob> loadJob(Archive::load(QFINDTESTDATA("../../kerfuffle/data/addonsu-remove-14.1-x86-signed.zip"), m_plugin, this));
     QVERIFY(loadJob);
-    TestHelper::startAndWaitForResult(loadJob);
+    loadJob->setAutoDelete(false);
+    TestHelper::startAndWaitForResult(loadJob.get());
     QCOMPARE(loadJob->error(), 0);
 
     QTemporaryDir destDir;
     QVERIFY(destDir.isValid());
-    auto job = loadJob->archive()->extractFiles({}, destDir.path(), ExtractionOptions());
-    QVERIFY(job);
     QList<double> updates;
-    connect(loadJob->archive()->interface(), &ReadOnlyArchiveInterface::progress, job, [&updates](double fraction) {
+    std::unique_ptr<ExtractJob> job(loadJob->archive()->extractFiles({}, destDir.path(), ExtractionOptions()));
+    QVERIFY(job);
+    job->setAutoDelete(false);
+    connect(loadJob->archive()->interface(), &ReadOnlyArchiveInterface::progress, job.get(), [&updates](double fraction) {
         updates.append(fraction);
     });
-    TestHelper::startAndWaitForResult(job);
+    TestHelper::startAndWaitForResult(job.get());
     QCOMPARE(job->error(), 0);
     QVERIFY(updates.size() > 7);
     QVERIFY(updates.size() <= 100);
