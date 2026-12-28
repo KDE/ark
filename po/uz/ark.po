@@ -131,7 +131,7 @@ msgstr "Arxiv"
 #, kde-format
 msgctxt "@action:inmenu Part of Extract submenu in Dolphin context menu"
 msgid "Extract to…"
-msgstr "Şunga ajratib oliş…"
+msgstr "Jildga ajratib oliş…"
 
 #: app/extractfileitemaction.cpp:87
 #, kde-format
@@ -1346,7 +1346,7 @@ msgid ""
 "or damaged."
 msgstr ""
 "Siz oçmoqçi bölgan arxiv buzilgan.<nl/>Baʼzi fayllar yetişmasligi yoki "
-"şikaştlangan bölişi mumkin."
+"şikastlangan bölişi mumkin."
 
 #: kerfuffle/queries.cpp:241
 #, kde-format
@@ -2067,7 +2067,7 @@ msgid ""
 "be damaged."
 msgstr ""
 "Bir yoki bir neçta buzilgan fayllar tufayli ajratib oliş muvaffaqiyatsiz "
-"tugadi. Ajratib olingan fayllar şikaştlangan bölişi mumkin."
+"tugadi. Ajratib olingan fayllar şikastlangan bölişi mumkin."
 
 #: plugins/cli7zplugin/cliplugin.cpp:320
 #, kde-format
@@ -2200,7 +2200,7 @@ msgstr ""
 #: plugins/libarchive/libarchiveplugin.cpp:606
 #, kde-format
 msgid "The archive reader could not be initialized."
-msgstr "Arxiv öqigicini işga tuşirib bölmadi."
+msgstr "Arxiv öqigiçini işga tuşirib bölmadi."
 
 #: plugins/libarchive/libarchiveplugin.cpp:628
 #, kde-format
