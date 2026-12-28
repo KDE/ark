@@ -18,6 +18,8 @@
 #include <QTemporaryDir>
 #include <QTest>
 
+#include <algorithm>
+
 QTEST_GUILESS_MAIN(LibzipTest)
 
 using namespace Kerfuffle;
@@ -99,6 +101,35 @@ void LibzipTest::testExtractionWithWindowsSeparators()
     TestHelper::startAndWaitForResult(singleEntryJob);
 
     QVERIFY(QDir(singleEntryDir.path()).exists(QStringLiteral("addon/lang/en.lua")));
+}
+
+void LibzipTest::testExtractionProgress()
+{
+    if (!m_plugin || !m_plugin->isValid()) {
+        QSKIP("libzip plugin not available.");
+    }
+
+    // The first file accounts for over 99% of the uncompressed size.
+    auto loadJob = Archive::load(QFINDTESTDATA("../../kerfuffle/data/addonsu-remove-14.1-x86-signed.zip"), m_plugin, this);
+    QVERIFY(loadJob);
+    TestHelper::startAndWaitForResult(loadJob);
+    QCOMPARE(loadJob->error(), 0);
+
+    QTemporaryDir destDir;
+    QVERIFY(destDir.isValid());
+    auto job = loadJob->archive()->extractFiles({}, destDir.path(), ExtractionOptions());
+    QVERIFY(job);
+    QList<double> updates;
+    connect(loadJob->archive()->interface(), &ReadOnlyArchiveInterface::progress, job, [&updates](double fraction) {
+        updates.append(fraction);
+    });
+    TestHelper::startAndWaitForResult(job);
+    QCOMPARE(job->error(), 0);
+    QVERIFY(updates.size() > 7);
+    QVERIFY(updates.size() <= 100);
+    QVERIFY(updates.first() < 0.1);
+    QVERIFY(std::is_sorted(updates.cbegin(), updates.cend()));
+    QCOMPARE(updates.last(), 1.0);
 }
 
 void LibzipTest::testMoveWithWindowsSeparators()

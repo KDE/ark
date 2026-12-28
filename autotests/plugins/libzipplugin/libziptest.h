@@ -20,6 +20,7 @@ private Q_SLOTS:
     void testPathSeparator_data();
     void testPathSeparator();
     void testExtractionWithWindowsSeparators();
+    void testExtractionProgress();
     void testMoveWithWindowsSeparators();
     void testLegacyCodePageNames_data();
     void testLegacyCodePageNames();

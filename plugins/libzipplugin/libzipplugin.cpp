@@ -842,6 +842,15 @@ bool LibzipPlugin::doKill()
     return false;
 }
 
+void LibzipPlugin::updateExtractionProgress(ExtractionProgress &extraction, double fraction)
+{
+    const int percent = int(fraction * 100);
+    if (percent > extraction.lastPercent && percent < 100) {
+        extraction.lastPercent = percent;
+        Q_EMIT progress(fraction);
+    }
+}
+
 bool LibzipPlugin::extractFiles(const QList<Archive::Entry *> &files, const QString &destinationDirectory, const ExtractionOptions &options)
 {
     qCDebug(ARK_LOG) << "Extracting files to:" << destinationDirectory;
@@ -865,43 +874,53 @@ bool LibzipPlugin::extractFiles(const QList<Archive::Entry *> &files, const QStr
     // Get number of archive entries.
     const qlonglong nofEntries = extractAll ? zip_get_num_entries(archive.get(), 0) : files.size();
 
-    // Extract entries.
-    m_overwriteAll = false; // Whether to overwrite all files
-    m_skipAll = false; // Whether to skip all files
+    ExtractionProgress extraction;
     if (extractAll) {
-        // We extract all entries.
-        for (qlonglong i = 0; i < nofEntries; i++) {
+        // The cached unpacked size can be stale after edits. Use the central
+        // directory already in memory, without reading any file contents.
+        for (qlonglong i = 0; i < nofEntries; ++i) {
             if (QThread::currentThread()->isInterruptionRequested()) {
-                break;
-            }
-            if (!extractEntry(archive.get(),
-                              i,
-                              toUnixSeparator(entryName(archive.get(), i)),
-                              QString(),
-                              destinationDirectory,
-                              options.preservePaths(),
-                              removeRootNode)) {
-                qCDebug(ARK_LOG) << "Extraction failed";
                 return false;
             }
-            Q_EMIT progress(float(i + 1) / nofEntries);
+            zip_stat_t stat;
+            if (zip_stat_index(archive.get(), i, ZIP_FL_ENC_RAW, &stat) != 0 || !(stat.valid & ZIP_STAT_SIZE)) {
+                extraction.totalBytes = 0;
+                break;
+            }
+            extraction.totalBytes += stat.size;
         }
     } else {
-        // We extract only the entries in files.
-        qulonglong i = 0;
-        for (const Archive::Entry *e : files) {
-            if (QThread::currentThread()->isInterruptionRequested()) {
-                break;
+        for (const auto *entry : files) {
+            if (!entry->isDir()) {
+                extraction.totalBytes += entry->size();
             }
-            const qlonglong index = locateEntry(archive.get(), fromUnixSeparator(e->fullPath()));
-            if (!extractEntry(archive.get(), index, e->fullPath(), e->rootNode, destinationDirectory, options.preservePaths(), removeRootNode)) {
-                qCDebug(ARK_LOG) << "Extraction failed";
-                return false;
-            }
-            Q_EMIT progress(float(++i) / nofEntries);
         }
     }
 
+    // Extract entries.
+    m_overwriteAll = false; // Whether to overwrite all files
+    m_skipAll = false; // Whether to skip all files
+    for (qlonglong i = 0; i < nofEntries; ++i) {
+        if (QThread::currentThread()->isInterruptionRequested()) {
+            return false;
+        }
+
+        const auto *selected = extractAll ? nullptr : files.at(i);
+        const QString path = selected ? selected->fullPath() : toUnixSeparator(entryName(archive.get(), i));
+        const qlonglong index = selected ? locateEntry(archive.get(), fromUnixSeparator(path)) : i;
+        const QString rootNode = selected ? selected->rootNode : QString();
+        if (!extractEntry(archive.get(), index, path, rootNode, destinationDirectory, options.preservePaths(), removeRootNode, extraction)) {
+            qCDebug(ARK_LOG) << "Extraction failed";
+            return false;
+        }
+        if (!extraction.totalBytes) {
+            updateExtractionProgress(extraction, double(i + 1) / nofEntries);
+        }
+    }
+
+    if (!QThread::currentThread()->isInterruptionRequested()) {
+        Q_EMIT progress(1.0);
+    }
     return true;
 }
 
@@ -911,7 +930,8 @@ bool LibzipPlugin::extractEntry(zip_t *archive,
                                 const QString &rootNode,
                                 const QString &destDir,
                                 bool preservePaths,
-                                bool removeRootNode)
+                                bool removeRootNode,
+                                ExtractionProgress &extraction)
 {
     const bool isDirectory = entry.endsWith(QDir::separator());
 
@@ -985,6 +1005,10 @@ bool LibzipPlugin::extractEntry(zip_t *archive,
     }
 
     if (!isDirectory) {
+        // Skipping an existing file also advances past its share of the work.
+        const auto previousBytes = extraction.processedBytes;
+        extraction.processedBytes += statBuffer.size;
+
         // Handle existing destination files.
         QString renamedEntry = entry;
         while (!m_overwriteAll && QFileInfo::exists(destination)) {
@@ -1074,6 +1098,9 @@ bool LibzipPlugin::extractEntry(zip_t *archive,
             }
 
             sum += readBytes;
+            if (extraction.totalBytes && previousBytes + sum < extraction.totalBytes) {
+                updateExtractionProgress(extraction, double(previousBytes + sum) / double(extraction.totalBytes));
+            }
         }
 
         zip_uint8_t opsys;

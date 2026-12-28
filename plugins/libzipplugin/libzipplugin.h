@@ -44,13 +44,21 @@ public:
     QString multiVolumeName() const override;
 
 private:
+    struct ExtractionProgress {
+        qulonglong totalBytes = 0;
+        qulonglong processedBytes = 0;
+        int lastPercent = 0;
+    };
+
+    void updateExtractionProgress(ExtractionProgress &extraction, double fraction);
     bool extractEntry(zip_t *archive,
                       qlonglong index,
                       const QString &entry,
                       const QString &rootNode,
                       const QString &destDir,
                       bool preservePaths,
-                      bool removeRootNode);
+                      bool removeRootNode,
+                      ExtractionProgress &progress);
     bool writeEntry(zip_t *archive, const QString &entry, const Archive::Entry *destination, const CompressionOptions &options, bool isDir = false);
     bool emitEntryForIndex(zip_t *archive, qlonglong index);
     void emitProgress(double percentage);
