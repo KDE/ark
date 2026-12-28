@@ -17,6 +17,8 @@ class LibzipTest : public QObject
 
 private Q_SLOTS:
     void initTestCase();
+    void testIntegrity_data();
+    void testIntegrity();
     void testPathSeparator_data();
     void testPathSeparator();
     void testExtractionWithWindowsSeparators();

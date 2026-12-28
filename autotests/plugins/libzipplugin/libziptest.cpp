@@ -30,6 +30,51 @@ void LibzipTest::initTestCase()
     m_plugin = m_pluginManager.pluginById(QLatin1String("kerfuffle_libzip"));
 }
 
+void LibzipTest::testIntegrity_data()
+{
+    QTest::addColumn<QString>("archivePath");
+    QTest::addColumn<bool>("corrupt");
+
+    QTest::newRow("multiple chunks") << QFINDTESTDATA("../../kerfuffle/data/addonsu-remove-14.1-x86-signed.zip") << false;
+    QTest::newRow("empty directories") << QFINDTESTDATA("../../kerfuffle/data/empty_folders.zip") << false;
+    QTest::newRow("wrong checksum") << QFINDTESTDATA("data/cp437-names.zip") << true;
+}
+
+void LibzipTest::testIntegrity()
+{
+    if (!m_plugin || !m_plugin->isValid()) {
+        QSKIP("libzip plugin not available. Skipping test.", SkipSingle);
+    }
+
+    QFETCH(QString, archivePath);
+    QFETCH(bool, corrupt);
+    QTemporaryDir dir;
+    if (corrupt) {
+        QVERIFY(dir.isValid());
+        QFile source(archivePath);
+        QVERIFY(source.open(QIODevice::ReadOnly));
+        QByteArray data = source.readAll();
+        // Change one byte in the stored payload without changing the ZIP headers.
+        const auto offset = data.indexOf("legacy contents");
+        QVERIFY(offset >= 0);
+        data[offset] = 'L';
+        archivePath = dir.filePath(QStringLiteral("corrupt.zip"));
+        QFile copy(archivePath);
+        QVERIFY(copy.open(QIODevice::WriteOnly));
+        QCOMPARE(copy.write(data), data.size());
+    }
+
+    auto *loadJob = Archive::load(archivePath, m_plugin, this);
+    auto *archive = loadJob->archive();
+    QVERIFY(loadJob->exec());
+    auto *job = archive->testArchive();
+    QVERIFY(job);
+    job->setAutoDelete(false);
+    job->exec();
+    QCOMPARE(job->testSucceeded(), !corrupt);
+    delete job;
+}
+
 void LibzipTest::testPathSeparator_data()
 {
     QTest::addColumn<QString>("archivePath");

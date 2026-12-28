@@ -26,6 +26,7 @@
 
 #include <zlib.h>
 
+#include <algorithm>
 #include <memory>
 
 #if !HAVE_CHRONO_CAST
@@ -803,6 +804,8 @@ bool LibzipPlugin::testArchive()
     detectBackslashedZip(archive.get());
 
     // Check CRC-32 for each archive entry.
+    constexpr zip_uint64_t bufferSize = 64 * 1024;
+    auto buffer = std::make_unique<uchar[]>(bufferSize);
     const int nofEntries = zip_get_num_entries(archive.get(), 0);
     for (int i = 0; i < nofEntries; i++) {
         if (QThread::currentThread()->isInterruptionRequested()) {
@@ -819,13 +822,26 @@ bool LibzipPlugin::testArchive()
         }
 
         ark_unique_ptr<zip_file, zip_fclose> zipFile{zip_fopen_index(archive.get(), i, 0)};
-        std::unique_ptr<uchar[]> buf(new uchar[statBuffer.size]);
-        const int len = zip_fread(zipFile.get(), buf.get(), statBuffer.size);
-        if (len == -1 || uint(len) != statBuffer.size) {
-            qCCritical(ARK_LOG) << "Failed to read data for" << name;
+        if (!zipFile) {
+            qCCritical(ARK_LOG) << "Failed to open" << name;
             return false;
         }
-        if (statBuffer.crc != crc32(0, &buf.get()[0], len)) {
+
+        uLong crc = crc32(0, Z_NULL, 0);
+        zip_uint64_t remaining = statBuffer.size;
+        while (remaining > 0) {
+            if (QThread::currentThread()->isInterruptionRequested()) {
+                return false;
+            }
+            const auto len = zip_fread(zipFile.get(), buffer.get(), std::min(remaining, bufferSize));
+            if (len <= 0) {
+                qCCritical(ARK_LOG) << "Failed to read data for" << name;
+                return false;
+            }
+            crc = crc32(crc, buffer.get(), static_cast<uInt>(len));
+            remaining -= len;
+        }
+        if (statBuffer.crc != crc) {
             qCCritical(ARK_LOG) << "CRC check failed for" << name;
             return false;
         }
