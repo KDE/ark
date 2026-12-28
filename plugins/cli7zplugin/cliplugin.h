@@ -22,6 +22,8 @@ public:
     void resetParsing() override;
     bool readListLine(const QString &line) override;
     bool readExtractLine(const QString &line) override;
+    bool hasBatchExtractionProgress() const override;
+    void readProgress(QByteArrayView data);
     bool readDeleteLine(const QString &line) override;
     bool isPasswordPrompt(const QString &line) override;
     bool isWrongPasswordMsg(const QString &line) override;
@@ -56,10 +58,13 @@ private:
     } m_binaryVariant;
 
     void setupCliProperties();
+    void setupProcessChannels(KProcess *process) override;
     void handleMethods(const QStringList &methods);
     void fixDirectoryFullName();
 
     int m_linesComment;
+    QByteArray m_progressPrefix;
+    int m_lastPercent = 0;
     Kerfuffle::Archive::Entry *m_currentArchiveEntry;
     bool m_isFirstInformationEntry;
 };

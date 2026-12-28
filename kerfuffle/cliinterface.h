@@ -89,6 +89,7 @@ public:
 
 protected:
     bool setAddedFiles();
+    virtual void setupProcessChannels(KProcess *process);
 
     /**
      * Handles the given @p line.

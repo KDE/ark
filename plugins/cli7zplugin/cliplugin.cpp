@@ -15,6 +15,7 @@
 
 #include <KLocalizedString>
 #include <KPluginFactory>
+#include <KProcess>
 
 using namespace Kerfuffle;
 
@@ -77,8 +78,13 @@ void CliPlugin::setupCliProperties()
     m_cliProps->setProperty("deleteSwitch", QStringLiteral("d"));
 
     m_cliProps->setProperty("extractProgram", QStringLiteral("7z"));
-    m_cliProps->setProperty("extractSwitch", QStringList{QStringLiteral("x")});
-    m_cliProps->setProperty("extractSwitchNoPreserve", QStringList{QStringLiteral("e")});
+    // Keep diagnostics and interactive prompts on stdout, and progress on stderr.
+    QStringList progressSwitches;
+    if (m_binaryVariant == Upstream7zip) {
+        progressSwitches << QStringLiteral("-bse1") << QStringLiteral("-bsp2");
+    }
+    m_cliProps->setProperty("extractSwitch", QStringList{QStringLiteral("x")} + progressSwitches);
+    m_cliProps->setProperty("extractSwitchNoPreserve", QStringList{QStringLiteral("e")} + progressSwitches);
 
     m_cliProps->setProperty("listProgram", QStringLiteral("7z"));
     m_cliProps->setProperty("listSwitch", QStringList{QStringLiteral("l"), QStringLiteral("-slt")});
@@ -111,6 +117,47 @@ void CliPlugin::setupCliProperties()
                             });
     m_cliProps->setProperty("multiVolumeSuffix", QStringList{QStringLiteral("$Suffix.001")});
     m_cliProps->setProperty("argumentDelimiterSwitch", QStringLiteral("--"));
+}
+
+bool CliPlugin::hasBatchExtractionProgress() const
+{
+    return m_binaryVariant == Upstream7zip;
+}
+
+void CliPlugin::setupProcessChannels(KProcess *process)
+{
+    if (m_operationMode != Extract || m_binaryVariant != Upstream7zip) {
+        CliInterface::setupProcessChannels(process);
+        return;
+    }
+
+    m_progressPrefix.clear();
+    m_lastPercent = 0;
+    process->setOutputChannelMode(KProcess::SeparateChannels);
+    connect(process, &QProcess::readyReadStandardError, this, [this, process]() {
+        readProgress(process->readAllStandardError());
+    });
+}
+
+void CliPlugin::readProgress(QByteArrayView data)
+{
+    // 7-Zip overwrites the same line with backspaces. Only the first four
+    // characters contain the percentage. A filename can also contain '%'.
+    for (const char c : data) {
+        if (c == '\b' || c == '\r' || c == '\n') {
+            m_progressPrefix.clear();
+        } else if (m_progressPrefix.size() < 4) {
+            m_progressPrefix += c;
+            if (c == '%') {
+                const int percent = QByteArrayView(m_progressPrefix).chopped(1).toInt();
+                // Only report completion once extraction has succeeded.
+                if (percent > m_lastPercent && percent < 100) {
+                    m_lastPercent = percent;
+                    Q_EMIT progress(percent / 100.0);
+                }
+            }
+        }
+    }
 }
 
 void CliPlugin::fixDirectoryFullName()

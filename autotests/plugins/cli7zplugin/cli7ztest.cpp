@@ -430,9 +430,29 @@ void Cli7zTest::testExtractArgs()
     const auto replacedArgs = plugin->cliProperties()->extractArgs(archiveName, filesList, preservePaths, password);
 
     QFETCH(QStringList, expectedArgs);
+    if (plugin->hasBatchExtractionProgress()) {
+        expectedArgs.insert(1, QStringLiteral("-bse1"));
+        expectedArgs.insert(2, QStringLiteral("-bsp2"));
+    }
     QCOMPARE(replacedArgs, expectedArgs);
 
     plugin->deleteLater();
+}
+
+void Cli7zTest::testExtractProgress()
+{
+    if (!m_plugin || !m_plugin->isValid()) {
+        QSKIP("cli7z plugin not available.");
+    }
+    CliPlugin plugin(this, {QStringLiteral("test.7z"), QVariant::fromValue(m_plugin->metaData())});
+    QSignalSpy spy(&plugin, &CliPlugin::progress);
+
+    plugin.readProgress("  0M Scan\b\b  0%\b\b  7% 1 - 90%.txt\b\b 2");
+    QCOMPARE(spy.count(), 1);
+    QCOMPARE(spy.at(0).at(0).toDouble(), 0.07);
+    plugin.readProgress("3%\b\b 23%\b\b 19%\b\b100%");
+    QCOMPARE(spy.count(), 2);
+    QCOMPARE(spy.at(1).at(0).toDouble(), 0.23);
 }
 
 void Cli7zTest::testRDAAttributes()

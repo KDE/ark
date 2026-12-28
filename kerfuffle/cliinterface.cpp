@@ -228,6 +228,11 @@ bool CliInterface::testArchive()
     return runProcess(m_cliProps->property("testProgram").toString(), m_cliProps->testArgs(filename(), password()));
 }
 
+void CliInterface::setupProcessChannels(KProcess *process)
+{
+    process->setOutputChannelMode(KProcess::MergedChannels);
+}
+
 bool CliInterface::runProcess(const QString &programName, const QStringList &arguments)
 {
     Q_ASSERT(!m_process);
@@ -248,7 +253,7 @@ bool CliInterface::runProcess(const QString &programName, const QStringList &arg
     m_process->setPtyChannels(KPtyProcess::StdinChannel);
 #endif
 
-    m_process->setOutputChannelMode(KProcess::MergedChannels);
+    setupProcessChannels(m_process);
     m_process->setNextOpenMode(QIODevice::ReadWrite | QIODevice::Unbuffered | QIODevice::Text);
     m_process->setProgram(programPath, arguments);
 
@@ -383,7 +388,9 @@ void CliInterface::extractProcessFinished(int exitCode, QProcess::ExitStatus exi
     // #395939: make sure we *always* restore the old working dir.
     restoreWorkingDirExtraction();
 
-    Q_EMIT progress(1.0);
+    if (exitStatus == QProcess::NormalExit && exitCode == 0) {
+        Q_EMIT progress(1.0);
+    }
     Q_EMIT finished(true);
 }
 
