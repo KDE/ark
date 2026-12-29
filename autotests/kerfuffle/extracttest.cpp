@@ -549,7 +549,11 @@ void ExtractTest::testPreservePermissions()
     QFile file(QStringLiteral("%1/%2").arg(destDir.path(), testFile));
     QVERIFY(file.exists());
     QFETCH(int, expectedPermissions);
-    const auto expectedQtPermissions = KIO::convertPermissions(expectedPermissions);
+    auto expectedQtPermissions = KIO::convertPermissions(expectedPermissions);
+#ifdef Q_OS_WIN
+    // Windows has no executable permission bits.
+    expectedQtPermissions &= ~(QFile::ExeOwner | QFile::ExeUser | QFile::ExeGroup | QFile::ExeOther);
+#endif
     // On Linux we get also the XXXUser flags which are ignored by KIO::convertPermissions(),
     // so we need to remove them before the comparison with the expected permissions.
     QCOMPARE(file.permissions() & expectedQtPermissions, expectedQtPermissions);

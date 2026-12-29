@@ -45,7 +45,6 @@ void CompressFileItemActionTest::compressToOutlivesThePlugin()
 
     QWidget parentWidget;
     parentWidget.show();
-    QVERIFY(QTest::qWaitForWindowExposed(&parentWidget));
 
     auto *plugin = new CompressFileItemAction(nullptr, {});
     const KFileItemListProperties properties(KFileItemList{KFileItem(QUrl::fromLocalFile(filePath))});

@@ -9,6 +9,7 @@
 #include "jobs.h"
 #include "testhelper.h"
 
+#include <QFileInfo>
 #include <QTest>
 
 using namespace Kerfuffle;
@@ -205,7 +206,8 @@ void MoveTest::testMoving()
     }
 
     CompressionOptions options;
-    options.setGlobalWorkDir(QFINDTESTDATA("data"));
+    // On Windows "data" can also match a folder next to the test executable.
+    options.setGlobalWorkDir(QFileInfo(QFINDTESTDATA("data/a.txt")).path());
     MoveJob *moveJob = archive->moveFiles(targetEntries, destination, options);
     TestHelper::startAndWaitForResult(moveJob);
 

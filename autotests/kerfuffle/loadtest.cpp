@@ -12,6 +12,7 @@
 
 #include <KLocalizedString>
 
+#include <QDir>
 #include <QStandardPaths>
 #include <QTest>
 
@@ -51,12 +52,12 @@ void LoadTest::testProperties_data()
     QTest::addColumn<QString>("expectedComment");
 
     // Test non-existent tar archive.
-    QTest::newRow("non-existent tar archive") << QStringLiteral("/tmp/foo.tar.gz") << QStringLiteral("foo") << false << false << false << false << false << 0
-                                              << Archive::Unencrypted << 0 << QString() << QString();
+    QTest::newRow("non-existent tar archive") << QDir::temp().filePath(QStringLiteral("foo.tar.gz")) << QStringLiteral("foo") << false << false << false
+                                              << false << false << 0 << Archive::Unencrypted << 0 << QString() << QString();
 
     // Test non-archive file
-    QTest::newRow("not an archive") << QStringLiteral("/tmp/foo.pdf") << QString() << false << false << false << false << false << 0 << Archive::Unencrypted
-                                    << 0 << QString() << QString();
+    QTest::newRow("not an archive") << QDir::temp().filePath(QStringLiteral("foo.pdf")) << QString() << false << false << false << false << false << 0
+                                    << Archive::Unencrypted << 0 << QString() << QString();
 
     // Test dummy source code tarball.
     QTest::newRow("dummy source code tarball") << QFINDTESTDATA("data/code-x.y.z.tar.gz") << QStringLiteral("code-x.y.z") << false << false << false << true

@@ -9,6 +9,7 @@
 #include "jobs.h"
 #include "testhelper.h"
 
+#include <QFileInfo>
 #include <QTest>
 
 using namespace Kerfuffle;
@@ -252,7 +253,8 @@ void CopyTest::testCopying()
     }
 
     CompressionOptions options;
-    options.setGlobalWorkDir(QFINDTESTDATA("data"));
+    // On Windows "data" can also match a folder next to the test executable.
+    options.setGlobalWorkDir(QFileInfo(QFINDTESTDATA("data/a.txt")).path());
     CopyJob *copyJob = archive->copyFiles(targetEntries, destination, options);
     TestHelper::startAndWaitForResult(copyJob);
 
