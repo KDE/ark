@@ -946,9 +946,11 @@ bool LibzipPlugin::extractFiles(const QList<Archive::Entry *> &files, const QStr
         if (!extraction.totalBytes) {
             updateExtractionProgress(extraction, double(i + 1) / nofEntries);
         }
+        reportItemsProcessed(i + 1);
     }
 
     if (!QThread::currentThread()->isInterruptionRequested()) {
+        reportItemsProcessed(nofEntries, true);
         Q_EMIT progress(1.0);
     }
     return true;

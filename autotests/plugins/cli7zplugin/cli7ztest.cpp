@@ -487,6 +487,34 @@ void Cli7zTest::testExtractProgress()
     QCOMPARE(spy.at(1).at(0).toDouble(), 0.23);
 }
 
+void Cli7zTest::testItemsProcessed()
+{
+    if (!m_plugin || !m_plugin->isValid()) {
+        QSKIP("cli7z plugin not available.");
+    }
+    CliPlugin plugin(this, {QStringLiteral("test.7z"), QVariant::fromValue(m_plugin->metaData())});
+    QSignalSpy spy(&plugin, &CliPlugin::itemsProcessed);
+
+    plugin.readProgress("  0%\b\b  7% - 12 a.txt\b\b 21% 1\b\b 42% 1");
+    QCOMPARE(spy.count(), 1);
+    QCOMPARE(spy.at(0).at(0).toULongLong(), 1);
+    // A new count is reported at most every 100 ms.
+    QTest::qWait(110);
+    plugin.readProgress("3 - 90% 5 b.txt\b\b");
+    QCOMPARE(spy.count(), 2);
+    QCOMPARE(spy.at(1).at(0).toULongLong(), 13);
+
+    // An unchanged count is not reported again.
+    QTest::qWait(110);
+    plugin.readProgress(" 95% 13\b");
+    QCOMPARE(spy.count(), 2);
+
+    // The final count does not wait.
+    plugin.readExtractLine(QStringLiteral("Everything is Ok"));
+    QCOMPARE(spy.count(), 3);
+    QCOMPARE(spy.at(2).at(0).toULongLong(), plugin.numberOfEntries());
+}
+
 void Cli7zTest::testCorruptFileMessages_data()
 {
     QTest::addColumn<QString>("line");

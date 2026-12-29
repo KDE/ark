@@ -209,8 +209,9 @@ private:
     bool m_preservePaths;
     bool m_openDestinationAfterExtraction;
 
-    // Total size of the archives already extracted.
+    // Totals of the archives already extracted.
     qulonglong m_finishedSize = 0;
+    qulonglong m_finishedItems = 0;
     // Start of the current speed measurement.
     QElapsedTimer m_speedTimer;
     qulonglong m_speedStartSize = 0;

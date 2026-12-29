@@ -336,8 +336,16 @@ bool LibarchivePlugin::extractFiles(const QList<Archive::Entry *> &files, const 
         progressMode = ExtractionProgress::CompressedBytes;
     }
 
+    qulonglong readEntriesCount = 0;
+    const auto emitItemsProcessed = [&](bool isFinal) {
+        reportItemsProcessed(extractAll ? readEntriesCount : files.size() - remainingFiles.size(), isFinal);
+    };
+
     // Iterate through all entries in archive.
     while (!QThread::currentThread()->isInterruptionRequested() && (archive_read_next_header(m_archiveReader.data(), &entry) == ARCHIVE_OK)) {
+        emitItemsProcessed(false);
+        ++readEntriesCount;
+
         if (!extractAll && remainingFiles.isEmpty()) {
             break;
         }
@@ -585,6 +593,8 @@ bool LibarchivePlugin::extractFiles(const QList<Archive::Entry *> &files, const 
             archive_read_data_skip(m_archiveReader.data());
         }
     }
+
+    emitItemsProcessed(true);
 
     // If nothing was extracted, the entries must have been all encrypted.
     if (extractedEntriesCount == 0 && archive_format(m_archiveReader.data()) == ARCHIVE_FORMAT_7ZIP

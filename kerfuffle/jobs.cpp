@@ -593,6 +593,9 @@ void ExtractJob::doWork()
         }
     }
 
+    m_totalItems = extractingAll ? archiveInterface()->numberOfEntries() : m_entries.count();
+    connect(archiveInterface(), &ReadOnlyArchiveInterface::itemsProcessed, this, &ExtractJob::onItemsProcessed);
+
     m_totalUncompressedSize = totalUncompressedSize;
     if (m_totalUncompressedSize > 0) {
         setTotalAmount(Bytes, m_totalUncompressedSize);
@@ -611,6 +614,12 @@ void ExtractJob::doWork()
     if (!archiveInterface()->waitForFinishedSignal()) {
         onFinished(ret);
     }
+}
+
+void ExtractJob::onItemsProcessed(qulonglong count)
+{
+    setTotalAmount(Items, m_totalItems);
+    setProcessedAmount(Items, qMin(count, m_totalItems));
 }
 
 void ExtractJob::onProgress(double progress)

@@ -147,12 +147,18 @@ void CliPlugin::readProgress(QByteArrayView data)
 {
     // 7-Zip overwrites the same line with backspaces. Only the first four
     // characters contain the percentage. A filename can also contain '%'.
+    // The number of processed files and folders can follow: " 42% 3 - file".
+    static const QRegularExpression rxItems(QStringLiteral("^ *\\d+% (\\d+)(?: |$)"));
     for (const char c : data) {
         if (c == '\b' || c == '\r' || c == '\n') {
+            const auto match = rxItems.match(QString::fromLatin1(m_progressPrefix));
+            if (match.hasMatch()) {
+                reportItemsProcessed(match.captured(1).toULongLong());
+            }
             m_progressPrefix.clear();
-        } else if (m_progressPrefix.size() < 4) {
+        } else if (m_progressPrefix.size() < 32) {
             m_progressPrefix += c;
-            if (c == '%') {
+            if (c == '%' && m_progressPrefix.size() <= 4) {
                 const int percent = QByteArrayView(m_progressPrefix).chopped(1).toInt();
                 // Only report completion once extraction has succeeded.
                 if (percent > m_lastPercent && percent < 100) {
@@ -352,6 +358,12 @@ bool CliPlugin::readListLine(const QString &line)
 
 bool CliPlugin::readExtractLine(const QString &line)
 {
+    if (line == QLatin1String("Everything is Ok")) {
+        // The last progress text does not count the file being extracted.
+        reportItemsProcessed(numberOfEntries(), true);
+        return true;
+    }
+
     if (line.startsWith(QLatin1String("ERROR: E_FAIL"))) {
         Q_EMIT error(i18n("Extraction failed due to an unknown error."));
         return false;

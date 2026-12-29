@@ -220,10 +220,13 @@ protected Q_SLOTS:
     void onProgress(double progress) override;
 
 private:
+    void onItemsProcessed(qulonglong count);
+
     QList<Archive::Entry *> m_entries;
     QString m_destinationDir;
     ExtractionOptions m_options;
     qulonglong m_totalUncompressedSize = 0;
+    qulonglong m_totalItems = 0;
 };
 
 /**

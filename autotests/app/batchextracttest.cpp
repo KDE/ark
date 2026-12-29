@@ -7,6 +7,7 @@
 #include "batchextract.h"
 
 #include <QSignalSpy>
+#include <QStandardPaths>
 #include <QTest>
 
 #include <algorithm>
@@ -19,8 +20,8 @@ private Q_SLOTS:
     void initTestCase();
     void testBatchExtraction_data();
     void testBatchExtraction();
-    void testProcessedSize_data();
-    void testProcessedSize();
+    void testProcessedAmounts_data();
+    void testProcessedAmounts();
 
 private:
     QString m_expectedWorkingDir;
@@ -113,18 +114,22 @@ void BatchExtractTest::testBatchExtraction()
     QCOMPARE(QDir::currentPath(), m_expectedWorkingDir);
 }
 
-void BatchExtractTest::testProcessedSize_data()
+void BatchExtractTest::testProcessedAmounts_data()
 {
     QTest::addColumn<QStringList>("archivePaths");
 
     const QString zip = QFINDTESTDATA("../kerfuffle/data/one_toplevel_folder.zip");
     const QString tar = QFINDTESTDATA("../kerfuffle/data/simplearchive.tar.gz");
+    const QString sevenZip = QFINDTESTDATA("../kerfuffle/data/one_toplevel_folder.7z");
     QTest::newRow("zip") << QStringList{zip};
     QTest::newRow("tar.gz") << QStringList{tar};
     QTest::newRow("two archives") << QStringList{zip, tar};
+    if (!QStandardPaths::findExecutable(QStringLiteral("7z")).isEmpty()) {
+        QTest::newRow("7z") << QStringList{sevenZip};
+    }
 }
 
-void BatchExtractTest::testProcessedSize()
+void BatchExtractTest::testProcessedAmounts()
 {
     QTemporaryDir destDir;
     QVERIFY(destDir.isValid());
@@ -136,15 +141,13 @@ void BatchExtractTest::testProcessedSize()
     }
     batchJob->setDestinationFolder(destDir.path());
 
-    QList<qulonglong> totalSizes;
-    connect(batchJob, &KJob::totalAmountChanged, this, [&totalSizes](KJob *, KJob::Unit unit, qulonglong amount) {
-        QCOMPARE(unit, KJob::Bytes);
-        totalSizes << amount;
+    QMap<KJob::Unit, QList<qulonglong>> totals;
+    connect(batchJob, &KJob::totalAmountChanged, this, [&totals](KJob *, KJob::Unit unit, qulonglong amount) {
+        totals[unit] << amount;
     });
-    QList<qulonglong> processedSizes;
-    connect(batchJob, &KJob::processedAmountChanged, this, [&processedSizes](KJob *, KJob::Unit unit, qulonglong amount) {
-        QCOMPARE(unit, KJob::Bytes);
-        processedSizes << amount;
+    QMap<KJob::Unit, QList<qulonglong>> processed;
+    connect(batchJob, &KJob::processedAmountChanged, this, [&processed](KJob *, KJob::Unit unit, qulonglong amount) {
+        processed[unit] << amount;
     });
     QList<unsigned long> percentages;
     connect(batchJob, &KJob::percentChanged, this, [&percentages](KJob *, unsigned long percent) {
@@ -156,15 +159,22 @@ void BatchExtractTest::testProcessedSize()
     QVERIFY(resultSpy.wait());
 
     qulonglong extractedSize = 0;
-    for (const auto &entry : QDirListing(destDir.path(), QDirListing::IteratorFlag::Recursive | QDirListing::IteratorFlag::FilesOnly)) {
-        extractedSize += entry.size();
+    qulonglong extractedItems = 0;
+    for (const auto &entry : QDirListing(destDir.path(), QDirListing::IteratorFlag::Recursive | QDirListing::IteratorFlag::IncludeHidden)) {
+        extractedItems++;
+        extractedSize += entry.isDir() ? 0 : entry.size();
     }
     QVERIFY(extractedSize > 0);
 
-    QCOMPARE(totalSizes, QList<qulonglong>{extractedSize});
-    QVERIFY(!processedSizes.isEmpty());
-    QVERIFY(std::is_sorted(processedSizes.cbegin(), processedSizes.cend()));
-    QCOMPARE(processedSizes.last(), extractedSize);
+    QCOMPARE(totals.keys(), QList<KJob::Unit>({KJob::Bytes, KJob::Items}));
+    QCOMPARE(totals.value(KJob::Bytes), QList<qulonglong>{extractedSize});
+    QCOMPARE(totals.value(KJob::Items), QList<qulonglong>{extractedItems});
+    for (const KJob::Unit unit : {KJob::Bytes, KJob::Items}) {
+        const QList<qulonglong> amounts = processed.value(unit);
+        QVERIFY(!amounts.isEmpty());
+        QVERIFY(std::is_sorted(amounts.cbegin(), amounts.cend()));
+        QCOMPARE(amounts.last(), totals.value(unit).last());
+    }
     QVERIFY(std::is_sorted(percentages.cbegin(), percentages.cend()));
 }
 

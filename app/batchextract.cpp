@@ -125,6 +125,7 @@ void BatchExtract::showFailedFiles()
 void BatchExtract::slotResult(KJob *job)
 {
     m_finishedSize += job->totalAmount(KJob::Bytes);
+    m_finishedItems += job->totalAmount(KJob::Items);
     m_speedTimer.invalidate();
 
     if (job->error()) {
@@ -196,16 +197,25 @@ void BatchExtract::forwardProgress(KJob *job, unsigned long percent)
 void BatchExtract::forwardTotalAmount(KJob *job, KJob::Unit unit, qulonglong amount)
 {
     Q_UNUSED(job)
-    // The size of an archive is only known once it is loaded.
-    const bool isLastArchive = subjobs().size() == 1;
-    if (unit == KJob::Bytes && isLastArchive) {
-        setTotalAmount(KJob::Bytes, m_finishedSize + amount);
+    // The totals of an archive are only known once it is loaded.
+    if (subjobs().size() > 1) {
+        return;
+    }
+
+    if (unit == KJob::Bytes) {
+        setTotalAmount(unit, m_finishedSize + amount);
+    } else if (unit == KJob::Items) {
+        setTotalAmount(unit, m_finishedItems + amount);
     }
 }
 
 void BatchExtract::forwardProcessedAmount(KJob *job, KJob::Unit unit, qulonglong amount)
 {
     Q_UNUSED(job)
+    if (unit == KJob::Items) {
+        setProcessedAmount(unit, m_finishedItems + amount);
+        return;
+    }
     if (unit != KJob::Bytes) {
         return;
     }

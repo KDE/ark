@@ -16,6 +16,8 @@
 
 #include <KPluginMetaData>
 
+#include <QElapsedTimer>
+
 #include <QObject>
 #include <QString>
 #include <QStringList>
@@ -180,6 +182,10 @@ Q_SIGNALS:
     void error(const QString &message, const QString &details = QString(), int errorCode = KJob::UserDefinedError);
     void entry(Kerfuffle::Archive::Entry *archiveEntry);
     void progress(double progress);
+    /**
+     * Emitted during an extraction with the number of files and folders already handled.
+     */
+    void itemsProcessed(qulonglong count);
     void info(const QString &info);
     void finished(bool result);
     void testSuccess();
@@ -200,6 +206,10 @@ protected:
 
     void setCorrupt(bool isCorrupt);
     bool isCorrupt() const;
+    /**
+     * Emits itemsProcessed() when @p count changed, at most every 100 ms unless @p isFinal is true.
+     */
+    void reportItemsProcessed(qulonglong count, bool isFinal = false);
     QString m_comment;
     int m_numberOfVolumes;
     uint m_numberOfEntries;
@@ -214,6 +224,8 @@ private:
     bool m_isCorrupt;
     bool m_isMultiVolume;
     qulonglong m_unpackedSize;
+    QElapsedTimer m_itemsProcessedTimer;
+    qulonglong m_itemsProcessed = 0;
 
 private Q_SLOTS:
     void onEntry(Kerfuffle::Archive::Entry *archiveEntry);

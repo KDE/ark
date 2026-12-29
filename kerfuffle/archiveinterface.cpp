@@ -293,6 +293,21 @@ bool ReadOnlyArchiveInterface::hasBatchExtractionProgress() const
     return false;
 }
 
+void ReadOnlyArchiveInterface::reportItemsProcessed(qulonglong count, bool isFinal)
+{
+    if (!isFinal && (count == m_itemsProcessed || (m_itemsProcessedTimer.isValid() && !m_itemsProcessedTimer.hasExpired(100)))) {
+        return;
+    }
+    m_itemsProcessed = count;
+    if (isFinal) {
+        // The next extraction starts without delay.
+        m_itemsProcessedTimer.invalidate();
+    } else {
+        m_itemsProcessedTimer.start();
+    }
+    Q_EMIT itemsProcessed(count);
+}
+
 bool ReadOnlyArchiveInterface::isLocked() const
 {
     return false;
