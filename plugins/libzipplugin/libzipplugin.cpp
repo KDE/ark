@@ -608,7 +608,7 @@ bool LibzipPlugin::emitEntryForIndex(zip_t *archive, qlonglong index)
         e->setFullPath(name);
     }
 
-    if (e->fullPath(PathFormat::WithTrailingSlash).endsWith(QDir::separator())) {
+    if (e->fullPath(PathFormat::WithTrailingSlash).endsWith(QLatin1Char('/'))) {
         e->setProperty("isDirectory", true);
     }
 
@@ -949,12 +949,12 @@ bool LibzipPlugin::extractEntry(zip_t *archive,
                                 bool removeRootNode,
                                 ExtractionProgress &extraction)
 {
-    const bool isDirectory = entry.endsWith(QDir::separator());
+    const bool isDirectory = entry.endsWith(QLatin1Char('/'));
 
     // Add trailing slash to destDir if not present.
     QString destDirCorrected(destDir);
-    if (!destDir.endsWith(QDir::separator())) {
-        destDirCorrected.append(QDir::separator());
+    if (!destDir.endsWith(QLatin1Char('/'))) {
+        destDirCorrected.append(QLatin1Char('/'));
     }
 
     // Remove rootnode if supplied and set destination path.
@@ -985,7 +985,7 @@ bool LibzipPlugin::extractEntry(zip_t *archive,
         parentDir = QFileInfo(destination).path();
     }
     // For top-level items, don't restore parent dir mtime.
-    const bool restoreParentMtime = (parentDir + QDir::separator() != destDirCorrected);
+    const bool restoreParentMtime = (parentDir + QLatin1Char('/') != destDirCorrected);
 
     std::filesystem::file_time_type parent_mtime;
     std::error_code error_code;
@@ -1048,8 +1048,8 @@ bool LibzipPlugin::extractEntry(zip_t *archive,
                     return true;
                 } else if (query.responseRename()) {
                     const QString newName(query.newFilename());
-                    destination = QFileInfo(destination).path() + QDir::separator() + QFileInfo(newName).fileName();
-                    renamedEntry = QFileInfo(entry).path() + QDir::separator() + QFileInfo(newName).fileName();
+                    destination = QFileInfo(destination).path() + QLatin1Char('/') + QFileInfo(newName).fileName();
+                    renamedEntry = QFileInfo(entry).path() + QLatin1Char('/') + QFileInfo(newName).fileName();
                 } else if (query.responseOverwriteAll()) {
                     m_overwriteAll = true;
                     break;
@@ -1258,7 +1258,7 @@ bool LibzipPlugin::copyFiles(const QList<Archive::Entry *> &files, Archive::Entr
     for (i = 0; i < filePaths.size(); ++i) {
         QString dest = destPaths.at(i);
 
-        if (dest.endsWith(QDir::separator())) {
+        if (dest.endsWith(QLatin1Char('/'))) {
             if (zip_dir_add(archive.get(), fromUnixSeparator(dest).toUtf8().constData(), ZIP_FL_ENC_GUESS) == -1) {
                 // If directory already exists in archive, we get an error.
                 qCWarning(ARK_LOG) << "Failed to add dir " << dest << ":" << zip_strerror(archive.get());
