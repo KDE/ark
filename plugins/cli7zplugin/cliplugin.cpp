@@ -353,7 +353,9 @@ bool CliPlugin::readExtractLine(const QString &line)
         return false;
     }
 
-    if (line.startsWith(QLatin1String("ERROR: CRC Failed")) || line.startsWith(QLatin1String("ERROR: Headers Error"))) {
+    if (line.startsWith(QLatin1String("ERROR: CRC Failed")) || line.startsWith(QLatin1String("ERROR: Headers Error"))
+        || line.startsWith(QLatin1String("ERROR: Data Error")) || line.startsWith(QLatin1String("ERROR: Unexpected end of data"))
+        || line.startsWith(QLatin1String("ERROR: Unavailable data"))) {
         Q_EMIT error(i18n("Extraction failed due to one or more corrupt files. Any extracted files may be damaged."));
         return false;
     }

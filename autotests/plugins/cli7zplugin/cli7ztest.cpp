@@ -12,6 +12,7 @@
 
 #include <QFile>
 #include <QSignalSpy>
+#include <QTemporaryDir>
 #include <QTest>
 #include <QTextStream>
 
@@ -453,6 +454,55 @@ void Cli7zTest::testExtractProgress()
     plugin.readProgress("3%\b\b 23%\b\b 19%\b\b100%");
     QCOMPARE(spy.count(), 2);
     QCOMPARE(spy.at(1).at(0).toDouble(), 0.23);
+}
+
+void Cli7zTest::testCorruptFileMessages_data()
+{
+    QTest::addColumn<QString>("line");
+    QTest::addColumn<bool>("isError");
+
+    QTest::newRow("CRC") << QStringLiteral("ERROR: CRC Failed : a.txt") << true;
+    QTest::newRow("data") << QStringLiteral("ERROR: Data Error : a.txt") << true;
+    QTest::newRow("unexpected end") << QStringLiteral("ERROR: Unexpected end of data : a.txt") << true;
+    QTest::newRow("unavailable data") << QStringLiteral("ERROR: Unavailable data : a.txt") << true;
+    QTest::newRow("no error") << QStringLiteral("Everything is Ok") << false;
+}
+
+void Cli7zTest::testCorruptFileMessages()
+{
+    if (!m_plugin || !m_plugin->isValid()) {
+        QSKIP("cli7z plugin not available. Skipping test.", SkipSingle);
+    }
+
+    CliPlugin plugin(this, {QStringLiteral("foo.7z"), QVariant::fromValue(m_plugin->metaData())});
+    QSignalSpy errorSpy(&plugin, &CliPlugin::error);
+
+    QFETCH(QString, line);
+    QFETCH(bool, isError);
+    QCOMPARE(plugin.readExtractLine(line), !isError);
+    QCOMPARE(errorSpy.count(), isError ? 1 : 0);
+}
+
+void Cli7zTest::testExtractCorruptFile()
+{
+    if (!m_plugin || !m_plugin->isValid()) {
+        QSKIP("cli7z plugin not available. Skipping test.", SkipSingle);
+    }
+
+    auto loadJob = Archive::load(QFINDTESTDATA("data/data-error.7z"), m_plugin, this);
+    QVERIFY(loadJob);
+    auto archive = loadJob->archive();
+    TestHelper::startAndWaitForResult(loadJob);
+    QVERIFY(archive->isValid());
+
+    const QTemporaryDir destDir;
+    QVERIFY(destDir.isValid());
+    auto extractJob = archive->extractFiles({}, destDir.path(), ExtractionOptions());
+    QVERIFY(extractJob);
+    extractJob->setAutoDelete(false);
+    TestHelper::startAndWaitForResult(extractJob);
+    QVERIFY(extractJob->error() != 0);
+    extractJob->deleteLater();
 }
 
 void Cli7zTest::testRDAAttributes()
