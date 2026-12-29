@@ -351,6 +351,8 @@ BatchExtractJob::BatchExtractJob(LoadJob *loadJob, const QString &destination, b
     , m_autoSubfolder(autoSubfolder)
     , m_preservePaths(preservePaths)
 {
+    // The bytes only cover the extraction, the percentage also covers the loading.
+    setProgressUnit(Directories);
     qCDebug(ARK_LOG) << "Created job instance";
 }
 
@@ -421,6 +423,12 @@ void BatchExtractJob::slotLoadingFinished(KJob *job)
     if (m_extractJob) {
         connect(m_extractJob, &KJob::result, this, &BatchExtractJob::emitResult);
         connect(m_extractJob, &Kerfuffle::Job::userQuery, this, &BatchExtractJob::userQuery);
+        connect(m_extractJob, &KJob::totalAmountChanged, this, [this](KJob *, KJob::Unit unit, qulonglong amount) {
+            setTotalAmount(unit, amount);
+        });
+        connect(m_extractJob, &KJob::processedAmountChanged, this, [this](KJob *, KJob::Unit unit, qulonglong amount) {
+            setProcessedAmount(unit, amount);
+        });
         connect(archiveInterface(), &ReadOnlyArchiveInterface::error, this, &BatchExtractJob::onError);
         if (archiveInterface()->hasBatchExtractionProgress()) {
             // The LoadJob is done, change slot and start setting the percentage from m_lastPercentage on.

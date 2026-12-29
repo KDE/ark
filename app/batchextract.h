@@ -10,6 +10,7 @@
 
 #include <KCompositeJob>
 
+#include <QElapsedTimer>
 #include <QList>
 #include <QMap>
 
@@ -168,6 +169,9 @@ private Q_SLOTS:
      */
     void forwardProgress(KJob *job, unsigned long percent);
 
+    void forwardTotalAmount(KJob *job, KJob::Unit unit, qulonglong amount);
+    void forwardProcessedAmount(KJob *job, KJob::Unit unit, qulonglong amount);
+
     /**
      * Shows a dialog with a list of all the files that could not
      * be successfully extracted.
@@ -204,6 +208,12 @@ private:
     QStringList m_failedFiles;
     bool m_preservePaths;
     bool m_openDestinationAfterExtraction;
+
+    // Total size of the archives already extracted.
+    qulonglong m_finishedSize = 0;
+    // Start of the current speed measurement.
+    QElapsedTimer m_speedTimer;
+    qulonglong m_speedStartSize = 0;
 };
 
 #endif // BATCHEXTRACT_H

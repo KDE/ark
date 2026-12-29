@@ -6,7 +6,10 @@
 
 #include "batchextract.h"
 
+#include <QSignalSpy>
 #include <QTest>
+
+#include <algorithm>
 
 class BatchExtractTest : public QObject
 {
@@ -16,6 +19,8 @@ private Q_SLOTS:
     void initTestCase();
     void testBatchExtraction_data();
     void testBatchExtraction();
+    void testProcessedSize_data();
+    void testProcessedSize();
 
 private:
     QString m_expectedWorkingDir;
@@ -106,6 +111,61 @@ void BatchExtractTest::testBatchExtraction()
     QCOMPARE(extractedEntriesCount, expectedExtractedEntriesCount);
     QCOMPARE(extractedTopLevelEntriesCount, expectedTopLevelEntriesCount);
     QCOMPARE(QDir::currentPath(), m_expectedWorkingDir);
+}
+
+void BatchExtractTest::testProcessedSize_data()
+{
+    QTest::addColumn<QStringList>("archivePaths");
+
+    const QString zip = QFINDTESTDATA("../kerfuffle/data/one_toplevel_folder.zip");
+    const QString tar = QFINDTESTDATA("../kerfuffle/data/simplearchive.tar.gz");
+    QTest::newRow("zip") << QStringList{zip};
+    QTest::newRow("tar.gz") << QStringList{tar};
+    QTest::newRow("two archives") << QStringList{zip, tar};
+}
+
+void BatchExtractTest::testProcessedSize()
+{
+    QTemporaryDir destDir;
+    QVERIFY(destDir.isValid());
+
+    auto batchJob = new BatchExtract(this);
+    QFETCH(QStringList, archivePaths);
+    for (const QString &path : std::as_const(archivePaths)) {
+        batchJob->addInput(QUrl::fromLocalFile(path));
+    }
+    batchJob->setDestinationFolder(destDir.path());
+
+    QList<qulonglong> totalSizes;
+    connect(batchJob, &KJob::totalAmountChanged, this, [&totalSizes](KJob *, KJob::Unit unit, qulonglong amount) {
+        QCOMPARE(unit, KJob::Bytes);
+        totalSizes << amount;
+    });
+    QList<qulonglong> processedSizes;
+    connect(batchJob, &KJob::processedAmountChanged, this, [&processedSizes](KJob *, KJob::Unit unit, qulonglong amount) {
+        QCOMPARE(unit, KJob::Bytes);
+        processedSizes << amount;
+    });
+    QList<unsigned long> percentages;
+    connect(batchJob, &KJob::percentChanged, this, [&percentages](KJob *, unsigned long percent) {
+        percentages << percent;
+    });
+
+    QSignalSpy resultSpy(batchJob, &KJob::result);
+    batchJob->start();
+    QVERIFY(resultSpy.wait());
+
+    qulonglong extractedSize = 0;
+    for (const auto &entry : QDirListing(destDir.path(), QDirListing::IteratorFlag::Recursive | QDirListing::IteratorFlag::FilesOnly)) {
+        extractedSize += entry.size();
+    }
+    QVERIFY(extractedSize > 0);
+
+    QCOMPARE(totalSizes, QList<qulonglong>{extractedSize});
+    QVERIFY(!processedSizes.isEmpty());
+    QVERIFY(std::is_sorted(processedSizes.cbegin(), processedSizes.cend()));
+    QCOMPARE(processedSizes.last(), extractedSize);
+    QVERIFY(std::is_sorted(percentages.cbegin(), percentages.cend()));
 }
 
 #include "batchextracttest.moc"

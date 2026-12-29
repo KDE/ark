@@ -31,6 +31,8 @@ BatchExtract::BatchExtract(QObject *parent)
     , m_openDestinationAfterExtraction(false)
 {
     setCapabilities(KJob::Killable);
+    // The percentage comes from forwardProgress().
+    setProgressUnit(KJob::Directories);
 
     connect(this, &KJob::result, this, &BatchExtract::showFailedFiles);
 }
@@ -53,6 +55,8 @@ void BatchExtract::addExtraction(const QUrl &url)
     m_fileNames[job] = std::make_pair(url.toLocalFile(), destination);
 
     connect(job, &KJob::percentChanged, this, &BatchExtract::forwardProgress);
+    connect(job, &KJob::totalAmountChanged, this, &BatchExtract::forwardTotalAmount);
+    connect(job, &KJob::processedAmountChanged, this, &BatchExtract::forwardProcessedAmount);
 
     connect(job, &Kerfuffle::BatchExtractJob::userQuery, this, &BatchExtract::slotUserQuery);
 }
@@ -120,6 +124,9 @@ void BatchExtract::showFailedFiles()
 
 void BatchExtract::slotResult(KJob *job)
 {
+    m_finishedSize += job->totalAmount(KJob::Bytes);
+    m_speedTimer.invalidate();
+
     if (job->error()) {
         qCDebug(ARK_LOG) << "There was en error:" << job->error() << ", errorText:" << job->errorString();
 
@@ -184,6 +191,35 @@ void BatchExtract::forwardProgress(KJob *job, unsigned long percent)
     auto jobPart = static_cast<ulong>(100 / m_initialJobCount);
     auto remainingJobs = static_cast<ulong>(m_initialJobCount - subjobs().size());
     setPercent(jobPart * remainingJobs + percent / static_cast<ulong>(m_initialJobCount));
+}
+
+void BatchExtract::forwardTotalAmount(KJob *job, KJob::Unit unit, qulonglong amount)
+{
+    Q_UNUSED(job)
+    // The size of an archive is only known once it is loaded.
+    const bool isLastArchive = subjobs().size() == 1;
+    if (unit == KJob::Bytes && isLastArchive) {
+        setTotalAmount(KJob::Bytes, m_finishedSize + amount);
+    }
+}
+
+void BatchExtract::forwardProcessedAmount(KJob *job, KJob::Unit unit, qulonglong amount)
+{
+    Q_UNUSED(job)
+    if (unit != KJob::Bytes) {
+        return;
+    }
+
+    const qulonglong processedSize = m_finishedSize + amount;
+    setProcessedAmount(KJob::Bytes, processedSize);
+
+    if (!m_speedTimer.isValid()) {
+        m_speedTimer.start();
+        m_speedStartSize = processedSize;
+    } else if (m_speedTimer.hasExpired(1000) && processedSize >= m_speedStartSize) {
+        emitSpeed(1000 * (processedSize - m_speedStartSize) / m_speedTimer.restart());
+        m_speedStartSize = processedSize;
+    }
 }
 
 void BatchExtract::addInput(const QUrl &url)
