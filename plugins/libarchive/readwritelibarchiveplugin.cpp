@@ -111,8 +111,7 @@ bool ReadWriteLibarchivePlugin::addFiles(const QList<Archive::Entry *> &files,
         }
     }
 
-    finish(isSuccessful);
-    return isSuccessful;
+    return finish(isSuccessful);
 }
 
 bool ReadWriteLibarchivePlugin::moveFiles(const QList<Archive::Entry *> &files, Archive::Entry *destination, const CompressionOptions &options)
@@ -141,8 +140,7 @@ bool ReadWriteLibarchivePlugin::moveFiles(const QList<Archive::Entry *> &files, 
         qCDebug(ARK_LOG) << "Moving entries failed";
     }
 
-    finish(isSuccessful);
-    return isSuccessful;
+    return finish(isSuccessful);
 }
 
 bool ReadWriteLibarchivePlugin::copyFiles(const QList<Archive::Entry *> &files, Archive::Entry *destination, const CompressionOptions &options)
@@ -170,8 +168,7 @@ bool ReadWriteLibarchivePlugin::copyFiles(const QList<Archive::Entry *> &files, 
         qCDebug(ARK_LOG) << "Copying entries failed";
     }
 
-    finish(isSuccessful);
-    return isSuccessful;
+    return finish(isSuccessful);
 }
 
 bool ReadWriteLibarchivePlugin::deleteFiles(const QList<Archive::Entry *> &files)
@@ -196,8 +193,7 @@ bool ReadWriteLibarchivePlugin::deleteFiles(const QList<Archive::Entry *> &files
         qCDebug(ARK_LOG) << "Removing entries failed";
     }
 
-    finish(isSuccessful);
-    return isSuccessful;
+    return finish(isSuccessful);
 }
 
 void ReadWriteLibarchivePlugin::initializeWriterFormat()
@@ -405,18 +401,26 @@ bool ReadWriteLibarchivePlugin::initializeNewFileCompressionOptions(const Compre
     return true;
 }
 
-void ReadWriteLibarchivePlugin::finish(const bool isSuccessful)
+bool ReadWriteLibarchivePlugin::finish(const bool isSuccessful)
 {
     if (!isSuccessful || QThread::currentThread()->isInterruptionRequested()) {
         archive_write_fail(m_archiveWriter.data());
         m_tempFile.cancelWriting();
+        return isSuccessful;
     } else {
         // archive_write_close() needs to be called before calling QSaveFile::commit(),
         // otherwise the latter will close() the file descriptor m_archiveWriter is still working on.
         // TODO: We need to abstract this code better so that we only deal with one
         // object that manages both QSaveFile and ArchiveWriter.
         archive_write_close(m_archiveWriter.data());
-        m_tempFile.commit();
+        // Windows cannot replace a file that is still open.
+        m_archiveReader.reset();
+        if (!m_tempFile.commit()) {
+            qCCritical(ARK_LOG) << "Failed to replace the archive:" << m_tempFile.errorString();
+            Q_EMIT error(i18nc("@info", "Failed to write archive."));
+            return false;
+        }
+        return true;
     }
 }
 

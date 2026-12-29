@@ -37,7 +37,7 @@ protected:
     bool initializeWriter(const bool creatingNewFile = false, const CompressionOptions &options = CompressionOptions());
     bool initializeWriterFilters();
     bool initializeNewFileCompressionOptions(const CompressionOptions &options);
-    void finish(const bool isSuccessful);
+    bool finish(const bool isSuccessful);
 
 private:
     /**

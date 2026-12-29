@@ -89,6 +89,14 @@ void DeleteTest::testDelete()
     QFETCH(uint, expectedRemainingEntriesCount);
     QCOMPARE(archive->numberOfEntries(), expectedRemainingEntriesCount);
 
+    // Check that the archive on disk has changed too.
+    auto reloadJob = Archive::load(archivePath, plugin);
+    QVERIFY(reloadJob);
+    const auto reloadedArchive = reloadJob->archive();
+    TestHelper::startAndWaitForResult(reloadJob);
+    QCOMPARE(reloadedArchive->numberOfEntries(), expectedRemainingEntriesCount);
+    reloadedArchive->deleteLater();
+
     loadJob->deleteLater();
     archive->deleteLater();
 }
