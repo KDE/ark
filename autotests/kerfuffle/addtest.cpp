@@ -9,6 +9,7 @@
 #include "jobs.h"
 #include "testhelper.h"
 
+#include <QFileInfo>
 #include <QTest>
 
 using namespace Kerfuffle;
@@ -126,7 +127,8 @@ void AddTest::testAdding()
     }
 
     CompressionOptions options;
-    options.setGlobalWorkDir(QFINDTESTDATA("data"));
+    // On Windows "data" can also match a folder next to the test executable.
+    options.setGlobalWorkDir(QFileInfo(QFINDTESTDATA("data/a.txt")).path());
     AddJob *addJob = archive->addFiles(targetEntries, destination, options);
     TestHelper::startAndWaitForResult(addJob);
 
@@ -140,6 +142,18 @@ void AddTest::testAdding()
 
     QFETCH(uint, numberOfEntries);
     QCOMPARE(archive->numberOfEntries(), numberOfEntries);
+
+    // Check that the archive holds the contents of the added files.
+    QTemporaryDir destDir;
+    QVERIFY(destDir.isValid());
+    TestHelper::startAndWaitForResult(archive->extractFiles({}, destDir.path()));
+    for (const auto &path : std::as_const(expectedNewPaths)) {
+        QFile source(options.globalWorkDir() + QLatin1Char('/') + path.mid(destination->fullPath().size()));
+        QVERIFY(source.open(QIODevice::ReadOnly));
+        QFile extracted(destDir.filePath(path));
+        QVERIFY(extracted.open(QIODevice::ReadOnly));
+        QCOMPARE(extracted.readAll(), source.readAll());
+    }
 
     loadJob->deleteLater();
     archive->deleteLater();

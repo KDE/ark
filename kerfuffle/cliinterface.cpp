@@ -31,10 +31,37 @@
 #include <QThread>
 #include <QUrl>
 
+#include <filesystem>
+
 namespace Kerfuffle
 {
 bool autoSkipFiles = false;
 bool overwriteAllFiles = false;
+
+static bool linkOrCopy(const QString &source, const QString &destination)
+{
+#ifdef Q_OS_WIN
+    // QFile::link() creates a .lnk shortcut on Windows, which would be archived in place of the file.
+    std::error_code errorCode;
+    std::filesystem::copy(QFileInfo(source).filesystemFilePath(),
+                          QFileInfo(destination).filesystemFilePath(),
+                          std::filesystem::copy_options::recursive,
+                          errorCode);
+    if (errorCode) {
+        qCWarning(ARK_LOG) << "Can't copy" << source << "to" << destination << ":" << QString::fromLocal8Bit(errorCode.message());
+        return false;
+    }
+    qCDebug(ARK_LOG) << "Copied:" << source << destination;
+#else
+    QFile file(source);
+    if (!file.link(destination)) {
+        qCWarning(ARK_LOG) << "Can't link" << source << "to" << destination << ":" << file.errorString();
+        return false;
+    }
+    qCDebug(ARK_LOG) << "Linked:" << source << destination;
+#endif
+    return true;
+}
 
 CliInterface::CliInterface(QObject *parent, const QVariantList &args)
     : ReadWriteArchiveInterface(parent, args)
@@ -124,7 +151,7 @@ bool CliInterface::addFiles(const QList<Archive::Entry *> &files,
 
     QList<Archive::Entry *> filesToPass = QList<Archive::Entry *>();
     // If destination path is specified, we have recreate its structure inside the temp directory
-    // and then place symlinks of targeted files there.
+    // and then place symlinks (copies on Windows) of targeted files there.
     const QString destinationPath = (destination == nullptr) ? QString() : destination->fullPath();
 
     qCDebug(ARK_LOG) << "Adding" << files.count() << "file(s) to destination:" << destinationPath;
@@ -146,10 +173,7 @@ bool CliInterface::addFiles(const QList<Archive::Entry *> &files,
 
             const QString filePath = QDir::currentPath() + QLatin1Char('/') + file->fullPath(NoTrailingSlash);
             const QString newFilePath = absoluteDestinationPath + file->fullPath(NoTrailingSlash);
-            if (QFile::link(filePath, newFilePath)) {
-                qCDebug(ARK_LOG) << "Symlink's created:" << filePath << newFilePath;
-            } else {
-                qCDebug(ARK_LOG) << "Can't create symlink" << filePath << newFilePath;
+            if (!linkOrCopy(filePath, newFilePath)) {
                 Q_EMIT finished(false);
                 return false;
             }
