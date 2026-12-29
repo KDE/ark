@@ -40,6 +40,16 @@ using deleter_from_fn = std::integral_constant<decltype(fn), fn>;
 template<typename T, auto fn>
 using ark_unique_ptr = std::unique_ptr<T, deleter_from_fn<fn>>;
 
+static QByteArray libzipFileName(const QString &fileName)
+{
+#ifdef Q_OS_WIN
+    // libzip expects UTF-8 on Windows.
+    return fileName.toUtf8();
+#else
+    return QFile::encodeName(fileName);
+#endif
+}
+
 class ZipSource
 {
 public:
@@ -192,7 +202,7 @@ public:
             }
         } else {
             int errcode = 0;
-            archive.reset(zip_open(QFile::encodeName(plugin->filename()).constData(), zipOpenFlags, &errcode));
+            archive.reset(zip_open(libzipFileName(plugin->filename()).constData(), zipOpenFlags, &errcode));
             zip_error_init_with_code(&err, errcode);
         }
         if (!archive) {
@@ -416,7 +426,7 @@ bool LibzipPlugin::addFiles(const QList<Archive::Entry *> &files,
     zip_error_t err;
 
     // Open archive and don't write changes in unique_ptr destructor but instead call zip_close manually when needed.
-    ark_unique_ptr<zip_t, zip_discard> archive{zip_open(QFile::encodeName(filename()).constData(), ZIP_CREATE, &errcode)};
+    ark_unique_ptr<zip_t, zip_discard> archive{zip_open(libzipFileName(filename()).constData(), ZIP_CREATE, &errcode)};
     zip_error_init_with_code(&err, errcode);
     if (!archive) {
         qCCritical(ARK_LOG) << "Failed to open archive. Code:" << errcode;
@@ -517,8 +527,12 @@ bool LibzipPlugin::writeEntry(zip_t *archive, const QString &file, const Archive
             return true;
         }
     } else {
-        zip_source_t *src = zip_source_file(archive, QFile::encodeName(file).constData(), 0, -1);
-        Q_ASSERT(src);
+        zip_source_t *src = zip_source_file(archive, libzipFileName(file).constData(), 0, -1);
+        if (!src) {
+            qCCritical(ARK_LOG) << "Failed to create source for" << file << ":" << zip_strerror(archive);
+            Q_EMIT error(xi18n("Failed to add entry: %1", QString::fromUtf8(zip_strerror(archive))));
+            return false;
+        }
 
         index = locateEntry(archive, QString::fromUtf8(destFile));
         if (index == -1) {
@@ -715,7 +729,7 @@ bool LibzipPlugin::deleteFiles(const QList<Archive::Entry *> &files)
     zip_error_t err;
 
     // Open archive and don't write changes in unique_ptr destructor but instead call zip_close manually when needed.
-    ark_unique_ptr<zip_t, zip_discard> archive{zip_open(QFile::encodeName(filename()).constData(), 0, &errcode)};
+    ark_unique_ptr<zip_t, zip_discard> archive{zip_open(libzipFileName(filename()).constData(), 0, &errcode)};
     zip_error_init_with_code(&err, errcode);
     if (archive.get() == nullptr) {
         qCCritical(ARK_LOG) << "Failed to open archive. Code:" << errcode;
@@ -765,7 +779,7 @@ bool LibzipPlugin::addComment(const QString &comment)
     zip_error_t err;
 
     // Open archive and don't write changes in unique_ptr destructor but instead call zip_close manually when needed.
-    ark_unique_ptr<zip_t, zip_discard> archive{zip_open(QFile::encodeName(filename()).constData(), 0, &errcode)};
+    ark_unique_ptr<zip_t, zip_discard> archive{zip_open(libzipFileName(filename()).constData(), 0, &errcode)};
     zip_error_init_with_code(&err, errcode);
     if (archive.get() == nullptr) {
         qCCritical(ARK_LOG) << "Failed to open archive. Code:" << errcode;
@@ -1185,7 +1199,7 @@ bool LibzipPlugin::moveFiles(const QList<Archive::Entry *> &files, Archive::Entr
     zip_error_t err;
 
     // Open archive.
-    ark_unique_ptr<zip_t, zip_close> archive{zip_open(QFile::encodeName(filename()).constData(), 0, &errcode)};
+    ark_unique_ptr<zip_t, zip_close> archive{zip_open(libzipFileName(filename()).constData(), 0, &errcode)};
     zip_error_init_with_code(&err, errcode);
     if (archive.get() == nullptr) {
         qCCritical(ARK_LOG) << "Failed to open archive. Code:" << errcode;
@@ -1241,7 +1255,7 @@ bool LibzipPlugin::copyFiles(const QList<Archive::Entry *> &files, Archive::Entr
     zip_error_t err;
 
     // Open archive and don't write changes in unique_ptr destructor but instead call zip_close manually when needed.
-    ark_unique_ptr<zip_t, zip_discard> archive{zip_open(QFile::encodeName(filename()).constData(), 0, &errcode)};
+    ark_unique_ptr<zip_t, zip_discard> archive{zip_open(libzipFileName(filename()).constData(), 0, &errcode)};
     zip_error_init_with_code(&err, errcode);
     if (archive.get() == nullptr) {
         qCCritical(ARK_LOG) << "Failed to open archive. Code:" << errcode;
