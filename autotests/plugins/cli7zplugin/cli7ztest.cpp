@@ -505,6 +505,47 @@ void Cli7zTest::testExtractCorruptFile()
     extractJob->deleteLater();
 }
 
+void Cli7zTest::testWrongPasswordMessages_data()
+{
+    QTest::addColumn<QString>("line");
+    QTest::addColumn<bool>("isWrongPassword");
+
+    QTest::newRow("7z data") << QStringLiteral("ERROR: Data Error in encrypted file. Wrong password? : a.txt") << true;
+    QTest::newRow("7z CRC") << QStringLiteral("ERROR: CRC Failed in encrypted file. Wrong password? : a.txt") << true;
+    QTest::newRow("zip") << QStringLiteral("ERROR: Wrong password : a.txt") << true;
+    QTest::newRow("encrypted header, list") << QStringLiteral("ERROR: a.7z : Cannot open encrypted archive. Wrong password?") << true;
+    QTest::newRow("encrypted header, extract") << QStringLiteral("Cannot open encrypted archive. Wrong password?") << true;
+    QTest::newRow("listed name") << QStringLiteral("Path = Wrong password list.txt") << false;
+    QTest::newRow("archive name") << QStringLiteral("Listing archive: /tmp/Wrong password.7z") << false;
+    QTest::newRow("corrupt file") << QStringLiteral("ERROR: Data Error : Wrong password list.txt") << false;
+}
+
+void Cli7zTest::testWrongPasswordMessages()
+{
+    if (!m_plugin || !m_plugin->isValid()) {
+        QSKIP("cli7z plugin not available. Skipping test.", SkipSingle);
+    }
+
+    CliPlugin plugin(this, {QStringLiteral("foo.7z"), QVariant::fromValue(m_plugin->metaData())});
+    QFETCH(QString, line);
+    QTEST(plugin.isWrongPasswordMsg(line), "isWrongPassword");
+}
+
+void Cli7zTest::testLoadWrongPasswordName()
+{
+    if (!m_plugin || !m_plugin->isValid()) {
+        QSKIP("cli7z plugin not available. Skipping test.", SkipSingle);
+    }
+
+    auto loadJob = Archive::load(QFINDTESTDATA("data/wrong-password-name.7z"), m_plugin, this);
+    QVERIFY(loadJob);
+    loadJob->setAutoDelete(false);
+    TestHelper::startAndWaitForResult(loadJob);
+    QCOMPARE(loadJob->error(), 0);
+    QCOMPARE(loadJob->archive()->numberOfEntries(), 1u);
+    loadJob->deleteLater();
+}
+
 void Cli7zTest::testRDAAttributes()
 {
     if (!m_plugin || !m_plugin->isValid()) {

@@ -31,6 +31,9 @@ private Q_SLOTS:
     void testCorruptFileMessages_data();
     void testCorruptFileMessages();
     void testExtractCorruptFile();
+    void testWrongPasswordMessages_data();
+    void testWrongPasswordMessages();
+    void testLoadWrongPasswordName();
     void testRDAAttributes();
 
 private:

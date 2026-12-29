@@ -409,7 +409,9 @@ bool CliPlugin::isPasswordPrompt(const QString &line)
 
 bool CliPlugin::isWrongPasswordMsg(const QString &line)
 {
-    return line.contains(QLatin1String("Wrong password"));
+    // A line can also hold a file name.
+    return line.startsWith(QLatin1String("ERROR: Wrong password")) || line.contains(QLatin1String("in encrypted file. Wrong password?"))
+        || line.contains(QLatin1String("encrypted archive. Wrong password?"));
 }
 
 bool CliPlugin::isCorruptArchiveMsg(const QString &line)
