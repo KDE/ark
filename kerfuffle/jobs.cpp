@@ -928,7 +928,10 @@ void TestJob::doWork()
     bool ret = archiveInterface()->testArchive();
 
     if (!archiveInterface()->waitForFinishedSignal()) {
-        onFinished(ret);
+        // Process the queued testSuccess signal before reporting completion.
+        QTimer::singleShot(0, this, [this, ret]() {
+            onFinished(ret);
+        });
     }
 }
 
