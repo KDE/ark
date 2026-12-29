@@ -135,7 +135,11 @@ void CliPlugin::setupProcessChannels(KProcess *process)
     m_lastPercent = 0;
     process->setOutputChannelMode(KProcess::SeparateChannels);
     connect(process, &QProcess::readyReadStandardError, this, [this, process]() {
-        readProgress(process->readAllStandardError());
+        // On Windows 7-Zip erases the progress with '\r', which the text mode removes.
+        process->setTextModeEnabled(false);
+        const QByteArray data = process->readAllStandardError();
+        process->setTextModeEnabled(true);
+        readProgress(data);
     });
 }
 

@@ -10,7 +10,9 @@
 #include "jobs.h"
 #include "testhelper.h"
 
+#include <QDir>
 #include <QFile>
+#include <QScopeGuard>
 #include <QSignalSpy>
 #include <QTemporaryDir>
 #include <QTest>
@@ -438,6 +440,35 @@ void Cli7zTest::testExtractArgs()
     QCOMPARE(replacedArgs, expectedArgs);
 
     plugin->deleteLater();
+}
+
+void Cli7zTest::testCarriageReturnProgress()
+{
+    if (!m_plugin || !m_plugin->isValid()) {
+        QSKIP("cli7z plugin not available.");
+    }
+
+    const QByteArray path = qgetenv("PATH");
+    const QString testPath = QDir::toNativeSeparators(QStringLiteral(FAKE_7Z_DIR)) + QDir::listSeparator() + QString::fromLocal8Bit(path);
+    qputenv("PATH", testPath.toLocal8Bit());
+    const auto restorePath = qScopeGuard([&path] {
+        qputenv("PATH", path);
+    });
+
+    CliPlugin plugin(this, {QStringLiteral("test.7z"), QVariant::fromValue(m_plugin->metaData())});
+    QList<int> percentages;
+    connect(&plugin, &CliPlugin::progress, this, [&percentages](double progress) {
+        percentages << qRound(100 * progress);
+    });
+    QSignalSpy finishedSpy(&plugin, &CliPlugin::finished);
+
+    const QTemporaryDir destDir;
+    QVERIFY(destDir.isValid());
+    QVERIFY(plugin.extractFiles({}, destDir.path(), ExtractionOptions()));
+    QVERIFY(finishedSpy.count() > 0 || finishedSpy.wait());
+
+    QCOMPARE(finishedSpy.at(0).at(0).toBool(), true);
+    QCOMPARE(percentages, QList<int>({21, 48, 100}));
 }
 
 void Cli7zTest::testExtractProgress()

@@ -27,6 +27,7 @@ private Q_SLOTS:
     void testAddArgs();
     void testExtractArgs_data();
     void testExtractArgs();
+    void testCarriageReturnProgress();
     void testExtractProgress();
     void testCorruptFileMessages_data();
     void testCorruptFileMessages();
