@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ark\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-09 01:10+0000\n"
+"POT-Creation-Date: 2026-12-30 01:16+0000\n"
 "PO-Revision-Date: 2026-01-19 21:59+0100\n"
 "Last-Translator: Stefan Asserhäll <stefan.asserhall@gmail.com>\n"
 "Language-Team: Swedish <kde-i18n-doc@kde.org>\n"
@@ -637,20 +637,20 @@ msgstr "Om förhandsgranskningen ska begränsas enligt filstorlek."
 msgid "Preview file size limit in megabytes."
 msgstr "Begränsning av filstorlek för förhandsgranskning i Mibyte."
 
-#: kerfuffle/cliinterface.cpp:237
+#: kerfuffle/cliinterface.cpp:242
 #, kde-kuit-format
 msgctxt "@info"
 msgid "Failed to locate program <filename>%1</filename> on disk."
 msgstr "Misslyckades hitta programmet <filename>%1</filename> på disk."
 
-#: kerfuffle/cliinterface.cpp:347
+#: kerfuffle/cliinterface.cpp:352
 #, kde-format
 msgid "Extraction failed. Make sure that enough space is available."
 msgstr ""
 "Uppackning misslyckades. Försäkra dig om att tillräckligt med utrymme är "
 "tillgängligt."
 
-#: kerfuffle/cliinterface.cpp:350
+#: kerfuffle/cliinterface.cpp:355
 #, kde-format
 msgid ""
 "Extraction failed. Make sure you provided the correct password and that "
@@ -659,7 +659,7 @@ msgstr ""
 "Uppackning misslyckades. Försäkra dig om att du angav rätt lösenord och att "
 "tillräckligt med utrymme är tillgängligt."
 
-#: kerfuffle/cliinterface.cpp:361 kerfuffle/cliinterface.cpp:482
+#: kerfuffle/cliinterface.cpp:366 kerfuffle/cliinterface.cpp:489
 #, kde-format
 msgctxt "@info"
 msgid "Could not move the extracted file to the destination directory."
@@ -667,24 +667,24 @@ msgid_plural "Could not move the extracted files to the destination directory."
 msgstr[0] "Kunde inte flytta uppackad fil till målkatalogen."
 msgstr[1] "Kunde inte flytta de uppackade filerna till målkatalogen."
 
-#: kerfuffle/cliinterface.cpp:837
+#: kerfuffle/cliinterface.cpp:844
 #, kde-format
 msgctxt "@info"
 msgid "Extraction failed because the disk is full."
 msgstr "Uppackning misslyckades på grund av att disken är full."
 
-#: kerfuffle/cliinterface.cpp:844 plugins/cliarjplugin/cliplugin.cpp:146
+#: kerfuffle/cliinterface.cpp:851 plugins/cliarjplugin/cliplugin.cpp:146
 #, kde-format
 msgctxt "@info"
 msgid "Extraction failed: Incorrect password"
 msgstr "Uppackning misslyckades: Felaktigt lösenord"
 
-#: kerfuffle/cliinterface.cpp:878
+#: kerfuffle/cliinterface.cpp:885
 #, kde-format
 msgid "Incorrect password."
 msgstr "Felaktigt lösenord."
 
-#: kerfuffle/cliinterface.cpp:900
+#: kerfuffle/cliinterface.cpp:907
 #, kde-format
 msgid "Ark does not currently support testing this archive."
 msgstr "Ark stöder för närvarande inte test av arkivet."
@@ -2051,18 +2051,18 @@ msgstr ""
 "Arkivet <filename>%1</filename> finns inte längre och kan därför inte "
 "kopieras till den angivna platsen."
 
-#: plugins/cli7zplugin/cliplugin.cpp:133
+#: plugins/cli7zplugin/cliplugin.cpp:180
 #: plugins/cliunarchiverplugin/cliplugin.cpp:92
 #, kde-format
 msgid "Listing the archive failed."
 msgstr "Listning av arkivet misslyckades."
 
-#: plugins/cli7zplugin/cliplugin.cpp:305
+#: plugins/cli7zplugin/cliplugin.cpp:352
 #, kde-format
 msgid "Extraction failed due to an unknown error."
 msgstr "Uppackning misslyckades på grund av ett okänt fel."
 
-#: plugins/cli7zplugin/cliplugin.cpp:310 plugins/clizipplugin/cliplugin.cpp:192
+#: plugins/cli7zplugin/cliplugin.cpp:359 plugins/clizipplugin/cliplugin.cpp:192
 #, kde-format
 msgid ""
 "Extraction failed due to one or more corrupt files. Any extracted files may "
@@ -2071,7 +2071,7 @@ msgstr ""
 "Uppackning misslyckades på grund av en eller flera skadade filer. Eventuella "
 "uppackade filer kan vara skadade."
 
-#: plugins/cli7zplugin/cliplugin.cpp:320
+#: plugins/cli7zplugin/cliplugin.cpp:369
 #, kde-format
 msgid ""
 "Delete operation failed. Try upgrading 7z or disabling the 7z plugin in the "
@@ -2259,8 +2259,8 @@ msgstr "Kunde inte komprimera posten."
 #: plugins/libzipplugin/libzipplugin.cpp:422
 #: plugins/libzipplugin/libzipplugin.cpp:721
 #: plugins/libzipplugin/libzipplugin.cpp:771
-#: plugins/libzipplugin/libzipplugin.cpp:1149
-#: plugins/libzipplugin/libzipplugin.cpp:1205
+#: plugins/libzipplugin/libzipplugin.cpp:1176
+#: plugins/libzipplugin/libzipplugin.cpp:1232
 #, kde-kuit-format
 msgid "Failed to open archive: %1"
 msgstr "Misslyckades öppna arkiv: %1"
@@ -2268,14 +2268,14 @@ msgstr "Misslyckades öppna arkiv: %1"
 #: plugins/libzipplugin/libzipplugin.cpp:477
 #: plugins/libzipplugin/libzipplugin.cpp:755
 #: plugins/libzipplugin/libzipplugin.cpp:787
-#: plugins/libzipplugin/libzipplugin.cpp:1185
-#: plugins/libzipplugin/libzipplugin.cpp:1276
+#: plugins/libzipplugin/libzipplugin.cpp:1212
+#: plugins/libzipplugin/libzipplugin.cpp:1303
 #, kde-kuit-format
 msgid "Failed to write archive."
 msgstr "Misslyckades skriva arkiv."
 
 #: plugins/libzipplugin/libzipplugin.cpp:531
-#: plugins/libzipplugin/libzipplugin.cpp:1243
+#: plugins/libzipplugin/libzipplugin.cpp:1270
 #, kde-kuit-format
 msgid "Failed to add entry: %1"
 msgstr "Misslyckades lägga till post: %1"
@@ -2286,8 +2286,8 @@ msgid "Failed to set compression options for entry: %1"
 msgstr "Misslyckades ställa in komprimeringsalternativ för post: %1"
 
 #: plugins/libzipplugin/libzipplugin.cpp:691
-#: plugins/libzipplugin/libzipplugin.cpp:1083
-#: plugins/libzipplugin/libzipplugin.cpp:1252
+#: plugins/libzipplugin/libzipplugin.cpp:1110
+#: plugins/libzipplugin/libzipplugin.cpp:1279
 #, kde-kuit-format
 msgid "Failed to read metadata for entry: %1"
 msgstr "Misslyckades läsa metadata för post: %1"
@@ -2298,48 +2298,48 @@ msgstr "Misslyckades läsa metadata för post: %1"
 msgid "Failed to delete entry: %1"
 msgstr "Misslyckades ta bort post: %1"
 
-#: plugins/libzipplugin/libzipplugin.cpp:966
+#: plugins/libzipplugin/libzipplugin.cpp:986
 #, kde-kuit-format
 msgid "Failed to create directory: %1"
 msgstr "Misslyckades skapa katalog: %1"
 
-#: plugins/libzipplugin/libzipplugin.cpp:977
+#: plugins/libzipplugin/libzipplugin.cpp:997
 #, kde-kuit-format
 msgid "Failed to locate entry: %1"
 msgstr "Misslyckades hitta post: %1"
 
-#: plugins/libzipplugin/libzipplugin.cpp:1046
+#: plugins/libzipplugin/libzipplugin.cpp:1070
 #, kde-kuit-format
 msgid "Failed to open '%1':<nl/>%2"
 msgstr "Misslyckades öppna '%1':<nl/>%2"
 
-#: plugins/libzipplugin/libzipplugin.cpp:1054
+#: plugins/libzipplugin/libzipplugin.cpp:1078
 #, kde-kuit-format
 msgid "Failed to open file for writing: %1"
 msgstr "Misslyckades öppna fil för skrivning: %1"
 
-#: plugins/libzipplugin/libzipplugin.cpp:1067
+#: plugins/libzipplugin/libzipplugin.cpp:1091
 #, kde-kuit-format
 msgid "Failed to read data for entry: %1"
 msgstr "Misslyckades läsa data för post: %1"
 
-#: plugins/libzipplugin/libzipplugin.cpp:1072
+#: plugins/libzipplugin/libzipplugin.cpp:1096
 #, kde-kuit-format
 msgid "Failed to write data for entry: %1"
 msgstr "Misslyckades skriva data för post: %1"
 
-#: plugins/libzipplugin/libzipplugin.cpp:1164
-#: plugins/libzipplugin/libzipplugin.cpp:1170
+#: plugins/libzipplugin/libzipplugin.cpp:1191
+#: plugins/libzipplugin/libzipplugin.cpp:1197
 #, kde-kuit-format
 msgid "Failed to move entry: %1"
 msgstr "Misslyckades flytta post: %1"
 
-#: plugins/libzipplugin/libzipplugin.cpp:1229
+#: plugins/libzipplugin/libzipplugin.cpp:1256
 #, kde-kuit-format
 msgid "Failed to copy entry: %1"
 msgstr "Misslyckades kopiera post: %1"
 
-#: plugins/libzipplugin/libzipplugin.cpp:1259
+#: plugins/libzipplugin/libzipplugin.cpp:1286
 #, kde-kuit-format
 msgid "Failed to set metadata for entry: %1"
 msgstr "Misslyckades ställa in metadata för post: %1"

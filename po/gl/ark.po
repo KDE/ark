@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ark\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-09 01:10+0000\n"
+"POT-Creation-Date: 2026-12-30 01:16+0000\n"
 "PO-Revision-Date: 2024-12-13 21:58+0100\n"
 "Last-Translator: Adrián Chaves (Gallaecio) <adrian@chaves.io>\n"
 "Language-Team: Proxecto Trasno (proxecto@trasno.gal)\n"
@@ -646,18 +646,18 @@ msgstr "Se limitar a vista previa segundo o tamaño do ficheiro."
 msgid "Preview file size limit in megabytes."
 msgstr "Límite do tamaño do ficheiro da vista previa en megabytes."
 
-#: kerfuffle/cliinterface.cpp:237
+#: kerfuffle/cliinterface.cpp:242
 #, kde-kuit-format
 msgctxt "@info"
 msgid "Failed to locate program <filename>%1</filename> on disk."
 msgstr "Non foi posíbel atopar o programa <filename>%1</filename> no disco."
 
-#: kerfuffle/cliinterface.cpp:347
+#: kerfuffle/cliinterface.cpp:352
 #, kde-format
 msgid "Extraction failed. Make sure that enough space is available."
 msgstr "A extracción fallou. Verifique que dispón de espazo dabondo."
 
-#: kerfuffle/cliinterface.cpp:350
+#: kerfuffle/cliinterface.cpp:355
 #, kde-format
 msgid ""
 "Extraction failed. Make sure you provided the correct password and that "
@@ -666,7 +666,7 @@ msgstr ""
 "A extracción fallou. Verifique que forneceu o contrasinal correcto e que "
 "dispón de espazo dabondo."
 
-#: kerfuffle/cliinterface.cpp:361 kerfuffle/cliinterface.cpp:482
+#: kerfuffle/cliinterface.cpp:366 kerfuffle/cliinterface.cpp:489
 #, kde-format
 msgctxt "@info"
 msgid "Could not move the extracted file to the destination directory."
@@ -675,24 +675,24 @@ msgstr[0] "Non foi posíbel mover o ficheiro extraído ao cartafol de destino."
 msgstr[1] ""
 "Non foi posíbel mover os ficheiros extraídos ao cartafol de destino."
 
-#: kerfuffle/cliinterface.cpp:837
+#: kerfuffle/cliinterface.cpp:844
 #, kde-format
 msgctxt "@info"
 msgid "Extraction failed because the disk is full."
 msgstr "A extracción fallou porque o disco está cheo."
 
-#: kerfuffle/cliinterface.cpp:844 plugins/cliarjplugin/cliplugin.cpp:146
+#: kerfuffle/cliinterface.cpp:851 plugins/cliarjplugin/cliplugin.cpp:146
 #, kde-format
 msgctxt "@info"
 msgid "Extraction failed: Incorrect password"
 msgstr "A extracción fallou: o contrasinal é incorrecto."
 
-#: kerfuffle/cliinterface.cpp:878
+#: kerfuffle/cliinterface.cpp:885
 #, kde-format
 msgid "Incorrect password."
 msgstr "O contrasinal é incorrecto."
 
-#: kerfuffle/cliinterface.cpp:900
+#: kerfuffle/cliinterface.cpp:907
 #, kde-format
 msgid "Ark does not currently support testing this archive."
 msgstr "Ark non permite verificar este arquivo."
@@ -2074,18 +2074,18 @@ msgstr ""
 "O arquivo <filename>%1</filename> xa non existe, así que non é posíbel "
 "copiar na localización indicada."
 
-#: plugins/cli7zplugin/cliplugin.cpp:133
+#: plugins/cli7zplugin/cliplugin.cpp:180
 #: plugins/cliunarchiverplugin/cliplugin.cpp:92
 #, kde-format
 msgid "Listing the archive failed."
 msgstr "Produciuse un erro ao listar o arquivo."
 
-#: plugins/cli7zplugin/cliplugin.cpp:305
+#: plugins/cli7zplugin/cliplugin.cpp:352
 #, kde-format
 msgid "Extraction failed due to an unknown error."
 msgstr "A extracción fallou por un erro descoñecido."
 
-#: plugins/cli7zplugin/cliplugin.cpp:310 plugins/clizipplugin/cliplugin.cpp:192
+#: plugins/cli7zplugin/cliplugin.cpp:359 plugins/clizipplugin/cliplugin.cpp:192
 #, kde-format
 msgid ""
 "Extraction failed due to one or more corrupt files. Any extracted files may "
@@ -2094,7 +2094,7 @@ msgstr ""
 "A extracción fallou por un ou máis ficheiros corruptos. Calquera ficheiro "
 "extraído podería estar danado."
 
-#: plugins/cli7zplugin/cliplugin.cpp:320
+#: plugins/cli7zplugin/cliplugin.cpp:369
 #, kde-format
 msgid ""
 "Delete operation failed. Try upgrading 7z or disabling the 7z plugin in the "
@@ -2280,8 +2280,8 @@ msgstr "Non foi posíbel comprimir a entrada."
 #: plugins/libzipplugin/libzipplugin.cpp:422
 #: plugins/libzipplugin/libzipplugin.cpp:721
 #: plugins/libzipplugin/libzipplugin.cpp:771
-#: plugins/libzipplugin/libzipplugin.cpp:1149
-#: plugins/libzipplugin/libzipplugin.cpp:1205
+#: plugins/libzipplugin/libzipplugin.cpp:1176
+#: plugins/libzipplugin/libzipplugin.cpp:1232
 #, kde-kuit-format
 msgid "Failed to open archive: %1"
 msgstr "Non foi posíbel abrir o arquivo: %1"
@@ -2289,14 +2289,14 @@ msgstr "Non foi posíbel abrir o arquivo: %1"
 #: plugins/libzipplugin/libzipplugin.cpp:477
 #: plugins/libzipplugin/libzipplugin.cpp:755
 #: plugins/libzipplugin/libzipplugin.cpp:787
-#: plugins/libzipplugin/libzipplugin.cpp:1185
-#: plugins/libzipplugin/libzipplugin.cpp:1276
+#: plugins/libzipplugin/libzipplugin.cpp:1212
+#: plugins/libzipplugin/libzipplugin.cpp:1303
 #, kde-kuit-format
 msgid "Failed to write archive."
 msgstr "Non foi posíbel escribir o arquivo."
 
 #: plugins/libzipplugin/libzipplugin.cpp:531
-#: plugins/libzipplugin/libzipplugin.cpp:1243
+#: plugins/libzipplugin/libzipplugin.cpp:1270
 #, kde-kuit-format
 msgid "Failed to add entry: %1"
 msgstr "Non foi posíbel engadir a entrada: %1"
@@ -2307,8 +2307,8 @@ msgid "Failed to set compression options for entry: %1"
 msgstr "Non foi posíbel definir as opcións de compresión para a entrada: %1"
 
 #: plugins/libzipplugin/libzipplugin.cpp:691
-#: plugins/libzipplugin/libzipplugin.cpp:1083
-#: plugins/libzipplugin/libzipplugin.cpp:1252
+#: plugins/libzipplugin/libzipplugin.cpp:1110
+#: plugins/libzipplugin/libzipplugin.cpp:1279
 #, kde-kuit-format
 msgid "Failed to read metadata for entry: %1"
 msgstr "Non foi posíbel ler os metadatos para a entrada: %1"
@@ -2319,48 +2319,48 @@ msgstr "Non foi posíbel ler os metadatos para a entrada: %1"
 msgid "Failed to delete entry: %1"
 msgstr "Non foi posíbel eliminar a entrada: %1"
 
-#: plugins/libzipplugin/libzipplugin.cpp:966
+#: plugins/libzipplugin/libzipplugin.cpp:986
 #, kde-kuit-format
 msgid "Failed to create directory: %1"
 msgstr "Non foi posíbel crear o cartafol: %1"
 
-#: plugins/libzipplugin/libzipplugin.cpp:977
+#: plugins/libzipplugin/libzipplugin.cpp:997
 #, kde-kuit-format
 msgid "Failed to locate entry: %1"
 msgstr "Non foi posíbel atopar a entrada: %1"
 
-#: plugins/libzipplugin/libzipplugin.cpp:1046
+#: plugins/libzipplugin/libzipplugin.cpp:1070
 #, kde-kuit-format
 msgid "Failed to open '%1':<nl/>%2"
 msgstr "Non foi posíbel abrir «%1»:<nl/> %2"
 
-#: plugins/libzipplugin/libzipplugin.cpp:1054
+#: plugins/libzipplugin/libzipplugin.cpp:1078
 #, kde-kuit-format
 msgid "Failed to open file for writing: %1"
 msgstr "Non foi posíbel abrir o ficheiro para escritura: %1"
 
-#: plugins/libzipplugin/libzipplugin.cpp:1067
+#: plugins/libzipplugin/libzipplugin.cpp:1091
 #, kde-kuit-format
 msgid "Failed to read data for entry: %1"
 msgstr "Non foi posíbel ler os datos para a entrada: %1"
 
-#: plugins/libzipplugin/libzipplugin.cpp:1072
+#: plugins/libzipplugin/libzipplugin.cpp:1096
 #, kde-kuit-format
 msgid "Failed to write data for entry: %1"
 msgstr "Non foi posíbel escribir os datos para a entrada: %1"
 
-#: plugins/libzipplugin/libzipplugin.cpp:1164
-#: plugins/libzipplugin/libzipplugin.cpp:1170
+#: plugins/libzipplugin/libzipplugin.cpp:1191
+#: plugins/libzipplugin/libzipplugin.cpp:1197
 #, kde-kuit-format
 msgid "Failed to move entry: %1"
 msgstr "Non foi posíbel mover a entrada: %1"
 
-#: plugins/libzipplugin/libzipplugin.cpp:1229
+#: plugins/libzipplugin/libzipplugin.cpp:1256
 #, kde-kuit-format
 msgid "Failed to copy entry: %1"
 msgstr "Non foi posíbel copiar a entrada: %1"
 
-#: plugins/libzipplugin/libzipplugin.cpp:1259
+#: plugins/libzipplugin/libzipplugin.cpp:1286
 #, kde-kuit-format
 msgid "Failed to set metadata for entry: %1"
 msgstr "Non foi posíbel definir os metadatos para a entrada: %1"

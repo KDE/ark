@@ -19,7 +19,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ark\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-09 01:10+0000\n"
+"POT-Creation-Date: 2026-12-30 01:16+0000\n"
 "PO-Revision-Date: 2026-07-04 21:46+0300\n"
 "Last-Translator: Tommi Nieminen <translator@legisign.org>\n"
 "Language-Team: Finnish <kde-i18n-doc@kde.org>\n"
@@ -649,18 +649,18 @@ msgstr "Rajoitetaanko esikatselua tiedostokoon perusteella."
 msgid "Preview file size limit in megabytes."
 msgstr "Esikatseltavien tiedostojen kokoraja megatavuina."
 
-#: kerfuffle/cliinterface.cpp:237
+#: kerfuffle/cliinterface.cpp:242
 #, kde-kuit-format
 msgctxt "@info"
 msgid "Failed to locate program <filename>%1</filename> on disk."
 msgstr "Ohjelmaa <filename>%1</filename> ei löydy levyltä."
 
-#: kerfuffle/cliinterface.cpp:347
+#: kerfuffle/cliinterface.cpp:352
 #, kde-format
 msgid "Extraction failed. Make sure that enough space is available."
 msgstr "Purku epäonnistui. Tarkista, että levytilaa on tarpeeksi."
 
-#: kerfuffle/cliinterface.cpp:350
+#: kerfuffle/cliinterface.cpp:355
 #, kde-format
 msgid ""
 "Extraction failed. Make sure you provided the correct password and that "
@@ -669,7 +669,7 @@ msgstr ""
 "Purku epäonnistui. Tarkista, että salasana on oikein ja levytilaa "
 "riittävästi."
 
-#: kerfuffle/cliinterface.cpp:361 kerfuffle/cliinterface.cpp:482
+#: kerfuffle/cliinterface.cpp:366 kerfuffle/cliinterface.cpp:489
 #, kde-format
 msgctxt "@info"
 msgid "Could not move the extracted file to the destination directory."
@@ -677,24 +677,24 @@ msgid_plural "Could not move the extracted files to the destination directory."
 msgstr[0] "Puretun tiedoston siirtäminen kohdekansioon epäonnistui."
 msgstr[1] "Purettujen tiedostojen siirtäminen kohdekansioon epäonnistui."
 
-#: kerfuffle/cliinterface.cpp:837
+#: kerfuffle/cliinterface.cpp:844
 #, kde-format
 msgctxt "@info"
 msgid "Extraction failed because the disk is full."
 msgstr "Purkaminen epäonnistui, koska levy on täynnä."
 
-#: kerfuffle/cliinterface.cpp:844 plugins/cliarjplugin/cliplugin.cpp:146
+#: kerfuffle/cliinterface.cpp:851 plugins/cliarjplugin/cliplugin.cpp:146
 #, kde-format
 msgctxt "@info"
 msgid "Extraction failed: Incorrect password"
 msgstr "Purkaminen epäonnistui: väärä salasana"
 
-#: kerfuffle/cliinterface.cpp:878
+#: kerfuffle/cliinterface.cpp:885
 #, kde-format
 msgid "Incorrect password."
 msgstr "Väärä salasana."
 
-#: kerfuffle/cliinterface.cpp:900
+#: kerfuffle/cliinterface.cpp:907
 #, kde-format
 msgid "Ark does not currently support testing this archive."
 msgstr "Ark ei tällä hetkellä tue tämän arkiston testaamista."
@@ -2055,18 +2055,18 @@ msgstr ""
 "Arkistoa <filename>%1</filename> ei ole enää olemassa, joten sitä ei voi "
 "kopioida annettuun paikkaan."
 
-#: plugins/cli7zplugin/cliplugin.cpp:133
+#: plugins/cli7zplugin/cliplugin.cpp:180
 #: plugins/cliunarchiverplugin/cliplugin.cpp:92
 #, kde-format
 msgid "Listing the archive failed."
 msgstr "Arkiston luettelointi epäonnistui."
 
-#: plugins/cli7zplugin/cliplugin.cpp:305
+#: plugins/cli7zplugin/cliplugin.cpp:352
 #, kde-format
 msgid "Extraction failed due to an unknown error."
 msgstr "Purku epäonnistui tuntemattomasta syystä."
 
-#: plugins/cli7zplugin/cliplugin.cpp:310 plugins/clizipplugin/cliplugin.cpp:192
+#: plugins/cli7zplugin/cliplugin.cpp:359 plugins/clizipplugin/cliplugin.cpp:192
 #, kde-format
 msgid ""
 "Extraction failed due to one or more corrupt files. Any extracted files may "
@@ -2075,7 +2075,7 @@ msgstr ""
 "Purkaminen epäonnistui, koska yksi tai useampi tiedosto on vioittunut. "
 "Puretut tiedostot voivat olla rikki."
 
-#: plugins/cli7zplugin/cliplugin.cpp:320
+#: plugins/cli7zplugin/cliplugin.cpp:369
 #, kde-format
 msgid ""
 "Delete operation failed. Try upgrading 7z or disabling the 7z plugin in the "
@@ -2260,8 +2260,8 @@ msgstr "Tietuetta ei saatu pakattua."
 #: plugins/libzipplugin/libzipplugin.cpp:422
 #: plugins/libzipplugin/libzipplugin.cpp:721
 #: plugins/libzipplugin/libzipplugin.cpp:771
-#: plugins/libzipplugin/libzipplugin.cpp:1149
-#: plugins/libzipplugin/libzipplugin.cpp:1205
+#: plugins/libzipplugin/libzipplugin.cpp:1176
+#: plugins/libzipplugin/libzipplugin.cpp:1232
 #, kde-kuit-format
 msgid "Failed to open archive: %1"
 msgstr "Ei voitu avata arkistoa: %1"
@@ -2269,14 +2269,14 @@ msgstr "Ei voitu avata arkistoa: %1"
 #: plugins/libzipplugin/libzipplugin.cpp:477
 #: plugins/libzipplugin/libzipplugin.cpp:755
 #: plugins/libzipplugin/libzipplugin.cpp:787
-#: plugins/libzipplugin/libzipplugin.cpp:1185
-#: plugins/libzipplugin/libzipplugin.cpp:1276
+#: plugins/libzipplugin/libzipplugin.cpp:1212
+#: plugins/libzipplugin/libzipplugin.cpp:1303
 #, kde-kuit-format
 msgid "Failed to write archive."
 msgstr "Arkistoa ei saatu kirjoitettua."
 
 #: plugins/libzipplugin/libzipplugin.cpp:531
-#: plugins/libzipplugin/libzipplugin.cpp:1243
+#: plugins/libzipplugin/libzipplugin.cpp:1270
 #, kde-kuit-format
 msgid "Failed to add entry: %1"
 msgstr "Ei voitu lisätä tietuetta: %1"
@@ -2287,8 +2287,8 @@ msgid "Failed to set compression options for entry: %1"
 msgstr "Pakkausasetuksia ei saatu asetettua tietueelle: %1"
 
 #: plugins/libzipplugin/libzipplugin.cpp:691
-#: plugins/libzipplugin/libzipplugin.cpp:1083
-#: plugins/libzipplugin/libzipplugin.cpp:1252
+#: plugins/libzipplugin/libzipplugin.cpp:1110
+#: plugins/libzipplugin/libzipplugin.cpp:1279
 #, kde-kuit-format
 msgid "Failed to read metadata for entry: %1"
 msgstr "Tietueen metatietoja ei saatu luetuksi: %1"
@@ -2299,48 +2299,48 @@ msgstr "Tietueen metatietoja ei saatu luetuksi: %1"
 msgid "Failed to delete entry: %1"
 msgstr "Ei voitu poistaa tietuetta: %1"
 
-#: plugins/libzipplugin/libzipplugin.cpp:966
+#: plugins/libzipplugin/libzipplugin.cpp:986
 #, kde-kuit-format
 msgid "Failed to create directory: %1"
 msgstr "Ei voitu luoda kansiota: %1"
 
-#: plugins/libzipplugin/libzipplugin.cpp:977
+#: plugins/libzipplugin/libzipplugin.cpp:997
 #, kde-kuit-format
 msgid "Failed to locate entry: %1"
 msgstr "Tietuetta ei voitu paikantaa: %1"
 
-#: plugins/libzipplugin/libzipplugin.cpp:1046
+#: plugins/libzipplugin/libzipplugin.cpp:1070
 #, kde-kuit-format
 msgid "Failed to open '%1':<nl/>%2"
 msgstr "Ei voitu avata: ”%1”:<nl/>%2"
 
-#: plugins/libzipplugin/libzipplugin.cpp:1054
+#: plugins/libzipplugin/libzipplugin.cpp:1078
 #, kde-kuit-format
 msgid "Failed to open file for writing: %1"
 msgstr "Tiedostoa ei saatu avattua kirjoitettavaksi: %1"
 
-#: plugins/libzipplugin/libzipplugin.cpp:1067
+#: plugins/libzipplugin/libzipplugin.cpp:1091
 #, kde-kuit-format
 msgid "Failed to read data for entry: %1"
 msgstr "Ei voitu lukea tietoja tietueelta: %1"
 
-#: plugins/libzipplugin/libzipplugin.cpp:1072
+#: plugins/libzipplugin/libzipplugin.cpp:1096
 #, kde-kuit-format
 msgid "Failed to write data for entry: %1"
 msgstr "Ei voitu kirjoittaa tietoja tietueelle: %1"
 
-#: plugins/libzipplugin/libzipplugin.cpp:1164
-#: plugins/libzipplugin/libzipplugin.cpp:1170
+#: plugins/libzipplugin/libzipplugin.cpp:1191
+#: plugins/libzipplugin/libzipplugin.cpp:1197
 #, kde-kuit-format
 msgid "Failed to move entry: %1"
 msgstr "Ei voitu siirtää tietuetta: %1"
 
-#: plugins/libzipplugin/libzipplugin.cpp:1229
+#: plugins/libzipplugin/libzipplugin.cpp:1256
 #, kde-kuit-format
 msgid "Failed to copy entry: %1"
 msgstr "Ei voitu kopioida tietuetta: %1"
 
-#: plugins/libzipplugin/libzipplugin.cpp:1259
+#: plugins/libzipplugin/libzipplugin.cpp:1286
 #, kde-kuit-format
 msgid "Failed to set metadata for entry: %1"
 msgstr "Metatietoja ei voitu asettaa tietueelle: %1"

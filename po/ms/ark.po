@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Mimos\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-09 01:10+0000\n"
+"POT-Creation-Date: 2026-12-30 01:16+0000\n"
 "PO-Revision-Date: 2005-11-17 12:03+0800\n"
 "Last-Translator: MIMOS <opensource@mimos.my>\n"
 "Language-Team: Malay <kedidiemas@yahoogroups.com>\n"
@@ -639,26 +639,26 @@ msgstr ""
 msgid "Preview file size limit in megabytes."
 msgstr ""
 
-#: kerfuffle/cliinterface.cpp:237
+#: kerfuffle/cliinterface.cpp:242
 #, fuzzy, kde-kuit-format
 #| msgid "Folder to extract to"
 msgctxt "@info"
 msgid "Failed to locate program <filename>%1</filename> on disk."
 msgstr "Folder hendak diekstrak"
 
-#: kerfuffle/cliinterface.cpp:347
+#: kerfuffle/cliinterface.cpp:352
 #, kde-format
 msgid "Extraction failed. Make sure that enough space is available."
 msgstr ""
 
-#: kerfuffle/cliinterface.cpp:350
+#: kerfuffle/cliinterface.cpp:355
 #, kde-format
 msgid ""
 "Extraction failed. Make sure you provided the correct password and that "
 "enough space is available."
 msgstr ""
 
-#: kerfuffle/cliinterface.cpp:361 kerfuffle/cliinterface.cpp:482
+#: kerfuffle/cliinterface.cpp:366 kerfuffle/cliinterface.cpp:489
 #, fuzzy, kde-format
 #| msgid "Could not create the folder %1"
 msgctxt "@info"
@@ -667,24 +667,24 @@ msgid_plural "Could not move the extracted files to the destination directory."
 msgstr[0] "Tidak dapat cipta folder %1"
 msgstr[1] "Tidak dapat cipta folder %1"
 
-#: kerfuffle/cliinterface.cpp:837
+#: kerfuffle/cliinterface.cpp:844
 #, kde-format
 msgctxt "@info"
 msgid "Extraction failed because the disk is full."
 msgstr ""
 
-#: kerfuffle/cliinterface.cpp:844 plugins/cliarjplugin/cliplugin.cpp:146
+#: kerfuffle/cliinterface.cpp:851 plugins/cliarjplugin/cliplugin.cpp:146
 #, kde-format
 msgctxt "@info"
 msgid "Extraction failed: Incorrect password"
 msgstr ""
 
-#: kerfuffle/cliinterface.cpp:878
+#: kerfuffle/cliinterface.cpp:885
 #, kde-format
 msgid "Incorrect password."
 msgstr ""
 
-#: kerfuffle/cliinterface.cpp:900
+#: kerfuffle/cliinterface.cpp:907
 #, kde-format
 msgid "Ark does not currently support testing this archive."
 msgstr ""
@@ -2086,27 +2086,27 @@ msgid ""
 "cannot be copied to the specified location."
 msgstr "Arkib sudah wujud. Anda ingin menulisgantinya?"
 
-#: plugins/cli7zplugin/cliplugin.cpp:133
+#: plugins/cli7zplugin/cliplugin.cpp:180
 #: plugins/cliunarchiverplugin/cliplugin.cpp:92
 #, fuzzy, kde-format
 #| msgid "Opening the archive..."
 msgid "Listing the archive failed."
 msgstr "Membuka arkib..."
 
-#: plugins/cli7zplugin/cliplugin.cpp:305
+#: plugins/cli7zplugin/cliplugin.cpp:352
 #, fuzzy, kde-format
 #| msgid "Extracting..."
 msgid "Extraction failed due to an unknown error."
 msgstr "Mengekstrak..."
 
-#: plugins/cli7zplugin/cliplugin.cpp:310 plugins/clizipplugin/cliplugin.cpp:192
+#: plugins/cli7zplugin/cliplugin.cpp:359 plugins/clizipplugin/cliplugin.cpp:192
 #, kde-format
 msgid ""
 "Extraction failed due to one or more corrupt files. Any extracted files may "
 "be damaged."
 msgstr ""
 
-#: plugins/cli7zplugin/cliplugin.cpp:320
+#: plugins/cli7zplugin/cliplugin.cpp:369
 #, kde-format
 msgid ""
 "Delete operation failed. Try upgrading 7z or disabling the 7z plugin in the "
@@ -2292,8 +2292,8 @@ msgstr "Ralat berlaku semasa menambah fail ke dalam arkib."
 #: plugins/libzipplugin/libzipplugin.cpp:422
 #: plugins/libzipplugin/libzipplugin.cpp:721
 #: plugins/libzipplugin/libzipplugin.cpp:771
-#: plugins/libzipplugin/libzipplugin.cpp:1149
-#: plugins/libzipplugin/libzipplugin.cpp:1205
+#: plugins/libzipplugin/libzipplugin.cpp:1176
+#: plugins/libzipplugin/libzipplugin.cpp:1232
 #, kde-kuit-format
 msgid "Failed to open archive: %1"
 msgstr ""
@@ -2301,15 +2301,15 @@ msgstr ""
 #: plugins/libzipplugin/libzipplugin.cpp:477
 #: plugins/libzipplugin/libzipplugin.cpp:755
 #: plugins/libzipplugin/libzipplugin.cpp:787
-#: plugins/libzipplugin/libzipplugin.cpp:1185
-#: plugins/libzipplugin/libzipplugin.cpp:1276
+#: plugins/libzipplugin/libzipplugin.cpp:1212
+#: plugins/libzipplugin/libzipplugin.cpp:1303
 #, fuzzy, kde-kuit-format
 #| msgid "An error occurred while adding the files to the archive."
 msgid "Failed to write archive."
 msgstr "Ralat berlaku semasa menambah fail ke dalam arkib."
 
 #: plugins/libzipplugin/libzipplugin.cpp:531
-#: plugins/libzipplugin/libzipplugin.cpp:1243
+#: plugins/libzipplugin/libzipplugin.cpp:1270
 #, kde-kuit-format
 msgid "Failed to add entry: %1"
 msgstr ""
@@ -2321,8 +2321,8 @@ msgid "Failed to set compression options for entry: %1"
 msgstr "Folder hendak diekstrak"
 
 #: plugins/libzipplugin/libzipplugin.cpp:691
-#: plugins/libzipplugin/libzipplugin.cpp:1083
-#: plugins/libzipplugin/libzipplugin.cpp:1252
+#: plugins/libzipplugin/libzipplugin.cpp:1110
+#: plugins/libzipplugin/libzipplugin.cpp:1279
 #, fuzzy, kde-kuit-format
 #| msgid "Folder to extract to"
 msgid "Failed to read metadata for entry: %1"
@@ -2334,50 +2334,50 @@ msgstr "Folder hendak diekstrak"
 msgid "Failed to delete entry: %1"
 msgstr ""
 
-#: plugins/libzipplugin/libzipplugin.cpp:966
+#: plugins/libzipplugin/libzipplugin.cpp:986
 #, kde-kuit-format
 msgid "Failed to create directory: %1"
 msgstr ""
 
-#: plugins/libzipplugin/libzipplugin.cpp:977
+#: plugins/libzipplugin/libzipplugin.cpp:997
 #, fuzzy, kde-kuit-format
 #| msgid "Folder to extract to"
 msgid "Failed to locate entry: %1"
 msgstr "Folder hendak diekstrak"
 
-#: plugins/libzipplugin/libzipplugin.cpp:1046
+#: plugins/libzipplugin/libzipplugin.cpp:1070
 #, kde-kuit-format
 msgid "Failed to open '%1':<nl/>%2"
 msgstr ""
 
-#: plugins/libzipplugin/libzipplugin.cpp:1054
+#: plugins/libzipplugin/libzipplugin.cpp:1078
 #, fuzzy, kde-kuit-format
 #| msgid "Folder to extract to"
 msgid "Failed to open file for writing: %1"
 msgstr "Folder hendak diekstrak"
 
-#: plugins/libzipplugin/libzipplugin.cpp:1067
+#: plugins/libzipplugin/libzipplugin.cpp:1091
 #, kde-kuit-format
 msgid "Failed to read data for entry: %1"
 msgstr ""
 
-#: plugins/libzipplugin/libzipplugin.cpp:1072
+#: plugins/libzipplugin/libzipplugin.cpp:1096
 #, kde-kuit-format
 msgid "Failed to write data for entry: %1"
 msgstr ""
 
-#: plugins/libzipplugin/libzipplugin.cpp:1164
-#: plugins/libzipplugin/libzipplugin.cpp:1170
+#: plugins/libzipplugin/libzipplugin.cpp:1191
+#: plugins/libzipplugin/libzipplugin.cpp:1197
 #, kde-kuit-format
 msgid "Failed to move entry: %1"
 msgstr ""
 
-#: plugins/libzipplugin/libzipplugin.cpp:1229
+#: plugins/libzipplugin/libzipplugin.cpp:1256
 #, kde-kuit-format
 msgid "Failed to copy entry: %1"
 msgstr ""
 
-#: plugins/libzipplugin/libzipplugin.cpp:1259
+#: plugins/libzipplugin/libzipplugin.cpp:1286
 #, fuzzy, kde-kuit-format
 #| msgid "Folder to extract to"
 msgid "Failed to set metadata for entry: %1"
