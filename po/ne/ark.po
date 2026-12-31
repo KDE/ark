@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ark\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-30 01:16+0000\n"
+"POT-Creation-Date: 2026-12-31 01:04+0000\n"
 "PO-Revision-Date: 2007-08-26 13:40+0545\n"
 "Last-Translator: Narayan Kumar Magar <narayan@mpp.org.np>\n"
 "Language-Team: Nepali <info@mpp.org.np>\n"
@@ -649,27 +649,27 @@ msgstr ""
 msgid "Preview file size limit in megabytes."
 msgstr ""
 
-#: kerfuffle/cliinterface.cpp:242
+#: kerfuffle/cliinterface.cpp:266
 #, fuzzy, kde-kuit-format
 #| msgid "Folder to extract to"
 msgctxt "@info"
 msgid "Failed to locate program <filename>%1</filename> on disk."
 msgstr "उद्धरणका लागि फोल्डर"
 
-#: kerfuffle/cliinterface.cpp:352
+#: kerfuffle/cliinterface.cpp:376
 #, fuzzy, kde-format
 #| msgid "Extracting file to view"
 msgid "Extraction failed. Make sure that enough space is available."
 msgstr "हेर्नका लागि फाइल उद्धरण गर्दै"
 
-#: kerfuffle/cliinterface.cpp:355
+#: kerfuffle/cliinterface.cpp:379
 #, kde-format
 msgid ""
 "Extraction failed. Make sure you provided the correct password and that "
 "enough space is available."
 msgstr ""
 
-#: kerfuffle/cliinterface.cpp:366 kerfuffle/cliinterface.cpp:489
+#: kerfuffle/cliinterface.cpp:390 kerfuffle/cliinterface.cpp:513
 #, fuzzy, kde-format
 #| msgid "Could not create the folder %1"
 msgctxt "@info"
@@ -678,26 +678,26 @@ msgid_plural "Could not move the extracted files to the destination directory."
 msgstr[0] "फोल्डर %1 सिर्जना गर्न सकेन"
 msgstr[1] "फोल्डर %1 सिर्जना गर्न सकेन"
 
-#: kerfuffle/cliinterface.cpp:844
+#: kerfuffle/cliinterface.cpp:868
 #, fuzzy, kde-format
 #| msgid "Extracting file to view"
 msgctxt "@info"
 msgid "Extraction failed because the disk is full."
 msgstr "हेर्नका लागि फाइल उद्धरण गर्दै"
 
-#: kerfuffle/cliinterface.cpp:851 plugins/cliarjplugin/cliplugin.cpp:146
+#: kerfuffle/cliinterface.cpp:875 plugins/cliarjplugin/cliplugin.cpp:146
 #, fuzzy, kde-format
 #| msgid "Extracting file to view"
 msgctxt "@info"
 msgid "Extraction failed: Incorrect password"
 msgstr "हेर्नका लागि फाइल उद्धरण गर्दै"
 
-#: kerfuffle/cliinterface.cpp:885
+#: kerfuffle/cliinterface.cpp:909
 #, kde-format
 msgid "Incorrect password."
 msgstr ""
 
-#: kerfuffle/cliinterface.cpp:907
+#: kerfuffle/cliinterface.cpp:931
 #, kde-format
 msgid "Ark does not currently support testing this archive."
 msgstr ""
@@ -2260,150 +2260,158 @@ msgctxt "@info"
 msgid "Archive corrupted or insufficient permissions."
 msgstr ""
 
-#: plugins/libarchive/readwritelibarchiveplugin.cpp:218
+#: plugins/libarchive/readwritelibarchiveplugin.cpp:214
 #, fuzzy, kde-format
 #| msgid "Folder to extract to"
 msgctxt "@info"
 msgid "Failed to create a temporary file for writing data."
 msgstr "उद्धरणका लागि फोल्डर"
 
-#: plugins/libarchive/readwritelibarchiveplugin.cpp:224
+#: plugins/libarchive/readwritelibarchiveplugin.cpp:220
 #, fuzzy, kde-format
 #| msgid "The archive %1 does not exist."
 msgid "The archive writer could not be initialized."
 msgstr "सङ्ग्रह %1 अवस्थित हुँदैन ।"
 
-#: plugins/libarchive/readwritelibarchiveplugin.cpp:241
+#: plugins/libarchive/readwritelibarchiveplugin.cpp:237
 #, fuzzy, kde-format
 #| msgid "An error occurred while adding the files to the archive."
 msgctxt "@info"
 msgid "Could not open the archive for writing entries."
 msgstr "सङ्ग्रहमा फाइल थप्दा त्रुटि देखापर्यो ।"
 
-#: plugins/libarchive/readwritelibarchiveplugin.cpp:288
+#: plugins/libarchive/readwritelibarchiveplugin.cpp:284
 #, kde-format
 msgid "The compression type '%1' is not supported by Ark."
 msgstr ""
 
-#: plugins/libarchive/readwritelibarchiveplugin.cpp:295
-#: plugins/libarchive/readwritelibarchiveplugin.cpp:365
-#: plugins/libarchive/readwritelibarchiveplugin.cpp:377
+#: plugins/libarchive/readwritelibarchiveplugin.cpp:291
+#: plugins/libarchive/readwritelibarchiveplugin.cpp:361
+#: plugins/libarchive/readwritelibarchiveplugin.cpp:373
 #, fuzzy, kde-format
 #| msgid "An error occurred while adding the files to the archive."
 msgctxt "@info"
 msgid "Could not set the compression method."
 msgstr "सङ्ग्रहमा फाइल थप्दा त्रुटि देखापर्यो ।"
 
-#: plugins/libarchive/readwritelibarchiveplugin.cpp:400
+#: plugins/libarchive/readwritelibarchiveplugin.cpp:396
 #, fuzzy, kde-format
 #| msgid "An error occurred while adding the files to the archive."
 msgctxt "@info"
 msgid "Could not set the compression level."
 msgstr "सङ्ग्रहमा फाइल थप्दा त्रुटि देखापर्यो ।"
 
-#: plugins/libarchive/readwritelibarchiveplugin.cpp:517
+#: plugins/libarchive/readwritelibarchiveplugin.cpp:420
+#, fuzzy, kde-format
+#| msgid "An error occurred while adding the files to the archive."
+msgctxt "@info"
+msgid "Failed to write archive."
+msgstr "सङ्ग्रहमा फाइल थप्दा त्रुटि देखापर्यो ।"
+
+#: plugins/libarchive/readwritelibarchiveplugin.cpp:521
 #, kde-format
 msgctxt "@info"
 msgid "Could not compress entry, operation aborted."
 msgstr ""
 
-#: plugins/libarchive/readwritelibarchiveplugin.cpp:560
+#: plugins/libarchive/readwritelibarchiveplugin.cpp:568
 #, fuzzy, kde-format
 #| msgid "An error occurred while adding the files to the archive."
 msgctxt "@info Error in a message box"
 msgid "Could not compress entry."
 msgstr "सङ्ग्रहमा फाइल थप्दा त्रुटि देखापर्यो ।"
 
-#: plugins/libzipplugin/libzipplugin.cpp:199
-#: plugins/libzipplugin/libzipplugin.cpp:422
-#: plugins/libzipplugin/libzipplugin.cpp:721
-#: plugins/libzipplugin/libzipplugin.cpp:771
-#: plugins/libzipplugin/libzipplugin.cpp:1176
-#: plugins/libzipplugin/libzipplugin.cpp:1232
+#: plugins/libzipplugin/libzipplugin.cpp:210
+#: plugins/libzipplugin/libzipplugin.cpp:433
+#: plugins/libzipplugin/libzipplugin.cpp:736
+#: plugins/libzipplugin/libzipplugin.cpp:786
+#: plugins/libzipplugin/libzipplugin.cpp:1206
+#: plugins/libzipplugin/libzipplugin.cpp:1262
 #, kde-kuit-format
 msgid "Failed to open archive: %1"
 msgstr ""
 
-#: plugins/libzipplugin/libzipplugin.cpp:477
-#: plugins/libzipplugin/libzipplugin.cpp:755
-#: plugins/libzipplugin/libzipplugin.cpp:787
-#: plugins/libzipplugin/libzipplugin.cpp:1212
-#: plugins/libzipplugin/libzipplugin.cpp:1303
+#: plugins/libzipplugin/libzipplugin.cpp:488
+#: plugins/libzipplugin/libzipplugin.cpp:770
+#: plugins/libzipplugin/libzipplugin.cpp:802
+#: plugins/libzipplugin/libzipplugin.cpp:1242
+#: plugins/libzipplugin/libzipplugin.cpp:1333
 #, fuzzy, kde-kuit-format
 #| msgid "An error occurred while adding the files to the archive."
 msgid "Failed to write archive."
 msgstr "सङ्ग्रहमा फाइल थप्दा त्रुटि देखापर्यो ।"
 
-#: plugins/libzipplugin/libzipplugin.cpp:531
-#: plugins/libzipplugin/libzipplugin.cpp:1270
+#: plugins/libzipplugin/libzipplugin.cpp:533
+#: plugins/libzipplugin/libzipplugin.cpp:546
+#: plugins/libzipplugin/libzipplugin.cpp:1300
 #, kde-kuit-format
 msgid "Failed to add entry: %1"
 msgstr ""
 
-#: plugins/libzipplugin/libzipplugin.cpp:586
+#: plugins/libzipplugin/libzipplugin.cpp:601
 #, fuzzy, kde-kuit-format
 #| msgid "Folder to extract to"
 msgid "Failed to set compression options for entry: %1"
 msgstr "उद्धरणका लागि फोल्डर"
 
-#: plugins/libzipplugin/libzipplugin.cpp:691
-#: plugins/libzipplugin/libzipplugin.cpp:1110
-#: plugins/libzipplugin/libzipplugin.cpp:1279
+#: plugins/libzipplugin/libzipplugin.cpp:706
+#: plugins/libzipplugin/libzipplugin.cpp:1140
+#: plugins/libzipplugin/libzipplugin.cpp:1309
 #, fuzzy, kde-kuit-format
 #| msgid "Folder to extract to"
 msgid "Failed to read metadata for entry: %1"
 msgstr "उद्धरणका लागि फोल्डर"
 
-#: plugins/libzipplugin/libzipplugin.cpp:736
-#: plugins/libzipplugin/libzipplugin.cpp:741
+#: plugins/libzipplugin/libzipplugin.cpp:751
+#: plugins/libzipplugin/libzipplugin.cpp:756
 #, kde-kuit-format
 msgid "Failed to delete entry: %1"
 msgstr ""
 
-#: plugins/libzipplugin/libzipplugin.cpp:986
+#: plugins/libzipplugin/libzipplugin.cpp:1016
 #, kde-kuit-format
 msgid "Failed to create directory: %1"
 msgstr ""
 
-#: plugins/libzipplugin/libzipplugin.cpp:997
+#: plugins/libzipplugin/libzipplugin.cpp:1027
 #, fuzzy, kde-kuit-format
 #| msgid "Folder to extract to"
 msgid "Failed to locate entry: %1"
 msgstr "उद्धरणका लागि फोल्डर"
 
-#: plugins/libzipplugin/libzipplugin.cpp:1070
+#: plugins/libzipplugin/libzipplugin.cpp:1100
 #, kde-kuit-format
 msgid "Failed to open '%1':<nl/>%2"
 msgstr ""
 
-#: plugins/libzipplugin/libzipplugin.cpp:1078
+#: plugins/libzipplugin/libzipplugin.cpp:1108
 #, fuzzy, kde-kuit-format
 #| msgid "Folder to extract to"
 msgid "Failed to open file for writing: %1"
 msgstr "उद्धरणका लागि फोल्डर"
 
-#: plugins/libzipplugin/libzipplugin.cpp:1091
+#: plugins/libzipplugin/libzipplugin.cpp:1121
 #, kde-kuit-format
 msgid "Failed to read data for entry: %1"
 msgstr ""
 
-#: plugins/libzipplugin/libzipplugin.cpp:1096
+#: plugins/libzipplugin/libzipplugin.cpp:1126
 #, kde-kuit-format
 msgid "Failed to write data for entry: %1"
 msgstr ""
 
-#: plugins/libzipplugin/libzipplugin.cpp:1191
-#: plugins/libzipplugin/libzipplugin.cpp:1197
+#: plugins/libzipplugin/libzipplugin.cpp:1221
+#: plugins/libzipplugin/libzipplugin.cpp:1227
 #, kde-kuit-format
 msgid "Failed to move entry: %1"
 msgstr ""
 
-#: plugins/libzipplugin/libzipplugin.cpp:1256
+#: plugins/libzipplugin/libzipplugin.cpp:1286
 #, kde-kuit-format
 msgid "Failed to copy entry: %1"
 msgstr ""
 
-#: plugins/libzipplugin/libzipplugin.cpp:1286
+#: plugins/libzipplugin/libzipplugin.cpp:1316
 #, fuzzy, kde-kuit-format
 #| msgid "Folder to extract to"
 msgid "Failed to set metadata for entry: %1"
