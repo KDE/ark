@@ -198,7 +198,7 @@
 ></term>
 <listitem
 ><para
->Çıkarma dizinini varsayılan olarak <replaceable
+>Çıkarma dizinini öntanımlı olarak <replaceable
 >dizin</replaceable
 >’e ayarla. Geçirilmezse geçerli yol kullanılır.</para>
 </listitem>
