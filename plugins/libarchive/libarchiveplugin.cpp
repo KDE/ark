@@ -327,7 +327,7 @@ bool LibarchivePlugin::extractFiles(const QList<Archive::Entry *> &files, const 
         m_extractionTotalSize = 0;
         remainingFiles.reserve(files.size());
         for (const auto file : files) {
-            auto &pending = remainingFiles[file->fullPath()];
+            auto &pending = remainingFiles[file->fullPath(NoTrailingSlash)];
             if (!pending.first) {
                 pending.first = file;
             }

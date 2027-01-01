@@ -129,6 +129,25 @@ void ExtractTest::testExtraction_data()
              dragAndDropOptions,
              2);
 
+    // A selected folder is extracted even when it is empty.
+    archivePath = QFINDTESTDATA("data/empty_folders.tar.gz");
+    setupRow("extract a selected empty folder from a tar.gz, preserve paths",
+             archivePath,
+             QList<Archive::Entry *>{
+                 new Archive::Entry(this, QStringLiteral("A/B/C/"), QString()),
+             },
+             optionsPreservePaths,
+             3);
+
+    archivePath = QFINDTESTDATA("data/empty_folders.tar.gz");
+    setupRow("extract a selected empty folder from a tar.gz, drag-and-drop",
+             archivePath,
+             QList<Archive::Entry *>{
+                 new Archive::Entry(this, QStringLiteral("A/B/C/"), QStringLiteral("A/B/")),
+             },
+             dragAndDropOptions,
+             1);
+
     archivePath = QFINDTESTDATA("data/one_toplevel_folder.zip");
     setupRow("extract the whole one_toplevel_folder.zip", archivePath, QList<Archive::Entry *>(), optionsPreservePaths, 9);
 
