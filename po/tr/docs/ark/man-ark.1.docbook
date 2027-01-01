@@ -97,7 +97,7 @@
 ><option
 >-f</option
 > <replaceable
-> sonek</replaceable
+> son ek</replaceable
 ></group
 > <group choice="opt"
 ><option
@@ -248,13 +248,13 @@
 <term
 ><option
 >-f, --autofilename <replaceable
->sonek</replaceable
+>son ek</replaceable
 ></option
 ></term>
 <listitem>
 <para
 >Bir <replaceable
->sonek</replaceable
+>son ek</replaceable
 > kullanarak kendiliğinden bir dosya adı seç (örneğin, rar, tar.gz, zip veya desteklenen diğer dosya türleri).</para>
 </listitem>
 </varlistentry>
