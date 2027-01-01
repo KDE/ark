@@ -15,6 +15,7 @@
 
 #include <QDirIterator>
 #include <QMap>
+#include <QSet>
 #include <QThread>
 
 #include <archive_entry.h>
@@ -432,6 +433,7 @@ bool ReadWriteLibarchivePlugin::processOldEntries(uint &entriesCounter, Operatio
 
     // Create a map that contains old path as key and new path as value.
     QMap<QString, QString> pathMap;
+    QSet<QString> pathsToSkip;
     if (mode == Move || mode == Copy) {
         m_filesPaths.sort();
         QStringList resultList = entryPathsFromDestination(m_filesPaths, m_destination, m_entriesWithoutChildren);
@@ -440,6 +442,8 @@ bool ReadWriteLibarchivePlugin::processOldEntries(uint &entriesCounter, Operatio
         for (int i = 0; i < listSize; ++i) {
             pathMap.insert(m_filesPaths.at(i), resultList.at(i));
         }
+    } else {
+        pathsToSkip = QSet<QString>(m_filesPaths.cbegin(), m_filesPaths.cend());
     }
 
     struct archive_entry *entry;
@@ -465,7 +469,7 @@ bool ReadWriteLibarchivePlugin::processOldEntries(uint &entriesCounter, Operatio
                 archive_entry_set_pathname(entry, newPathname.toUtf8().constData());
                 emitEntryFromArchiveEntry(entry);
             }
-        } else if (m_filesPaths.contains(file)) {
+        } else if (pathsToSkip.contains(file)) {
             archive_read_data_skip(m_archiveReader.data());
             switch (mode) {
             case Delete:

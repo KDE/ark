@@ -117,6 +117,18 @@ void ExtractTest::testExtraction_data()
              dragAndDropOptions,
              2);
 
+    // The first selection of a repeated path determines its drag-and-drop root.
+    // Using the second root would also create aDir in the destination.
+    setupRow("extract repeated tar paths with different roots",
+             archivePath,
+             QList<Archive::Entry *>{
+                 new Archive::Entry(this, QStringLiteral("c.txt"), QString()),
+                 new Archive::Entry(this, QStringLiteral("aDir/b.txt"), QStringLiteral("aDir/")),
+                 new Archive::Entry(this, QStringLiteral("aDir/b.txt"), QString()),
+             },
+             dragAndDropOptions,
+             2);
+
     archivePath = QFINDTESTDATA("data/one_toplevel_folder.zip");
     setupRow("extract the whole one_toplevel_folder.zip", archivePath, QList<Archive::Entry *>(), optionsPreservePaths, 9);
 

@@ -16,6 +16,7 @@
 
 #include <QDir>
 #include <QFileInfo>
+#include <QHash>
 #include <QMimeDatabase>
 #include <QThread>
 
@@ -307,10 +308,13 @@ bool LibarchivePlugin::extractFiles(const QList<Archive::Entry *> &files, const 
     int extractedEntriesCount = 0;
     int progressEntryCount = 0;
     struct archive_entry *entry;
-    // To avoid traversing the entire archive when extracting a limited set of
-    // entries, we maintain a list of remaining entries and stop when it's empty.
-    const QStringList fullPaths = entryFullPaths(files);
-    QStringList remainingFiles = entryFullPaths(files);
+    // Keep the first matching entry for its root node, but consume only one
+    // occurrence at a time when the selection contains repeated paths.
+    struct PendingEntry {
+        const Archive::Entry *first = nullptr;
+        qsizetype count = 0;
+    };
+    QHash<QString, PendingEntry> remainingFiles;
 
     // Report progress as the fraction of the uncompressed size of the extracted entries that has been
     // written, if that size is known. Otherwise (e.g. single-file .xz, whose entry has no known size),
@@ -321,7 +325,13 @@ bool LibarchivePlugin::extractFiles(const QList<Archive::Entry *> &files, const 
         m_extractionTotalSize = static_cast<qulonglong>(m_extractedFilesSize);
     } else {
         m_extractionTotalSize = 0;
+        remainingFiles.reserve(files.size());
         for (const auto file : files) {
+            auto &pending = remainingFiles[file->fullPath()];
+            if (!pending.first) {
+                pending.first = file;
+            }
+            ++pending.count;
             if (!file->isDir()) {
                 m_extractionTotalSize += file->isSparse() ? file->sparseSize() : file->size();
             }
@@ -350,7 +360,7 @@ bool LibarchivePlugin::extractFiles(const QList<Archive::Entry *> &files, const 
         }
 
         bool renamed = false;
-        int index = -1;
+        auto selected = remainingFiles.end();
 
         // Retry with renamed entry, fire an overwrite query again
         // if the new entry also exists.
@@ -403,11 +413,11 @@ bool LibarchivePlugin::extractFiles(const QList<Archive::Entry *> &files, const 
             entryName.chop(1);
         }
 
-        // Keep the original match across a rename.
-        if (!extractAll && !renamed && remainingFiles.contains(entryName)) {
-            index = fullPaths.indexOf(entryName);
+        // Keep the original match across a rename or removal of the drag-and-drop root.
+        if (!extractAll && !renamed) {
+            selected = remainingFiles.find(entryName);
         }
-        if (extractAll || index != -1) {
+        if (extractAll || selected != remainingFiles.end()) {
             // Make sure libarchive uses the same path as we expect, based on transformations and renames,
             qCDebug(ARK_LOG) << "setting path to " << entryName;
             archive_entry_copy_pathname(entry, QFile::encodeName(entryName).constData());
@@ -435,7 +445,7 @@ bool LibarchivePlugin::extractFiles(const QList<Archive::Entry *> &files, const 
 
                 // OR, if the file has a rootNode attached, remove it from file path.
             } else if (!extractAll && removeRootNode && !renamed) {
-                const QString &rootNode = files.at(index)->rootNode;
+                const QString &rootNode = selected->first->rootNode;
                 if (!rootNode.isEmpty()) {
                     const QString truncatedFilename(entryName.remove(entryName.indexOf(rootNode), rootNode.size()));
                     archive_entry_copy_pathname(entry, QFile::encodeName(truncatedFilename).constData());
@@ -582,8 +592,8 @@ bool LibarchivePlugin::extractFiles(const QList<Archive::Entry *> &files, const 
             }
 
             extractedEntriesCount++;
-            if (!extractAll) {
-                remainingFiles.removeOne(fullPaths.at(index));
+            if (!extractAll && --selected->count == 0) {
+                remainingFiles.erase(selected);
             }
         } else {
             // Archive entry not among selected files, skip it.
