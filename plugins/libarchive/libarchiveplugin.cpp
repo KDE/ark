@@ -307,7 +307,6 @@ bool LibarchivePlugin::extractFiles(const QList<Archive::Entry *> &files, const 
     int extractedEntriesCount = 0;
     int progressEntryCount = 0;
     struct archive_entry *entry;
-    QString fileBeingRenamed;
     // To avoid traversing the entire archive when extracting a limited set of
     // entries, we maintain a list of remaining entries and stop when it's empty.
     const QStringList fullPaths = entryFullPaths(files);
@@ -350,7 +349,7 @@ bool LibarchivePlugin::extractFiles(const QList<Archive::Entry *> &files, const 
             break;
         }
 
-        fileBeingRenamed.clear();
+        bool renamed = false;
         int index = -1;
 
         // Retry with renamed entry, fire an overwrite query again
@@ -404,17 +403,11 @@ bool LibarchivePlugin::extractFiles(const QList<Archive::Entry *> &files, const 
             entryName.chop(1);
         }
 
-        // Should the entry be extracted?
-        if (extractAll || remainingFiles.contains(entryName) || entryName == fileBeingRenamed) {
-            // Find the index of entry.
-            if (entryName != fileBeingRenamed) {
-                index = fullPaths.indexOf(entryName);
-            }
-            if (!extractAll && index == -1) {
-                // If entry is not found in files, skip entry.
-                continue;
-            }
-
+        // Keep the original match across a rename.
+        if (!extractAll && !renamed && remainingFiles.contains(entryName)) {
+            index = fullPaths.indexOf(entryName);
+        }
+        if (extractAll || index != -1) {
             // Make sure libarchive uses the same path as we expect, based on transformations and renames,
             qCDebug(ARK_LOG) << "setting path to " << entryName;
             archive_entry_copy_pathname(entry, QFile::encodeName(entryName).constData());
@@ -422,7 +415,7 @@ bool LibarchivePlugin::extractFiles(const QList<Archive::Entry *> &files, const 
             // written from the archive.
             QFileInfo entryFI(entryName);
 
-            if (isSingleFile && fileBeingRenamed.isEmpty()) {
+            if (isSingleFile && !renamed) {
                 // Rename extracted file from libarchive-internal "data" name to the archive uncompressed name.
                 const QString uncompressedName = uncompressedFileName();
                 qCDebug(ARK_LOG) << "going to rename libarchive-internal 'data' filename to:" << uncompressedName;
@@ -441,7 +434,7 @@ bool LibarchivePlugin::extractFiles(const QList<Archive::Entry *> &files, const 
                 entryFI = QFileInfo(fileWithoutPath);
 
                 // OR, if the file has a rootNode attached, remove it from file path.
-            } else if (!extractAll && removeRootNode && entryName != fileBeingRenamed) {
+            } else if (!extractAll && removeRootNode && !renamed) {
                 const QString &rootNode = files.at(index)->rootNode;
                 if (!rootNode.isEmpty()) {
                     const QString truncatedFilename(entryName.remove(entryName.indexOf(rootNode), rootNode.size()));
@@ -479,8 +472,10 @@ bool LibarchivePlugin::extractFiles(const QList<Archive::Entry *> &files, const 
                         skipAll = true;
                         continue;
                     } else if (query.responseRename()) {
-                        const QString newName(query.newFilename());
-                        fileBeingRenamed = newName;
+                        // The rename dialog returns an absolute path but keeps the directory.
+                        // Use the new filename in the output directory already chosen.
+                        const QString newName = entryFI.dir().filePath(QFileInfo(query.newFilename()).fileName());
+                        renamed = true;
                         archive_entry_copy_pathname(entry, QFile::encodeName(newName).constData());
                         goto retry;
                     } else if (query.responseOverwriteAll()) {
@@ -587,7 +582,9 @@ bool LibarchivePlugin::extractFiles(const QList<Archive::Entry *> &files, const 
             }
 
             extractedEntriesCount++;
-            remainingFiles.removeOne(entryName);
+            if (!extractAll) {
+                remainingFiles.removeOne(fullPaths.at(index));
+            }
         } else {
             // Archive entry not among selected files, skip it.
             archive_read_data_skip(m_archiveReader.data());

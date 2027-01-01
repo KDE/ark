@@ -70,6 +70,7 @@ public:
     bool responseSkip();
     bool responseAutoSkip();
     QString newFilename();
+    void setResponse(const QVariant &response, const QString &newFilename);
 
     void setArchiveFileName(const QString &fileName);
     void setArchiveMimeType(const QString &mimeType);

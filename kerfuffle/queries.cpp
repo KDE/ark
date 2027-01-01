@@ -88,9 +88,7 @@ void OverwriteQuery::execute()
     QPointer<KIO::RenameDialog> dialog = new KIO::RenameDialog(nullptr, i18nc("@title:window", "File Already Exists"), sourceUrl, destUrl, options);
     dialog.data()->exec();
 
-    m_data[QStringLiteral("newFilename")] = dialog.data()->newDestUrl().toDisplayString(QUrl::PreferLocalFile);
-
-    setResponse(dialog.data()->result());
+    setResponse(dialog.data()->result(), dialog.data()->newDestUrl().toDisplayString(QUrl::PreferLocalFile));
 
     delete dialog.data();
 
@@ -128,6 +126,12 @@ bool OverwriteQuery::responseAutoSkip()
 QString OverwriteQuery::newFilename()
 {
     return m_data.value(QStringLiteral("newFilename")).toString();
+}
+
+void OverwriteQuery::setResponse(const QVariant &response, const QString &newFilename)
+{
+    m_data[QStringLiteral("newFilename")] = newFilename;
+    Query::setResponse(response);
 }
 
 void OverwriteQuery::setArchiveFileName(const QString &fileName)

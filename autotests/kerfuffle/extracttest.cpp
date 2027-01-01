@@ -12,11 +12,16 @@
 #include "testhelper.h"
 
 #include <KIO/Global>
+#include <KIO/JobUiDelegateExtension>
+#include <KPluginFactory>
 
 #include <QDirIterator>
+#include <QFile>
 #include <QMimeDatabase>
 #include <QStandardPaths>
 #include <QTest>
+
+#include <memory>
 #if defined(Q_OS_FREEBSD) || defined(Q_OS_LINUX)
 #include <sys/stat.h>
 #endif
@@ -31,6 +36,8 @@ private Q_SLOTS:
     void initTestCase();
     void testExtraction_data();
     void testExtraction();
+    void testRename_data();
+    void testRename();
     void testPreservePermissions_data();
     void testPreservePermissions();
 
@@ -495,6 +502,86 @@ void ExtractTest::testExtraction()
     loadJob->deleteLater();
     extractionJob->deleteLater();
     archive->deleteLater();
+}
+
+void ExtractTest::testRename_data()
+{
+    QTest::addColumn<bool>("extractAll");
+    QTest::addColumn<ExtractionOptions>("options");
+    QTest::addColumn<QString>("outputDirectory");
+
+    ExtractionOptions preservePaths;
+    ExtractionOptions noPaths;
+    noPaths.setPreservePaths(false);
+    ExtractionOptions dragAndDrop;
+    dragAndDrop.setDragAndDropEnabled(true);
+
+    QTest::newRow("all entries") << true << preservePaths << QStringLiteral("aDir");
+    QTest::newRow("selected entries") << false << preservePaths << QStringLiteral("aDir");
+    QTest::newRow("without paths") << false << noPaths << QString();
+    QTest::newRow("drag-and-drop") << false << dragAndDrop << QString();
+}
+
+void ExtractTest::testRename()
+{
+    QFETCH(bool, extractAll);
+    QFETCH(ExtractionOptions, options);
+    QFETCH(QString, outputDirectory);
+
+    // Exercise libarchive itself and answer its queries synchronously, without a dialog.
+    const QString archivePath = QFINDTESTDATA("data/simplearchive.tar.gz");
+    auto plugin = m_pluginManager.pluginById(QStringLiteral("kerfuffle_libarchive"));
+    QVERIFY(plugin);
+    const auto metadata = plugin->metaData();
+    std::unique_ptr<ReadOnlyArchiveInterface> iface(
+        KPluginFactory::instantiatePlugin<ReadOnlyArchiveInterface>(metadata, nullptr, {archivePath, QVariant::fromValue(metadata)}).plugin);
+    QVERIFY(iface);
+    QVERIFY(iface->list());
+
+    QTemporaryDir destDir;
+    QVERIFY(destDir.isValid());
+    const QDir output(destDir.filePath(outputDirectory));
+    QVERIFY(QDir().mkpath(output.path()));
+
+    QFile original(output.filePath(QStringLiteral("b.txt")));
+    QFile firstRename(output.filePath(QStringLiteral("renamed.txt")));
+    for (QFile *file : {&original, &firstRename}) {
+        QVERIFY(file->open(QIODevice::WriteOnly));
+        QCOMPARE(file->write("keep"), 4);
+        file->close();
+    }
+    QFile finalRename(output.filePath(QStringLiteral("renamed-again.txt")));
+
+    int prompts = 0;
+    connect(iface.get(), &ReadOnlyArchiveInterface::userQuery, this, [&](Query *query) {
+        auto overwrite = dynamic_cast<OverwriteQuery *>(query);
+        if (!overwrite) {
+            qFatal("Unexpected extraction query");
+        }
+        ++prompts;
+        if (prompts <= 2) {
+            overwrite->setResponse(int(KIO::Result_Rename), prompts == 1 ? firstRename.fileName() : finalRename.fileName());
+        } else {
+            overwrite->setResponse(int(KIO::Result_Cancel), QString());
+        }
+    });
+
+    Archive::Entry first(nullptr, QStringLiteral("aDir/b.txt"), QStringLiteral("aDir/"));
+    Archive::Entry last(nullptr, QStringLiteral("c.txt"), QString());
+    const QList<Archive::Entry *> entries = extractAll ? QList<Archive::Entry *>{} : QList<Archive::Entry *>{&first, &last};
+    QVERIFY(iface->extractFiles(entries, destDir.path(), options));
+    QCOMPARE(QDir::currentPath(), m_expectedWorkingDir);
+
+    QVERIFY(finalRename.open(QIODevice::ReadOnly));
+    QCOMPARE(finalRename.readAll(), QByteArray("ark\n"));
+    QCOMPARE(prompts, 2);
+    for (QFile *file : {&original, &firstRename}) {
+        QVERIFY(file->open(QIODevice::ReadOnly));
+        QCOMPARE(file->readAll(), QByteArray("keep"));
+    }
+    QFile lastFile(destDir.filePath(QStringLiteral("c.txt")));
+    QVERIFY(lastFile.open(QIODevice::ReadOnly));
+    QCOMPARE(lastFile.readAll(), QByteArray("ark\n"));
 }
 
 void ExtractTest::testPreservePermissions_data()
