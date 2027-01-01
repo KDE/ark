@@ -2162,11 +2162,10 @@ msgid "Could not set the compression level."
 msgstr "无法设置该压缩级别。"
 
 #: plugins/libarchive/readwritelibarchiveplugin.cpp:420
-#, fuzzy, kde-format
-#| msgid "Failed to write archive."
+#, kde-format
 msgctxt "@info"
 msgid "Failed to write archive."
-msgstr "无法写入压缩文件。"
+msgstr ""
 
 #: plugins/libarchive/readwritelibarchiveplugin.cpp:521
 #, kde-format

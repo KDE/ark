@@ -10,21 +10,21 @@
 # Rinse de Vries <rinsedevries@kde.nl>, 2004, 2005, 2007, 2008, 2009.
 # Bram Schoenmakers <bramschoenmakers@kde.nl>, 2004, 2006.
 # Kristof Bal <kristof.bal@gmail.com>, 2008, 2009.
-# SPDX-FileCopyrightText: 2008, 2009, 2023, 2024, 2025, 2026 Freek de Kruijf <f.de.kruijf@hetnet.nl>
+# SPDX-FileCopyrightText: 2008-2009, 2023-2026 Freek de Kruijf <f.de.kruijf@hetnet.nl>
 # SPDX-FileCopyrightText: 2009-2012, 2014-2023, 2026 Freek de Kruijf <freekdekruijf@kde.nl>
 msgid ""
 msgstr ""
 "Project-Id-Version: ark\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-31 01:04+0000\n"
-"PO-Revision-Date: 2026-12-10 15:28+0100\n"
-"Last-Translator: freek <freekdekruijf@kde.nl>\n"
+"PO-Revision-Date: 2026-12-31 16:39+0100\n"
+"Last-Translator: Freek de Kruijf <freekdekruijf@kde.nl>\n"
 "Language-Team: \n"
 "Language: nl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Lokalize 26.04.1\n"
+"X-Generator: Lokalize 26.12.0\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 
 #, kde-format
@@ -2282,11 +2282,10 @@ msgid "Could not set the compression level."
 msgstr "Kon het compressieniveau niet instellen."
 
 #: plugins/libarchive/readwritelibarchiveplugin.cpp:420
-#, fuzzy, kde-format
-#| msgid "Failed to write archive."
+#, kde-format
 msgctxt "@info"
 msgid "Failed to write archive."
-msgstr "In archief scrijven is mislukt."
+msgstr "In archief schrijven is mislukt."
 
 #: plugins/libarchive/readwritelibarchiveplugin.cpp:521
 #, kde-format
