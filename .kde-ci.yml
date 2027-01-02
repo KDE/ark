@@ -27,3 +27,4 @@ Dependencies:
 Options:
  require-passing-tests-on: ['Linux', 'FreeBSD', 'Windows']
  clang-format-versions: [18]
+ enable-ubsan: true

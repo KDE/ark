@@ -30,6 +30,7 @@ AddToArchive::AddToArchive(QObject *parent)
     : KJob(parent)
     , m_changeToFirstPath(false)
     , m_enableHeaderEncryption(false)
+    , m_immediateProgressReporting(false)
 {
 }
 
