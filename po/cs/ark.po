@@ -5,14 +5,14 @@
 # David Kolibac <david@kolibac.cz>, 2010.
 # Tomáš Chvátal <tomas.chvatal@gmail.com>, 2012.
 # SPDX-FileCopyrightText: 2021, 2022, 2023, 2024 Vit Pelcak <vit@pelcak.org>
-# SPDX-FileCopyrightText: 2026 Libor Filípek <libor.filipek@gmail.com>
+# SPDX-FileCopyrightText: 2026-2027 Libor Filípek <libor.filipek@gmail.com>
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: ark\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-31 01:04+0000\n"
-"PO-Revision-Date: 2026-12-09 16:54+0100\n"
+"POT-Creation-Date: 2027-01-02 01:03+0000\n"
+"PO-Revision-Date: 2027-01-01 12:57+0100\n"
 "Last-Translator: Libor Filípek <libor.filipek@gmail.com>\n"
 "Language-Team: Czech <kde-i18n-doc@kde.org>\n"
 "Language: cs\n"
@@ -20,17 +20,17 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
-"X-Generator: Lokalize 26.08.3\n"
+"X-Generator: Lokalize 26.12.0\n"
 
 #, kde-format
 msgctxt "NAME OF TRANSLATORS"
 msgid "Your names"
-msgstr "Vít Pelčák,David Kolibáč"
+msgstr "Vít Pelčák,David Kolibáč,Libor Filípek"
 
 #, kde-format
 msgctxt "EMAIL OF TRANSLATORS"
 msgid "Your emails"
-msgstr "vit@pelcak.org,david@kolibac.cz"
+msgstr "vit@pelcak.org,david@kolibac.cz,libor.filipek@gmail.com"
 
 #. i18n: ectx: Menu (archive)
 #: app/arkui.rc:5
@@ -2045,18 +2045,18 @@ msgstr ""
 "Archiv <filename>%1</filename> už neexistuje, takže nemohl být zkopírován do "
 "zvoleného umístění."
 
-#: plugins/cli7zplugin/cliplugin.cpp:180
+#: plugins/cli7zplugin/cliplugin.cpp:184
 #: plugins/cliunarchiverplugin/cliplugin.cpp:92
 #, kde-format
 msgid "Listing the archive failed."
 msgstr "Zobrazení obsahu archivu selhalo."
 
-#: plugins/cli7zplugin/cliplugin.cpp:352
+#: plugins/cli7zplugin/cliplugin.cpp:356
 #, kde-format
 msgid "Extraction failed due to an unknown error."
 msgstr "Rozbalení selhalo kvůli neznáme chybě."
 
-#: plugins/cli7zplugin/cliplugin.cpp:359 plugins/clizipplugin/cliplugin.cpp:192
+#: plugins/cli7zplugin/cliplugin.cpp:363 plugins/clizipplugin/cliplugin.cpp:192
 #, kde-format
 msgid ""
 "Extraction failed due to one or more corrupt files. Any extracted files may "
@@ -2065,7 +2065,7 @@ msgstr ""
 "Rozbalení selhalo kvůli jednomu nebo více poškozeným souborům. Všechny "
 "rozbalené soubory mohou být poškozené."
 
-#: plugins/cli7zplugin/cliplugin.cpp:369
+#: plugins/cli7zplugin/cliplugin.cpp:373
 #, kde-format
 msgid ""
 "Delete operation failed. Try upgrading 7z or disabling the 7z plugin in the "
@@ -2234,8 +2234,7 @@ msgid "Could not set the compression level."
 msgstr "Nelze nastavit úroveň komprese."
 
 #: plugins/libarchive/readwritelibarchiveplugin.cpp:420
-#, fuzzy, kde-format
-#| msgid "Failed to write archive."
+#, kde-format
 msgctxt "@info"
 msgid "Failed to write archive."
 msgstr "Zápis archivu selhal."

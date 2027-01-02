@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ark\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-31 01:04+0000\n"
+"POT-Creation-Date: 2027-01-02 01:03+0000\n"
 "PO-Revision-Date: 2026-02-04 00:38+0100\n"
 "Last-Translator: Shinjo Park <kde@peremen.name>\n"
 "Language-Team: Korean <kde-kr@kde.org>\n"
@@ -2013,18 +2013,18 @@ msgstr ""
 "압축 파일 <filename>%1</filename>을(를) 지정한 위치에 복사할 수 없습니다. 압"
 "축 파일이 더 이상 없습니다."
 
-#: plugins/cli7zplugin/cliplugin.cpp:180
+#: plugins/cli7zplugin/cliplugin.cpp:184
 #: plugins/cliunarchiverplugin/cliplugin.cpp:92
 #, kde-format
 msgid "Listing the archive failed."
 msgstr "압축 파일 목록을 불러올 수 없습니다."
 
-#: plugins/cli7zplugin/cliplugin.cpp:352
+#: plugins/cli7zplugin/cliplugin.cpp:356
 #, kde-format
 msgid "Extraction failed due to an unknown error."
 msgstr "알 수 없는 이유로 압축 풀기에 실패했습니다."
 
-#: plugins/cli7zplugin/cliplugin.cpp:359 plugins/clizipplugin/cliplugin.cpp:192
+#: plugins/cli7zplugin/cliplugin.cpp:363 plugins/clizipplugin/cliplugin.cpp:192
 #, kde-format
 msgid ""
 "Extraction failed due to one or more corrupt files. Any extracted files may "
@@ -2033,7 +2033,7 @@ msgstr ""
 "하나 이상의 잘못된 파일 때문에 압축을 풀 수 없습니다. 압축이 풀린 파일이 손상"
 "되었을 수도 있습니다."
 
-#: plugins/cli7zplugin/cliplugin.cpp:369
+#: plugins/cli7zplugin/cliplugin.cpp:373
 #, kde-format
 msgid ""
 "Delete operation failed. Try upgrading 7z or disabling the 7z plugin in the "

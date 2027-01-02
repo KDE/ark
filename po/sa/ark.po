@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ark\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-31 01:04+0000\n"
+"POT-Creation-Date: 2027-01-02 01:03+0000\n"
 "PO-Revision-Date: 2024-12-25 19:45+0530\n"
 "Last-Translator: kali <shreekantkalwar@gmail.com>\n"
 "Language-Team: Sanskrit <kde-i18n-doc@kde.org>\n"
@@ -2052,18 +2052,18 @@ msgstr ""
 "<filename>%1</filename> इति संग्रहः इतः परं नास्ति, अतः निर्दिष्टस्थाने प्रतिलिपिं कर्तुं "
 "न शक्यते ।"
 
-#: plugins/cli7zplugin/cliplugin.cpp:180
+#: plugins/cli7zplugin/cliplugin.cpp:184
 #: plugins/cliunarchiverplugin/cliplugin.cpp:92
 #, kde-format
 msgid "Listing the archive failed."
 msgstr "संग्रहस्य सूचीकरणं विफलम् अभवत् ।"
 
-#: plugins/cli7zplugin/cliplugin.cpp:352
+#: plugins/cli7zplugin/cliplugin.cpp:356
 #, kde-format
 msgid "Extraction failed due to an unknown error."
 msgstr "अज्ञातदोषस्य कारणेन निष्कर्षणं विफलम् अभवत् ।"
 
-#: plugins/cli7zplugin/cliplugin.cpp:359 plugins/clizipplugin/cliplugin.cpp:192
+#: plugins/cli7zplugin/cliplugin.cpp:363 plugins/clizipplugin/cliplugin.cpp:192
 #, kde-format
 msgid ""
 "Extraction failed due to one or more corrupt files. Any extracted files may "
@@ -2072,7 +2072,7 @@ msgstr ""
 "एकस्य वा अधिकस्य वा दूषितसञ्चिकायाः कारणेन निष्कासनं विफलम् । निष्कासितानि कानिचन "
 "सञ्चिकाः क्षतिग्रस्ताः भवितुम् अर्हन्ति ।"
 
-#: plugins/cli7zplugin/cliplugin.cpp:369
+#: plugins/cli7zplugin/cliplugin.cpp:373
 #, kde-format
 msgid ""
 "Delete operation failed. Try upgrading 7z or disabling the 7z plugin in the "

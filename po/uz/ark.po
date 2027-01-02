@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ark\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-31 01:04+0000\n"
+"POT-Creation-Date: 2027-01-02 01:03+0000\n"
 "PO-Revision-Date: 2026-11-21 20:08+0500\n"
 "Last-Translator: Mirzobek Idiyev <idiyevmh@gmail.com>\n"
 "Language-Team: Uzbek <kde-i18n-doc@kde.org>\n"
@@ -2049,18 +2049,18 @@ msgstr ""
 "<filename>%1</filename> arxivi endi mavjud emas, şuning uçun uni körsatilgan "
 "joyga nusxalab bölmaydi."
 
-#: plugins/cli7zplugin/cliplugin.cpp:180
+#: plugins/cli7zplugin/cliplugin.cpp:184
 #: plugins/cliunarchiverplugin/cliplugin.cpp:92
 #, kde-format
 msgid "Listing the archive failed."
 msgstr "Arxiv tarkibini röyxatlaş muvaffaqiyatsiz tugadi."
 
-#: plugins/cli7zplugin/cliplugin.cpp:352
+#: plugins/cli7zplugin/cliplugin.cpp:356
 #, kde-format
 msgid "Extraction failed due to an unknown error."
 msgstr "Nomaʼlum xatolik tufayli ajratib oliş muvaffaqiyatsiz tugadi."
 
-#: plugins/cli7zplugin/cliplugin.cpp:359 plugins/clizipplugin/cliplugin.cpp:192
+#: plugins/cli7zplugin/cliplugin.cpp:363 plugins/clizipplugin/cliplugin.cpp:192
 #, kde-format
 msgid ""
 "Extraction failed due to one or more corrupt files. Any extracted files may "
@@ -2069,7 +2069,7 @@ msgstr ""
 "Bir yoki bir neçta buzilgan fayllar tufayli ajratib oliş muvaffaqiyatsiz "
 "tugadi. Ajratib olingan fayllar şikastlangan bölişi mumkin."
 
-#: plugins/cli7zplugin/cliplugin.cpp:369
+#: plugins/cli7zplugin/cliplugin.cpp:373
 #, kde-format
 msgid ""
 "Delete operation failed. Try upgrading 7z or disabling the 7z plugin in the "

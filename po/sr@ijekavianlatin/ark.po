@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ark\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-31 01:04+0000\n"
+"POT-Creation-Date: 2027-01-02 01:03+0000\n"
 "PO-Revision-Date: 2026-12-11 18:18+0100\n"
 "Last-Translator: Nemanja Hiršl <nemhirsl@gmail.com>\n"
 "Language-Team: Serbian <kde-i18n-sr@kde.org>\n"
@@ -2111,18 +2111,18 @@ msgstr ""
 "Arhiva <filename>%1</filename> više ne postoji, pa ne može da se kopira na "
 "navedenu lokaciju."
 
-#: plugins/cli7zplugin/cliplugin.cpp:180
+#: plugins/cli7zplugin/cliplugin.cpp:184
 #: plugins/cliunarchiverplugin/cliplugin.cpp:92
 #, kde-format
 msgid "Listing the archive failed."
 msgstr "Listanje arhive propalo."
 
-#: plugins/cli7zplugin/cliplugin.cpp:352
+#: plugins/cli7zplugin/cliplugin.cpp:356
 #, kde-format
 msgid "Extraction failed due to an unknown error."
 msgstr "Raspakivanje propalo zbog nepoznate greške."
 
-#: plugins/cli7zplugin/cliplugin.cpp:359 plugins/clizipplugin/cliplugin.cpp:192
+#: plugins/cli7zplugin/cliplugin.cpp:363 plugins/clizipplugin/cliplugin.cpp:192
 #, kde-format
 msgid ""
 "Extraction failed due to one or more corrupt files. Any extracted files may "
@@ -2131,7 +2131,7 @@ msgstr ""
 "Raspakivanje propalo zbog jednog ili više iskvarenih fajlova. Bilo koji od "
 "raspakovanih fajlova može biti oštećen."
 
-#: plugins/cli7zplugin/cliplugin.cpp:369
+#: plugins/cli7zplugin/cliplugin.cpp:373
 #, kde-format
 msgid ""
 "Delete operation failed. Try upgrading 7z or disabling the 7z plugin in the "

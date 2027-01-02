@@ -18,8 +18,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ark\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-31 01:04+0000\n"
-"PO-Revision-Date: 2026-12-09 07:45+0200\n"
+"POT-Creation-Date: 2027-01-02 01:03+0000\n"
+"PO-Revision-Date: 2026-12-31 07:52+0200\n"
 "Last-Translator: Alexander Yavorsky <kekcuha@gmail.com>\n"
 "Language-Team: Basealt Translation Team\n"
 "Language: ru\n"
@@ -2082,18 +2082,18 @@ msgstr ""
 "Архив <filename>%1</filename> не может быть скопирован в указанное место. "
 "Архив больше не существует."
 
-#: plugins/cli7zplugin/cliplugin.cpp:180
+#: plugins/cli7zplugin/cliplugin.cpp:184
 #: plugins/cliunarchiverplugin/cliplugin.cpp:92
 #, kde-format
 msgid "Listing the archive failed."
 msgstr "Не удалось прочитать список объектов из архива."
 
-#: plugins/cli7zplugin/cliplugin.cpp:352
+#: plugins/cli7zplugin/cliplugin.cpp:356
 #, kde-format
 msgid "Extraction failed due to an unknown error."
 msgstr "Не удалось распаковать из-за неизвестной ошибки."
 
-#: plugins/cli7zplugin/cliplugin.cpp:359 plugins/clizipplugin/cliplugin.cpp:192
+#: plugins/cli7zplugin/cliplugin.cpp:363 plugins/clizipplugin/cliplugin.cpp:192
 #, kde-format
 msgid ""
 "Extraction failed due to one or more corrupt files. Any extracted files may "
@@ -2102,7 +2102,7 @@ msgstr ""
 "Не удалось распаковать из-за испорченных данных некоторых файлов. Любой из "
 "распакованных файлов может содержать неправильные данные."
 
-#: plugins/cli7zplugin/cliplugin.cpp:369
+#: plugins/cli7zplugin/cliplugin.cpp:373
 #, kde-format
 msgid ""
 "Delete operation failed. Try upgrading 7z or disabling the 7z plugin in the "
@@ -2275,8 +2275,7 @@ msgid "Could not set the compression level."
 msgstr "Не удалось задать степень сжатия."
 
 #: plugins/libarchive/readwritelibarchiveplugin.cpp:420
-#, fuzzy, kde-format
-#| msgid "Failed to write archive."
+#, kde-format
 msgctxt "@info"
 msgid "Failed to write archive."
 msgstr "Не удалось записать архив."

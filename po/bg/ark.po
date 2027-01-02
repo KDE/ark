@@ -4,13 +4,13 @@
 # Zlatko Popov <zlatkopopov@fsa-bg.org>, 2006, 2007, 2008.
 # Yasen Pramatarov <yasen@lindeas.com>, 2011, 2022.
 # Svetoslav Stefanov <svetlisashkov@yahoo.com>, 2014.
-# SPDX-FileCopyrightText: 2022-2026 Mincho Kondarev <mkondarev@yahoo.de>
+# SPDX-FileCopyrightText: 2022-2027 Mincho Kondarev <mkondarev@yahoo.de>
 msgid ""
 msgstr ""
 "Project-Id-Version: ark\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-31 01:04+0000\n"
-"PO-Revision-Date: 2026-12-09 15:38+0100\n"
+"POT-Creation-Date: 2027-01-02 01:03+0000\n"
+"PO-Revision-Date: 2027-01-01 12:17+0100\n"
 "Last-Translator: Mincho Kondarev <mkondarev@yahoo.de>\n"
 "Language-Team: Bulgarian <kde-i18n-doc@kde.org>\n"
 "Language: bg\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Lokalize 26.08.3\n"
+"X-Generator: Lokalize 26.12.0\n"
 "X-Poedit-SourceCharset: UTF-8\n"
 
 #, kde-format
@@ -2053,18 +2053,18 @@ msgstr ""
 "Архивът <filename>%1</filename> вече не съществува, затова не може да се "
 "копира на посоченото място."
 
-#: plugins/cli7zplugin/cliplugin.cpp:180
+#: plugins/cli7zplugin/cliplugin.cpp:184
 #: plugins/cliunarchiverplugin/cliplugin.cpp:92
 #, kde-format
 msgid "Listing the archive failed."
 msgstr "Грешка при зареждане списъка на архива."
 
-#: plugins/cli7zplugin/cliplugin.cpp:352
+#: plugins/cli7zplugin/cliplugin.cpp:356
 #, kde-format
 msgid "Extraction failed due to an unknown error."
 msgstr "Извличането се провали поради непозната грешка."
 
-#: plugins/cli7zplugin/cliplugin.cpp:359 plugins/clizipplugin/cliplugin.cpp:192
+#: plugins/cli7zplugin/cliplugin.cpp:363 plugins/clizipplugin/cliplugin.cpp:192
 #, kde-format
 msgid ""
 "Extraction failed due to one or more corrupt files. Any extracted files may "
@@ -2073,7 +2073,7 @@ msgstr ""
 "Извличането се провали поради един или повече повредени файлове. Някои "
 "извлечени файлове може да са повредени."
 
-#: plugins/cli7zplugin/cliplugin.cpp:369
+#: plugins/cli7zplugin/cliplugin.cpp:373
 #, kde-format
 msgid ""
 "Delete operation failed. Try upgrading 7z or disabling the 7z plugin in the "
@@ -2243,8 +2243,7 @@ msgid "Could not set the compression level."
 msgstr "Грешка при задаване степента на компресия."
 
 #: plugins/libarchive/readwritelibarchiveplugin.cpp:420
-#, fuzzy, kde-format
-#| msgid "Failed to write archive."
+#, kde-format
 msgctxt "@info"
 msgid "Failed to write archive."
 msgstr "Грешка при записване на архива."

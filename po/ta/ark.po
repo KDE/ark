@@ -13,7 +13,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ark\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-31 01:04+0000\n"
+"POT-Creation-Date: 2027-01-02 01:03+0000\n"
 "PO-Revision-Date: 2026-02-01 13:43+0530\n"
 "Last-Translator: Kishore G <kishore96@gmail.com>\n"
 "Language-Team: Tamil <kde-l10n-ta@kde.org>\n"
@@ -2034,18 +2034,18 @@ msgstr ""
 "<filename>%1</filename> என்ற காப்பகம் இப்போது இல்லாத‍தால், அதை குறிப்பிட்ட இடத்திற்கு "
 "நகலெடுக்க முடியாது."
 
-#: plugins/cli7zplugin/cliplugin.cpp:180
+#: plugins/cli7zplugin/cliplugin.cpp:184
 #: plugins/cliunarchiverplugin/cliplugin.cpp:92
 #, kde-format
 msgid "Listing the archive failed."
 msgstr "காப்பகத்திலுள்ளவற்றை பட்டியலிடுவது தோல்வியடைந்த‍து."
 
-#: plugins/cli7zplugin/cliplugin.cpp:352
+#: plugins/cli7zplugin/cliplugin.cpp:356
 #, kde-format
 msgid "Extraction failed due to an unknown error."
 msgstr "பிரித்தெடுப்பது, தெரியாத சிக்கலால் தோல்வியடைந்தது."
 
-#: plugins/cli7zplugin/cliplugin.cpp:359 plugins/clizipplugin/cliplugin.cpp:192
+#: plugins/cli7zplugin/cliplugin.cpp:363 plugins/clizipplugin/cliplugin.cpp:192
 #, kde-format
 msgid ""
 "Extraction failed due to one or more corrupt files. Any extracted files may "
@@ -2054,7 +2054,7 @@ msgstr ""
 "ஒழுங்கற்ற கோப்புகளால் பிரித்தெடுப்பது தோல்வியடைந்த‍து. பிரித்தெடுக்கப்பட்டுள்ள கோப்புகள் "
 "சேதமடைந்தவையாக இருக்கலாம்."
 
-#: plugins/cli7zplugin/cliplugin.cpp:369
+#: plugins/cli7zplugin/cliplugin.cpp:373
 #, kde-format
 msgid ""
 "Delete operation failed. Try upgrading 7z or disabling the 7z plugin in the "
